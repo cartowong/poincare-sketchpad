@@ -51,16 +51,45 @@ a:hover {
     margin: 0 auto;
 }
 
-/* Hero screenshot */
-.hero {
-    margin: 32px 0;
-    text-align: center;
+/* Hero: Fig. 1, the interactive diagram with a key on each side */
+.plate { max-width: 1120px; margin: 16px auto 0; padding: 0 24px; }
+.plate-caption {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    border-top: 2px solid #222; padding-top: 10px; margin-bottom: 8px;
 }
+.plate-caption h2 { font-size: 1.15rem; font-weight: 700; }
+.plate-caption h2 span { font-weight: 400; color: #555; }
+.plate-caption p { color: #666; font-size: 0.95rem; white-space: nowrap; }
+.plate-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 520px) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+}
+.plate-body poincare-diagram { width: 100%; }
+.key { list-style: none; display: grid; gap: 18px; }
+.key li { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; font-size: 0.95rem; line-height: 1.45; color: #333; }
+.key li b { display: block; color: #111; font-weight: 600; }
+.key svg { width: 44px; height: 28px; margin-top: 2px; }
+.plate-foot { border-bottom: 1px solid #ccc; padding: 2px 0; display: flex; justify-content: space-between; align-items: center; color: #666; font-size: 0.9rem; }
+.plate-foot button {
+    font: inherit; color: #2196F3; background: none; border: none; cursor: pointer; padding: 10px 0; min-height: 44px;
+}
+.plate-foot button:hover { text-decoration: underline; }
 
-.hero img {
-    max-width: 100%;
-    border-radius: 8px;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+.app-shot { margin: 56px 0 0; text-align: center; }
+.app-shot h2 { font-size: 1.4rem; margin-bottom: 6px; }
+.app-shot p { color: #555; margin-bottom: 20px; }
+.app-shot img { max-width: 100%; border-radius: 8px; box-shadow: 0 2px 16px rgba(0,0,0,0.12); }
+
+@media (max-width: 960px) {
+    .plate-body { grid-template-columns: 1fr 1fr; }
+    .plate-body poincare-diagram { grid-column: 1 / -1; grid-row: 1; max-width: 520px; margin: 0 auto; }
+}
+@media (max-width: 600px) {
+    .plate-body { grid-template-columns: 1fr; }
+    .plate-caption { flex-direction: column; gap: 2px; }
+    .plate-caption p { white-space: normal; }
 }
 
 /* Download button */
