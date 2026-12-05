@@ -12,6 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - `JsGoldenTest`, which writes and checks the geometry goldens the library's tests compare against
 - CI workflow `js.yml` for the library; the Gradle workflow now skips library-only pull requests
 
+### Fixed
+
+- Rays and segments drawn as arcs no longer intersect lines, circles, and other geodesics beyond their endpoints (they were treated as full lines; only those through the disk center were checked). Saved diagrams that contain such an out-of-range intersection point will show it as undefined
+- `poincare-sketchpad-js` has the same fix, and the demo page's bundled copy is refreshed
+
 ## [1.7.0] - 2026-11-26
 
 ### Added

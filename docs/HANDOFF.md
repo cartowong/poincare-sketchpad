@@ -5,7 +5,7 @@
 
 ## Current State
 
-- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 88 tests.
+- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 92 tests.
 - **Code:** All source files for all 10 phases are written (geometry, model, persistence, UI, export). The app has not been manually tested via `./gradlew run` yet.
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
@@ -69,7 +69,7 @@ src/test/kotlin/poincaresketchpad/
     HyperbolicUtilsTest.kt         # 27 tests
     GeodesicTest.kt                # 7 tests
     CircleTest.kt                  # 4 tests
-    IntersectionTest.kt            # 4 tests
+    IntersectionTest.kt            # 8 tests
     MeasurementUtilsTest.kt        # 5 tests
     JsGoldenTest.kt                # 5 tests (goldens for poincare-sketchpad-js; -PupdateGoldens rewrites)
   model/
@@ -93,6 +93,7 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 - **Mobius viewport transform replaces pan/zoom.** Space+Click applies a Mobius translation (sends clicked point to origin). Space+Drag rotates the disk. No scroll-wheel zoom — the disk auto-fills available space.
 - **`GeodesicLike` replaces `LinearLike`.** Geodesic objects store their Euclidean arc representation (center, radius, isDiameter) in addition to defining points.
 - **All intersections reduce to Euclidean circle-circle/line-circle.** Since geodesics and hyperbolic circles are both Euclidean circles (or lines) in the Poincare model, intersection algorithms use Euclidean math then filter to the disk interior.
+- **Range checks on rays and segments use `unclampedParameterOnArc`.** `IntersectionUtils.isOnRay` / `isOnSegment` decide whether an intersection candidate lies within a ray or segment. They must use `HyperbolicUtils.unclampedParameterOnArc`, not `parameterOnArc`: the latter clamps to [0, 1] on arcs (points on a ray or segment, and label anchors, rely on that), so a range check on it never rejects. The unclamped ratio is safe because the in-disk part of a geodesic's circle spans less than π from the circle's center, so the angle differences never wrap. `poincare-sketchpad-js` mirrors this.
 - **Geodesic-geodesic intersection needs no `sign` field.** Two distinct geodesics intersect in at most one point inside the disk.
 - **Geodesic-circle sign disambiguation uses dot product.** Both intersection points lie on the geodesic, so cross-product disambiguation is degenerate. Uses `assignSignAlong` (dot product from midpoint of the two candidates along the chord direction) instead.
 - **Serialization includes `"model": "poincare"`.** Files without this field or with a different model are rejected. Json config uses `encodeDefaults = true` to ensure the model field is always serialized.
@@ -113,7 +114,6 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 
 ## Known Issues / Gaps
 
-- **Bug: arc-shaped rays and segments intersect as if they were full lines.** `IntersectionUtils.isOnRay` and `isOnSegment` (`geometry/IntersectionUtils.kt`) range-check the candidate point with `HyperbolicUtils.parameterOnArc`. For a non-diameter geodesic that function ends with `.coerceIn(0.0, 1.0)`, so the checks `t >= -EPSILON` and `t <= 1.0 + EPSILON` are always true and no candidate is ever rejected. Effect: a ray or segment drawn as an arc yields intersection points (and intersection previews) that lie on its full geodesic but beyond its endpoint(s). Diameters are unaffected, because the diameter branch returns an unclamped parameter. Found by reading the code while porting it to `poincare-sketchpad-js`; not yet reproduced in the running app. To fix: range-check with an unclamped arc parameter in these two functions. Do not simply remove the clamp from `parameterOnArc`, since other callers (e.g. points on a ray or segment) may depend on it; check them first. Note the unclamped ratio wraps at ±π, so a point far behind a ray's endpoint needs care. Add tests for an arc ray and an arc segment that miss. After the fix: (1) saved diagrams containing such out-of-range intersections will have those points become undefined; (2) regenerate the JS goldens with `./gradlew test --tests '*JsGoldenTest*' -PupdateGoldens` (`poincare-sketchpad-js/fixtures/golden/intersections.json` locks in the current behaviour); (3) apply the same fix in `poincare-sketchpad-js/src/`, which reproduces the bug on purpose for parity.
 - **CI path filters vs branch protection.** If branch protection on `main` requires the Gradle `test` check, a PR that only touches `poincare-sketchpad-js/` will wait on it forever, because `ci.yml` skips such PRs. Not yet checked in the repository settings.
 - **Compiler warnings.** A few unused parameter and name-shadowing warnings exist (HyperbolicUtils, ExportRenderer, GeometryRenderer, Sidebar). Non-blocking.
 - **Custom export not manually tested.** The rectangular crop, scale slider, overlay, and aspect ratio lock have been implemented but not yet verified via `./gradlew run`.

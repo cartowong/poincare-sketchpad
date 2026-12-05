@@ -202,9 +202,21 @@ export function interpolateOnArc(
 
 /**
  * The parameter of p between start and end. Unclamped on a diameter, clamped to [0, 1] on an arc,
- * exactly as the app does it (so its range tests on arcs never reject).
+ * exactly as the app does it.
  */
 export function parameterOnArc(
+  px: number, py: number, startX: number, startY: number, endX: number, endY: number, arc: Arc,
+): number {
+  const t = unclampedParameterOnArc(px, py, startX, startY, endX, endY, arc);
+  return arc.isDiameter ? t : clamp(t, 0, 1);
+}
+
+/**
+ * Like parameterOnArc, but never clamped: t < 0 is before start and t > 1 is past end. Used to test
+ * whether a point lies within a ray or segment. The part of a geodesic's circle inside the disk spans
+ * less than PI as seen from the circle's center, so for points in the closed disk the angles never wrap.
+ */
+export function unclampedParameterOnArc(
   px: number, py: number, startX: number, startY: number, endX: number, endY: number, arc: Arc,
 ): number {
   if (arc.isDiameter) {
@@ -218,7 +230,7 @@ export function parameterOnArc(
   const sweep = wrapPi(Math.atan2(endY - arc.cy, endX - arc.cx) - startAngle);
   if (Math.abs(sweep) < EPSILON) return 0.5;
   const pSweep = wrapPi(Math.atan2(py - arc.cy, px - arc.cx) - startAngle);
-  return clamp(pSweep / sweep, 0, 1);
+  return pSweep / sweep;
 }
 
 /** The geodesic through p perpendicular to the geodesic (p1, p2, arc), as the app builds it. */
@@ -296,9 +308,9 @@ function isOnGeodesic(px: number, py: number, g: GeodesicData): boolean {
   if (g.geoType === "line") return true;
   if (g.geoType === "ray") {
     if (g.isDiameter) return (g.x2 - g.x1) * (px - g.x1) + (g.y2 - g.y1) * (py - g.y1) >= -EPSILON;
-    return parameterOnArc(px, py, g.x1, g.y1, g.ix2, g.iy2, g) >= -EPSILON;
+    return unclampedParameterOnArc(px, py, g.x1, g.y1, g.ix2, g.iy2, g) >= -EPSILON;
   }
-  const t = parameterOnArc(px, py, g.x1, g.y1, g.x2, g.y2, g);
+  const t = unclampedParameterOnArc(px, py, g.x1, g.y1, g.x2, g.y2, g);
   return t >= -EPSILON && t <= 1 + EPSILON;
 }
 

@@ -37,4 +37,3 @@
 - Changing any attribute on `<poincare-diagram>` re-renders from the saved positions, so dragged points snap back.
 - The grid has 38 concentric circles, most within a few pixels of the boundary, because the app's export draws one per hyperbolic unit until the radius reaches 1.
 - Verified visually only by a headless Chrome screenshot of the static and interactive demo diagrams. Dragging, touch and pen are covered by unit tests (happy-dom) only, not tried in a real browser. In particular, `touch-action: none` on SVG hit circles is not reliable in every browser (WebKit especially), so a touch drag may scroll the page instead: try the demo on iOS before a release.
-- Arc-shaped rays and segments are not range-checked in intersections, reproducing the app (see `docs/SPEC.md` section 8).

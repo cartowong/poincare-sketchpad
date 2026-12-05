@@ -112,13 +112,13 @@ object IntersectionUtils {
         }
         // Arc case: angle from endpoint to p should be in the same direction as endpoint to throughPoint
         val arc = HyperbolicUtils.GeodesicArc(geo.arcCenterX, geo.arcCenterY, geo.arcRadius, geo.isDiameter)
-        val t = HyperbolicUtils.parameterOnArc(px, py, geo.x1, geo.y1, geo.idealX2, geo.idealY2, arc)
+        val t = HyperbolicUtils.unclampedParameterOnArc(px, py, geo.x1, geo.y1, geo.idealX2, geo.idealY2, arc)
         return t >= -EPSILON
     }
 
     private fun isOnSegment(px: Double, py: Double, geo: GeodesicLike): Boolean {
         val arc = HyperbolicUtils.GeodesicArc(geo.arcCenterX, geo.arcCenterY, geo.arcRadius, geo.isDiameter)
-        val t = HyperbolicUtils.parameterOnArc(px, py, geo.x1, geo.y1, geo.x2, geo.y2, arc)
+        val t = HyperbolicUtils.unclampedParameterOnArc(px, py, geo.x1, geo.y1, geo.x2, geo.y2, arc)
         return t >= -EPSILON && t <= 1.0 + EPSILON
     }
 

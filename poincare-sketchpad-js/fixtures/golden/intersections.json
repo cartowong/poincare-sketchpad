@@ -380,9 +380,7 @@
             "id": 32,
             "type": "GeodesicGeodesicIntersection",
             "kind": "point",
-            "defined": true,
-            "x": 0.2074497086880378,
-            "y": 0.1861074737827051
+            "defined": false
         },
         {
             "id": 33,
@@ -544,24 +542,20 @@
             "type": "GeodesicCircleIntersection",
             "kind": "point",
             "defined": true,
-            "x": 0.54004635139692,
-            "y": 0.26143821132893763
+            "x": 0.3486318972885736,
+            "y": -0.48831936291014444
         },
         {
             "id": 50,
             "type": "GeodesicCircleIntersection",
             "kind": "point",
-            "defined": true,
-            "x": -0.5165206252744728,
-            "y": 0.30529730373206293
+            "defined": false
         },
         {
             "id": 51,
             "type": "GeodesicCircleIntersection",
             "kind": "point",
-            "defined": true,
-            "x": 0.5629360490532574,
-            "y": 0.20761263130240523
+            "defined": false
         },
         {
             "id": 52,

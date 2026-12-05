@@ -98,4 +98,79 @@ class IntersectionTest {
         // At least one should be defined (circles overlap near origin)
         assertTrue(isect1.isDefined || isect2.isDefined)
     }
+
+    // --- Arc-shaped rays and segments must be range-checked (not treated as full lines) ---
+
+    // A = (0.5, 0.3) and B = (0.5, -0.3) lie on an arc geodesic. The geodesic through
+    // C = (0.2, 0.5) and D = (0.7, 0.5) crosses it near (0.57, 0.45): beyond A, outside AB.
+    private fun arcScene(makeAB: (Int, Int, Int) -> GeometricObject): LinkedHashMap<Int, GeometricObject> {
+        val objects = linkedMapOf<Int, GeometricObject>()
+        objects[0] = FreePoint(0, 0.5, 0.3)
+        objects[1] = FreePoint(1, 0.5, -0.3)
+        objects[2] = FreePoint(2, 0.2, 0.5)
+        objects[3] = FreePoint(3, 0.7, 0.5)
+        objects[4] = makeAB(4, 0, 1).also { it.recompute(objects) }
+        return objects
+    }
+
+    private fun crossesCD(
+        makeAB: (Int, Int, Int) -> GeometricObject,
+        makeCD: (Int, Int, Int) -> GeometricObject = { id, a, b -> Line(id, a, b) }
+    ): GeodesicGeodesicIntersection {
+        val objects = arcScene(makeAB)
+        objects[5] = makeCD(5, 2, 3).also { it.recompute(objects) }
+        assertFalse((objects[4] as GeodesicLike).isDiameter)
+        assertFalse((objects[5] as GeodesicLike).isDiameter)
+        return GeodesicGeodesicIntersection(6, 4, 5).also { objects[6] = it; it.recompute(objects) }
+    }
+
+    @Test
+    fun `arc segment that stops short of a line does not intersect it`() {
+        val full = crossesCD({ id, a, b -> Line(id, a, b) })
+        assertTrue(full.isDefined)
+        assertTrue(full.y > 0.3)
+
+        assertFalse(crossesCD({ id, a, b -> Segment(id, a, b) }).isDefined)
+        assertFalse(crossesCD({ id, a, b -> Segment(id, b, a) }).isDefined)
+    }
+
+    @Test
+    fun `arc segment that spans the crossing intersects`() {
+        val full = crossesCD({ id, a, b -> Line(id, a, b) })
+        val seg = crossesCD({ id, a, b -> Line(id, a, b) }, { id, a, b -> Segment(id, a, b) })
+        assertTrue(seg.isDefined)
+        assertEquals(full.x, seg.x, EPS)
+        assertEquals(full.y, seg.y, EPS)
+    }
+
+    @Test
+    fun `arc ray intersects only on its own side of the endpoint`() {
+        val full = crossesCD({ id, a, b -> Line(id, a, b) })
+
+        // From B through A: the crossing is ahead.
+        val towards = crossesCD({ id, a, b -> Ray(id, b, a) })
+        assertTrue(towards.isDefined)
+        assertEquals(full.x, towards.x, EPS)
+        assertEquals(full.y, towards.y, EPS)
+
+        // From A through B: the crossing is behind the endpoint.
+        assertFalse(crossesCD({ id, a, b -> Ray(id, a, b) }).isDefined)
+    }
+
+    @Test
+    fun `arc segment and ray that stop short of a circle do not intersect it`() {
+        fun hits(makeAB: (Int, Int, Int) -> GeometricObject): List<Boolean> {
+            val objects = arcScene(makeAB)
+            objects[5] = FreePoint(5, 0.57, 0.45)
+            objects[6] = FreePoint(6, 0.57, 0.5)
+            objects[7] = Circle(7, 5, 6).also { it.recompute(objects) }
+            return listOf(1, -1).map { sign ->
+                GeodesicCircleIntersection(8, 4, 7, sign).also { it.recompute(objects) }.isDefined
+            }
+        }
+        assertEquals(listOf(true, true), hits { id, a, b -> Line(id, a, b) })
+        assertEquals(listOf(true, true), hits { id, a, b -> Ray(id, b, a) })
+        assertEquals(listOf(false, false), hits { id, a, b -> Segment(id, a, b) })
+        assertEquals(listOf(false, false), hits { id, a, b -> Ray(id, a, b) })
+    }
 }

@@ -397,8 +397,26 @@ object HyperbolicUtils {
 
     /**
      * Find the parameter t (in [0,1]) for a point on an arc between start and end.
+     * On a diameter the result is not clamped.
      */
     fun parameterOnArc(
+        px: Double, py: Double,
+        startX: Double, startY: Double,
+        endX: Double, endY: Double,
+        arc: GeodesicArc
+    ): Double {
+        val t = unclampedParameterOnArc(px, py, startX, startY, endX, endY, arc)
+        return if (arc.isDiameter) t else t.coerceIn(0.0, 1.0)
+    }
+
+    /**
+     * Like [parameterOnArc], but never clamped: t < 0 is before start and t > 1 is past end.
+     * Use this to test whether a point lies within a ray or segment.
+     *
+     * The part of a geodesic's circle inside the disk spans less than PI as seen from the
+     * circle's center, so for points in the closed disk the angle differences never wrap.
+     */
+    fun unclampedParameterOnArc(
         px: Double, py: Double,
         startX: Double, startY: Double,
         endX: Double, endY: Double,
@@ -426,7 +444,7 @@ object HyperbolicUtils {
         while (pSweep < -PI) pSweep += 2 * PI
         while (pSweep > PI) pSweep -= 2 * PI
 
-        return (pSweep / sweep).coerceIn(0.0, 1.0)
+        return pSweep / sweep
     }
 
     // --- Perpendicular geodesic through a point ---

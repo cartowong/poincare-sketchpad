@@ -249,7 +249,7 @@ Parents and data per type are as in `DiagramSerializer.deserializeObject`. The r
 - **`Region`.** At least 3 defined vertices.
 - **Intersections.** Geodesic-geodesic: the one interior intersection of the two Euclidean circles or lines, if any; undefined if the geodesics are parallel or meet only outside the disk limit. Geodesic-circle and circle-circle: the two Euclidean intersections inside the disk limit, picked by `sign` (`assignSignAlong` for geodesic-circle).
 
-Range checks in intersections. The app tests, for an intersection with a ray or segment, whether the point lies on the ray or segment (`IntersectionUtils.isOnRay` / `isOnSegment`). For an arc-shaped ray or segment (not a diameter) these go through `parameterOnArc`, which clamps to [0, 1], so they never reject; only diameters are really range-checked. The JS reproduces this exactly, for parity with the app. It is an app quirk, recorded in the root `docs/HANDOFF.md`.
+Range checks in intersections. The app tests, for an intersection with a ray or segment, whether the point lies on the ray or segment (`IntersectionUtils.isOnRay` / `isOnSegment`), using the unclamped parameter (`unclampedParameterOnArc`): `t >= -EPSILON` for a ray, and also `t <= 1 + EPSILON` for a segment. The JS does the same. (`parameterOnArc` itself clamps to [0, 1] on an arc and is used for points on a ray or segment.)
 
 ### 8.2 Undefined objects
 
