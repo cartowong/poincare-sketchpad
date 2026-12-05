@@ -2,7 +2,7 @@
 
 The agreed design for a JavaScript library that renders Poincaré Sketchpad diagram files on web pages. Paths starting with `src/` or `docs/` refer to the main project at the repository root; other paths are relative to `poincare-sketchpad-js/`.
 
-**Status: design agreed (2026-12-05), nothing implemented yet.** Items marked *(pin from the app)* name a value or rule that must be read from the cited app source and written into this document when that part is implemented.
+**Status: implemented (2026-12-05); not yet released or published.** The values and rules that the design left to be read from the app's source are now written into this document, with their sources.
 
 The library is the sister of `euclid-sketchpad-js` (in the Euclid Sketchpad repository). Its code is copied and adapted from there, not shared: no common package and no dependency between the two.
 
@@ -129,9 +129,9 @@ Objects are processed in ascending `id` order (the app sorts by id on load).
 | `labelAnchorAngle` | `null` |
 | `labelAnchorT` | `null` |
 | `isLocked` | `false` |
-| `color`, `size`, `strokeStyle`, `strokeThickness` | `null` → the per-category default *(pin from the app: `model/StyleSettings.kt`, `model/StyleUtils.kt`)* |
+| `color`, `size`, `strokeStyle`, `strokeThickness` | `null` → the per-category default: Point black / medium; Geodesic and Circle black / solid / normal; Angle green / medium; Region yellow (`model/StyleSettings.kt`). Colours are `black #000000`, `brown #795548`, `green #4CAF50`, `purple #9C27B0`, `red #F44336`, `yellow #FFEB3B` (`model/StyleUtils.kt`). |
 
-`inMeasurementTable` and `isInput` are ignored. An object with no metadata entry gets all defaults.
+`inMeasurementTable` and `isInput` are ignored. An object with no metadata entry at all gets all defaults, and its colour is black for every type, as in the app: loading creates a plain `ObjectMetadata` (colour black) for each object, and `DiagramSerializer.deserialize` overwrites it, using `defaultColorForType` for a null colour, only when the file has an entry. The category colours above apply only when the entry exists with a null colour.
 
 **Locked means hidden.** The app's renderer and hit-tester skip locked objects entirely (`visible && !isLocked`). The library does the same: a locked object is neither drawn nor draggable.
 
@@ -179,19 +179,29 @@ With side `S` and disk radius in pixels `R = S · (0.5 − 0.02)`: `px = S/2 + x
 
 ### 7.2 Pass order
 
-Background (disk fill), grid, then: 1. Regions 2. Angles 3. Geodesics and circles 4. Points 5. Labels. The boundary circle is a thin stroke *(pin colour and width from the app)*.
+Background (disk fill), grid, then: 1. Regions 2. Angles 3. Geodesics and circles 4. Points 5. Labels. The boundary circle is a 1px `#808080` stroke, drawn above the grid and unclipped. This is the library's own choice: the app's export draws no boundary (a white disk on `#E8E8E8`, no stroke), but a transparent page needs a visible edge.
 
 Within a pass, ascending id. Objects that are hidden, locked or undefined are skipped.
 
 ### 7.3 Style values
 
-Colours, point radii, angle arc radii, stroke widths, dash pattern, region and angle opacities: *(pin from the app: `model/StyleUtils.kt` and `ExportRenderer.kt`)*.
+From `model/StyleUtils.kt` and `export/ExportRenderer.kt`:
+
+| Item | Value |
+|---|---|
+| Point radius (small / medium / large) | 3 / 4 / 6 px, filled, no outline |
+| Angle arc radius | 20 / 25 / 30 px |
+| Stroke width (thin / normal / thick) | 1 / 2 / 3 px |
+| Dashed stroke | `stroke-dasharray` 6 4 |
+| Region | fill at 0.3 opacity, no stroke |
+| Angle | fill at 0.3 opacity, 1px stroke at 0.7 opacity, same colour |
+| Label | 12px, black |
 
 ### 7.4 Geodesics, circles and clipping
 
 - All geometry (passes 1–4 and the grid) is clipped to the disk. Labels are not clipped: they may extend past the boundary circle up to the edge of the SVG.
 - A geodesic is an arc of a Euclidean circle orthogonal to the boundary, or a diameter. Lines run between their two ideal endpoints, rays from their endpoint to one ideal endpoint, segments between their two points.
-- Line and ray ends are drawn exactly as the app's export draws them, arrowheads or none *(pin from `ExportRenderer.kt`)*. No new decoration.
+- Line and ray ends are drawn exactly as the app's export draws them, with no arrowheads and no end marks: a plain stroke (`ExportRenderer.drawGeodesic`).
 - A hyperbolic circle is drawn as its Euclidean circle (shifted centre).
 - A geodesic whose two defining points coincide is not drawn.
 - Region edges are geodesic arcs. Mind the app's arc-direction rule: `sweepFlag = sweep < 0` (see the root `docs/HANDOFF.md`).
@@ -204,13 +214,13 @@ The library computes the correct arc itself. It must **not** copy the known `Svg
 
 ### 7.6 Labels
 
-Drawn when `labelVisible` and `label` is non-null, in the page's system font *(pin size and anchor rules from `ExportRenderer.kt` and `model/ObjectMetadata.kt` `getObjectAnchor`)*.
+Drawn when `labelVisible` and `label` is non-null, in the page's system font at 12px, black (`ExportRenderer.FONT_SIZE`, `LABEL`). Anchors (`getObjectAnchor`): a point at itself; a geodesic at the parameter `labelAnchorT`, default 0 for a ray and 0.5 otherwise, interpolated along the arc between the drawn ends (ideal points for a line, the point and the ideal point for a ray, the two points for a segment); a circle at angle `labelAnchorAngle`, default pi/2, on its Euclidean circle; an angle at its vertex; a region at the mean of its vertices.
 
 Label offsets are raw screen-pixel deltas with no y-inversion and no baseline compensation: `x = px(anchor) + labelOffsetX`, `y = py(anchor) + labelOffsetY`. (This differs from the Euclid library.) Labels follow their anchors during a drag.
 
 ### 7.7 Grid
 
-Only with the `grid` attribute: the app's concentric hyperbolic circles plus radial diameters, in the identity view, beneath everything *(pin spacing, count, colour and width from `ExportRenderer.drawGrid` and the grid helpers in `geometry/HyperbolicUtils.kt`)*.
+Only with the `grid` attribute: the app's concentric hyperbolic circles plus radial diameters, in the identity view, beneath everything, as `ExportRenderer.drawGrid` draws it: circles centred on the disk's centre at hyperbolic radii 1, 2, 3, ... (Euclidean radius `tanh(n/2)`, `HyperbolicUtils.hyperbolicRadiusToEuclidean`) for as long as that is below 1 (38 circles in double precision), and 6 diameters 30 degrees apart. Colour `#d9d9d9`, width 0.5px.
 
 ## 8. Geometry
 
@@ -219,7 +229,7 @@ Reimplements `src/main/kotlin/poincaresketchpad/geometry/`; see also `docs/GEOME
 **The JS geometry reuses the app's exact tolerances and branch rules**, because parity tests only stay tight if degenerate cases branch identically. In particular:
 
 - the near-diameter threshold for geodesics,
-- `DISK_CLAMP = 1 − 1e-7` and the disk-interior filter for intersections,
+- `EPSILON = 1e-10`, `DISK_CLAMP = 1 − 1e-7` and the disk-interior filter for intersections,
 - geodesic–geodesic intersection has no `sign` (at most one point inside the disk),
 - geodesic–circle and circle–circle `sign` selection as the app does it (`assignSignAlong` for geodesic–circle: dot product from the midpoint of the two candidates along the chord direction),
 - foot of perpendicular = hyperbolic midpoint of the point and its reflection through the geodesic (Euclidean shortcut only for diameters),
@@ -230,7 +240,16 @@ Reimplements `src/main/kotlin/poincaresketchpad/geometry/`; see also `docs/GEOME
 
 `FreePoint`, `FreePointOnLine`, `FreePointOnRay`, `FreePointOnSegment`, `FreePointOnCircle`, `Midpoint`, `ReflectionPoint`, `Line`, `Ray`, `Segment`, `PerpendicularLine`, `Circle`, `Angle`, `Region`, `GeodesicGeodesicIntersection`, `GeodesicCircleIntersection`, `CircleCircleIntersection`.
 
-Parents and data per type are as in `DiagramSerializer.deserializeObject`. The rule for each *(pin from the geometry classes)*.
+Parents and data per type are as in `DiagramSerializer.deserializeObject`. The rule for each, as implemented in `src/geometry.ts`:
+
+- **Points.** `FreePoint` at (x, y). `FreePointOnLine` / `Ray` / `Segment` at `t` along the parent's drawn span (ideal to ideal, point to ideal, point to point; linear on a diameter, angular on an arc); a point on a line or ray is undefined if it falls outside the disk limit. `FreePointOnCircle` at angle `theta` on the Euclidean circle, undefined outside the disk limit. `Midpoint` is the hyperbolic midpoint. `ReflectionPoint` is the reflection of the point through the geodesic (inversion in its circle, or a mirror for a diameter), undefined outside the disk limit.
+- **Geodesics.** `Line`, `Ray`, `Segment` through two points; undefined if the points are within `EPSILON`. `PerpendicularLine` through the point and the foot of the perpendicular; when the point is on the parent, the second point is a step of 0.1 along the perpendicular tangent, then `clampToDisk`.
+- **`Circle`.** Centre point and a point on it; hyperbolic radius `d`, Euclidean radius `tanh(d/2)(1-|c|^2)/(1-|c|^2 tanh^2(d/2))`, centre `c(1-tanh^2)/(1-|c|^2 tanh^2)`; undefined if `d` or the denominator is below `EPSILON`.
+- **`Angle`.** Parents (arm A, vertex, arm C). Start is the direction of the tangent to the side towards A, and the sweep runs clockwise (in y-up coordinates) to the tangent towards C, in [-2 pi, 0).
+- **`Region`.** At least 3 defined vertices.
+- **Intersections.** Geodesic-geodesic: the one interior intersection of the two Euclidean circles or lines, if any; undefined if the geodesics are parallel or meet only outside the disk limit. Geodesic-circle and circle-circle: the two Euclidean intersections inside the disk limit, picked by `sign` (`assignSignAlong` for geodesic-circle).
+
+Range checks in intersections. The app tests, for an intersection with a ray or segment, whether the point lies on the ray or segment (`IntersectionUtils.isOnRay` / `isOnSegment`). For an arc-shaped ray or segment (not a diameter) these go through `parameterOnArc`, which clamps to [0, 1], so they never reject; only diameters are really range-checked. The JS reproduces this exactly, for parity with the app. It is an app quirk, recorded in the root `docs/HANDOFF.md`.
 
 ### 8.2 Undefined objects
 

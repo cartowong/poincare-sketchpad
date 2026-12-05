@@ -30,6 +30,8 @@ dependencies {
 tasks.test {
     useJUnitPlatform()
     systemProperty("prism.order", "sw")
+    // JsGoldenTest reads these by path; without this an edited fixture or golden leaves the task up to date.
+    inputs.dir("poincare-sketchpad-js/fixtures")
     testLogging {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
     }

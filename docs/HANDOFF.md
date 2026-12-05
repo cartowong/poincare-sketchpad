@@ -1,17 +1,17 @@
 # Poincare Sketchpad — Handoff Document
 
-**Date:** 2026-11-26
-**Branch:** `main`
+**Date:** 2026-12-05
+**Branch:** `feature/poincare-sketchpad-js`
 
 ## Current State
 
-- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 83 tests.
+- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 88 tests.
 - **Code:** All source files for all 10 phases are written (geometry, model, persistence, UI, export). The app has not been manually tested via `./gradlew run` yet.
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
-- **Planned sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. The design is agreed in `poincare-sketchpad-js/docs/SPEC.md`; nothing is implemented yet. Work happens on branch `feature/poincare-sketchpad-js`.
-- **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs tests on PRs; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
+- **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`. Work happens on branch `feature/poincare-sketchpad-js`.
+- **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs the Gradle tests on PRs and skips PRs that only touch `poincare-sketchpad-js/` (except its `fixtures/`, which the golden test reads); `js.yml` runs the library's `npm test` and `npm run build` on PRs that touch `poincare-sketchpad-js/`; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
 
 ## Package Structure
 
@@ -71,6 +71,7 @@ src/test/kotlin/poincaresketchpad/
     CircleTest.kt                  # 4 tests
     IntersectionTest.kt            # 4 tests
     MeasurementUtilsTest.kt        # 5 tests
+    JsGoldenTest.kt                # 5 tests (goldens for poincare-sketchpad-js; -PupdateGoldens rewrites)
   model/
     GeometricObjectManagerTest.kt  # 6 tests
     UndoManagerTest.kt             # 5 tests
@@ -112,6 +113,8 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 
 ## Known Issues / Gaps
 
+- **Bug: arc-shaped rays and segments intersect as if they were full lines.** `IntersectionUtils.isOnRay` and `isOnSegment` (`geometry/IntersectionUtils.kt`) range-check the candidate point with `HyperbolicUtils.parameterOnArc`. For a non-diameter geodesic that function ends with `.coerceIn(0.0, 1.0)`, so the checks `t >= -EPSILON` and `t <= 1.0 + EPSILON` are always true and no candidate is ever rejected. Effect: a ray or segment drawn as an arc yields intersection points (and intersection previews) that lie on its full geodesic but beyond its endpoint(s). Diameters are unaffected, because the diameter branch returns an unclamped parameter. Found by reading the code while porting it to `poincare-sketchpad-js`; not yet reproduced in the running app. To fix: range-check with an unclamped arc parameter in these two functions. Do not simply remove the clamp from `parameterOnArc`, since other callers (e.g. points on a ray or segment) may depend on it; check them first. Note the unclamped ratio wraps at ±π, so a point far behind a ray's endpoint needs care. Add tests for an arc ray and an arc segment that miss. After the fix: (1) saved diagrams containing such out-of-range intersections will have those points become undefined; (2) regenerate the JS goldens with `./gradlew test --tests '*JsGoldenTest*' -PupdateGoldens` (`poincare-sketchpad-js/fixtures/golden/intersections.json` locks in the current behaviour); (3) apply the same fix in `poincare-sketchpad-js/src/`, which reproduces the bug on purpose for parity.
+- **CI path filters vs branch protection.** If branch protection on `main` requires the Gradle `test` check, a PR that only touches `poincare-sketchpad-js/` will wait on it forever, because `ci.yml` skips such PRs. Not yet checked in the repository settings.
 - **Compiler warnings.** A few unused parameter and name-shadowing warnings exist (HyperbolicUtils, ExportRenderer, GeometryRenderer, Sidebar). Non-blocking.
 - **Custom export not manually tested.** The rectangular crop, scale slider, overlay, and aspect ratio lock have been implemented but not yet verified via `./gradlew run`.
 - **Label drag not manually verified.** The Y-sign and viewport bugs have been fixed in code but not yet confirmed via `./gradlew run`.

@@ -21,6 +21,7 @@
 - **Transformations** — apply Mobius translations and rotations with live preview
 - **Export** — save diagrams as PNG, SVG, or PDF with canvas or custom crop methods
 - **Undo/redo** — full snapshot-based undo history
+- **Web embedding** — show saved diagrams on web pages, static or with draggable points, using the companion [poincare-sketchpad-js](poincare-sketchpad-js/README.md) library ([demo](https://cartowong.github.io/poincare-sketchpad/poincare-sketchpad-js/index.html))
 
 ## Download
 

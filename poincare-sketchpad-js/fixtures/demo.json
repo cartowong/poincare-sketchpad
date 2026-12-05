@@ -1,0 +1,1746 @@
+{
+    "appName": "PoincareSketchpad",
+    "version": "1.3.0",
+    "model": "poincare",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "parentIds": [
+            ],
+            "x": -0.11278195488721801,
+            "y": 0.17105263157894737,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "parentIds": [
+            ],
+            "x": -0.6879699248120301,
+            "y": -0.23496240601503762,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "parentIds": [
+            ],
+            "x": 0.05263157894736842,
+            "y": -0.29887218045112784,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 3,
+            "type": "Ray",
+            "parentIds": [
+                1,
+                0
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 4,
+            "type": "Ray",
+            "parentIds": [
+                1,
+                2
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 5,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                2
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 6,
+            "type": "Segment",
+            "parentIds": [
+                0,
+                1
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 7,
+            "type": "Ray",
+            "parentIds": [
+                1,
+                0
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 8,
+            "type": "Ray",
+            "parentIds": [
+                1,
+                2
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 9,
+            "type": "Circle",
+            "parentIds": [
+                1,
+                0
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 10,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                8,
+                9
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": 1,
+            "pointIds": null
+        },
+        {
+            "id": 11,
+            "type": "Line",
+            "parentIds": [
+                0,
+                10
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 12,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                1,
+                11
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 13,
+            "type": "Ray",
+            "parentIds": [
+                1,
+                12
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 14,
+            "type": "Ray",
+            "parentIds": [
+                2,
+                1
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 15,
+            "type": "Ray",
+            "parentIds": [
+                2,
+                0
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 16,
+            "type": "Circle",
+            "parentIds": [
+                2,
+                1
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 17,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                15,
+                16
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": 1,
+            "pointIds": null
+        },
+        {
+            "id": 18,
+            "type": "Line",
+            "parentIds": [
+                1,
+                17
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 19,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                2,
+                18
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 20,
+            "type": "Ray",
+            "parentIds": [
+                2,
+                19
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 21,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                13,
+                20
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 22,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                21,
+                3
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 23,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                6,
+                22
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 24,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                21,
+                4
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 25,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                24
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 26,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                21,
+                5
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 27,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                5,
+                26
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 28,
+            "type": "Circle",
+            "parentIds": [
+                21,
+                27
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 29,
+            "type": "Angle",
+            "parentIds": [
+                0,
+                1,
+                2
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 30,
+            "type": "FreePointOnRay",
+            "parentIds": [
+                3
+            ],
+            "x": null,
+            "y": null,
+            "t": 0.7282493358124191,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 31,
+            "type": "FreePointOnRay",
+            "parentIds": [
+                4
+            ],
+            "x": null,
+            "y": null,
+            "t": 0.6572076271081321,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 32,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                30
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 33,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                2
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 34,
+            "type": "Circle",
+            "parentIds": [
+                0,
+                30
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 35,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                33,
+                34
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": 1,
+            "pointIds": null
+        },
+        {
+            "id": 36,
+            "type": "Line",
+            "parentIds": [
+                30,
+                35
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 37,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                0,
+                36
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 38,
+            "type": "Ray",
+            "parentIds": [
+                0,
+                37
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 39,
+            "type": "Ray",
+            "parentIds": [
+                2,
+                0
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 40,
+            "type": "Ray",
+            "parentIds": [
+                2,
+                31
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 41,
+            "type": "Circle",
+            "parentIds": [
+                2,
+                0
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 42,
+            "type": "GeodesicCircleIntersection",
+            "parentIds": [
+                40,
+                41
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": 1,
+            "pointIds": null
+        },
+        {
+            "id": 43,
+            "type": "Line",
+            "parentIds": [
+                0,
+                42
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 44,
+            "type": "ReflectionPoint",
+            "parentIds": [
+                2,
+                43
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 45,
+            "type": "Ray",
+            "parentIds": [
+                2,
+                44
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 46,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                38,
+                45
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 47,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                46,
+                5
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 48,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                5,
+                47
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 49,
+            "type": "Circle",
+            "parentIds": [
+                46,
+                48
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 50,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                46,
+                3
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 51,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                3,
+                50
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 52,
+            "type": "Region",
+            "parentIds": [
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": [
+                0,
+                27,
+                46
+            ]
+        },
+        {
+            "id": 53,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                46,
+                3
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 54,
+            "type": "PerpendicularLine",
+            "parentIds": [
+                46,
+                4
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 55,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                3,
+                53
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 56,
+            "type": "GeodesicGeodesicIntersection",
+            "parentIds": [
+                4,
+                54
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": null
+        },
+        {
+            "id": 57,
+            "type": "Region",
+            "parentIds": [
+            ],
+            "x": null,
+            "y": null,
+            "t": null,
+            "theta": null,
+            "sign": null,
+            "pointIds": [
+                25,
+                27,
+                23
+            ]
+        }
+    ],
+    "metadata": {
+        "0": {
+            "visible": true,
+            "label": "A",
+            "labelVisible": true,
+            "labelOffsetX": -16.0,
+            "labelOffsetY": -17.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "1": {
+            "visible": true,
+            "label": "B",
+            "labelVisible": true,
+            "labelOffsetX": -18.0,
+            "labelOffsetY": 10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "2": {
+            "visible": true,
+            "label": "C",
+            "labelVisible": true,
+            "labelOffsetX": -12.0,
+            "labelOffsetY": 30.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "3": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "purple",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "4": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "5": {
+            "visible": true,
+            "label": "AC",
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": true,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "6": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "purple",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "7": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "8": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "9": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "10": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "11": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "12": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "13": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "14": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "15": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "16": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "17": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "18": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "19": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "20": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "21": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "22": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "23": {
+            "visible": true,
+            "label": "R",
+            "labelVisible": true,
+            "labelOffsetX": -18.0,
+            "labelOffsetY": -9.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "24": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "25": {
+            "visible": true,
+            "label": "P",
+            "labelVisible": true,
+            "labelOffsetX": -6.0,
+            "labelOffsetY": 27.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "26": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "27": {
+            "visible": true,
+            "label": "Q",
+            "labelVisible": true,
+            "labelOffsetX": 14.0,
+            "labelOffsetY": 15.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "28": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "29": {
+            "visible": true,
+            "label": "ABC",
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": true,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "green",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "30": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "31": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "32": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "33": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "34": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "35": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "36": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "37": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "38": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "39": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "40": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "41": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "42": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "43": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "44": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "45": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "46": {
+            "visible": true,
+            "label": "J",
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "47": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "48": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "49": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "50": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "51": {
+            "visible": false,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "52": {
+            "visible": true,
+            "label": "AQJ",
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": true,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "yellow",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "53": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "dashed",
+            "strokeThickness": "normal"
+        },
+        "54": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "dashed",
+            "strokeThickness": "normal"
+        },
+        "55": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "56": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "black",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        },
+        "57": {
+            "visible": true,
+            "label": null,
+            "labelVisible": false,
+            "labelOffsetX": 10.0,
+            "labelOffsetY": -10.0,
+            "inMeasurementTable": false,
+            "labelAnchorAngle": null,
+            "labelAnchorT": null,
+            "isInput": false,
+            "isLocked": false,
+            "color": "red",
+            "size": "medium",
+            "strokeStyle": "solid",
+            "strokeThickness": "normal"
+        }
+    }
+}

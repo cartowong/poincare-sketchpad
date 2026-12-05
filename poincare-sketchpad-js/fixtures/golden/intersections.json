@@ -1,0 +1,755 @@
+{
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5,
+            "y": 0.2
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.5,
+            "y": 0.3
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.1,
+            "y": -0.6
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.2,
+            "y": -0.3
+        },
+        {
+            "id": 4,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "id": 5,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.6,
+            "y": 0.0
+        },
+        {
+            "id": 6,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.3,
+            "y": 0.7
+        },
+        {
+            "id": 7,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.35,
+            "y": -0.5
+        },
+        {
+            "id": 8,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.5,
+            "y1": 0.2,
+            "x2": -0.5,
+            "y2": 0.3,
+            "cx": 0.23799999999999993,
+            "cy": 2.63,
+            "r": 2.4440834682964487,
+            "isDiameter": false,
+            "ix1": 0.9558897917070087,
+            "iy1": 0.2937255625755638,
+            "ix2": -0.8876318155617374,
+            "iy2": 0.4605537536515948
+        },
+        {
+            "id": 9,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.1,
+            "y1": -0.6,
+            "x2": -0.2,
+            "y2": -0.3,
+            "cx": -0.8899999999999999,
+            "cy": -1.2900000000000003,
+            "r": 1.2067311216671261,
+            "isDiameter": false,
+            "ix1": 0.2714286894188557,
+            "iy1": -0.9624585531649467,
+            "ix2": -0.9961253753564826,
+            "iy2": -0.08794450847498492
+        },
+        {
+            "id": 10,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.5,
+            "y1": 0.2,
+            "x2": 0.35,
+            "y2": -0.5,
+            "cx": 1.4367187500000003,
+            "cy": -0.36679687500000013,
+            "r": 1.094851914238327,
+            "isDiameter": false,
+            "ix1": 0.8360878763226279,
+            "iy1": 0.5485955368632869,
+            "ix2": 0.4707919011560392,
+            "iy2": -0.8822442891885911
+        },
+        {
+            "id": 11,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3,
+            "y1": 0.7,
+            "x2": 0.1,
+            "y2": -0.6,
+            "cx": 3.8139999999999996,
+            "cy": -0.5060000000000002,
+            "r": 3.7151893626032035,
+            "isDiameter": false,
+            "ix1": 0.384653608728314,
+            "iy1": 0.9230609954343675,
+            "ix2": 0.1306601543916497,
+            "iy2": -0.9914272157119505
+        },
+        {
+            "id": 12,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 13,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": 0.6,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -1.0,
+            "iy1": -0.0,
+            "ix2": 1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 14,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": 0.3,
+            "y2": 0.7,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -0.3939192985791677,
+            "iy1": -0.9191450300180579,
+            "ix2": 0.3939192985791677,
+            "iy2": 0.9191450300180579
+        },
+        {
+            "id": 15,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "id": 16,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.40513706801763616,
+            "y": 0.0
+        },
+        {
+            "id": 17,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.40513706801763616,
+            "y": 0.0
+        },
+        {
+            "id": 18,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.5,
+            "y1": 0.2,
+            "x2": -0.5,
+            "y2": 0.3,
+            "cx": 0.23799999999999993,
+            "cy": 2.63,
+            "r": 2.4440834682964487,
+            "isDiameter": false,
+            "ix1": 0.9558897917070087,
+            "iy1": 0.2937255625755638,
+            "ix2": -0.8876318155617374,
+            "iy2": 0.4605537536515948
+        },
+        {
+            "id": 19,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.1,
+            "y1": -0.6,
+            "x2": -0.2,
+            "y2": -0.3,
+            "cx": -0.8899999999999999,
+            "cy": -1.2900000000000003,
+            "r": 1.2067311216671261,
+            "isDiameter": false,
+            "ix1": 0.2714286894188557,
+            "iy1": -0.9624585531649467,
+            "ix2": -0.9961253753564826,
+            "iy2": -0.08794450847498492
+        },
+        {
+            "id": 20,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 21,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.5,
+            "y1": 0.2,
+            "x2": 0.35,
+            "y2": -0.5,
+            "cx": 1.4367187500000003,
+            "cy": -0.36679687500000013,
+            "r": 1.094851914238327,
+            "isDiameter": false,
+            "ix1": 0.8360878763226279,
+            "iy1": 0.5485955368632869,
+            "ix2": 0.4707919011560392,
+            "iy2": -0.8822442891885911
+        },
+        {
+            "id": 22,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.35,
+            "y1": -0.5,
+            "x2": 0.5,
+            "y2": 0.2,
+            "cx": 1.43671875,
+            "cy": -0.366796875,
+            "r": 1.0948519142383268,
+            "isDiameter": false,
+            "ix1": 0.4707919011560393,
+            "iy1": -0.8822442891885909,
+            "ix2": 0.836087876322628,
+            "iy2": 0.5485955368632867
+        },
+        {
+            "id": 23,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 24,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 25,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 26,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.35,
+            "y": 0.85
+        },
+        {
+            "id": 27,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3,
+            "y1": 0.7,
+            "x2": -0.2,
+            "y2": -0.3,
+            "cx": -12.650000000000032,
+            "cy": 6.550000000000016,
+            "r": 14.2100316678043,
+            "isDiameter": false,
+            "ix1": 0.3963321790026765,
+            "iy1": 0.9181071854021132,
+            "ix2": -0.5210087836595674,
+            "iy2": -0.853551315006648
+        },
+        {
+            "id": 28,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": -0.2,
+            "y1": -0.3,
+            "x2": 0.3,
+            "y2": 0.7,
+            "cx": -12.65,
+            "cy": 6.550000000000001,
+            "r": 14.210031667804264,
+            "isDiameter": false,
+            "ix1": -0.5210087836595667,
+            "iy1": -0.8535513150066484,
+            "ix2": 0.39633217900267736,
+            "iy2": 0.9181071854021129
+        },
+        {
+            "id": 29,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3,
+            "y1": 0.7,
+            "x2": 0.35,
+            "y2": 0.85,
+            "cx": 2.574999999999996,
+            "cy": 0.025,
+            "r": 2.373025495016854,
+            "isDiameter": false,
+            "ix1": 0.39725928556085505,
+            "iy1": -0.9177064127680915,
+            "ix2": 0.37936653913282975,
+            "iy2": 0.9252464693185157
+        },
+        {
+            "id": 30,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.058554516113068056,
+            "y": 0.19251290909826935
+        },
+        {
+            "id": 31,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.0585545161130655,
+            "y": 0.19251290909826135
+        },
+        {
+            "id": 32,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.2074497086880378,
+            "y": 0.1861074737827051
+        },
+        {
+            "id": 33,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5000000000000009,
+            "y": 0.2000000000000002
+        },
+        {
+            "id": 34,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.8,
+            "y": 0.0
+        },
+        {
+            "id": 35,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.6,
+            "y1": 0.0,
+            "x2": 0.8,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -1.0,
+            "iy1": -0.0,
+            "ix2": 1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 36,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.6,
+            "y1": 0.0,
+            "x2": 0.0,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": 1.0,
+            "iy1": -0.0,
+            "ix2": -1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 37,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.6,
+            "y1": 0.0,
+            "x2": 0.8,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -1.0,
+            "iy1": -0.0,
+            "ix2": 1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 38,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 39,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "id": 40,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 41,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.0,
+            "cy": 0.0,
+            "r": 0.6
+        },
+        {
+            "id": 42,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.6,
+            "y": 0.0
+        },
+        {
+            "id": 43,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.6,
+            "y": 0.0
+        },
+        {
+            "id": 44,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.5165206252744728,
+            "y": 0.30529730373206293
+        },
+        {
+            "id": 45,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5629360490532574,
+            "y": 0.20761263130240523
+        },
+        {
+            "id": 46,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.3486318972885736,
+            "y": -0.48831936291014444
+        },
+        {
+            "id": 47,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.54004635139692,
+            "y": 0.26143821132893763
+        },
+        {
+            "id": 48,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.3486318972885736,
+            "y": -0.48831936291014444
+        },
+        {
+            "id": 49,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.54004635139692,
+            "y": 0.26143821132893763
+        },
+        {
+            "id": 50,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.5165206252744728,
+            "y": 0.30529730373206293
+        },
+        {
+            "id": 51,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5629360490532574,
+            "y": 0.20761263130240523
+        },
+        {
+            "id": 52,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.5875078887091443,
+            "y": -0.12179688298361385
+        },
+        {
+            "id": 53,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.19760479041916168,
+            "cy": 0.07904191616766468,
+            "r": 0.7317615174540267
+        },
+        {
+            "id": 54,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": -0.20639534883720928,
+            "cy": 0.12383720930232556,
+            "r": 0.7104893803187353
+        },
+        {
+            "id": 55,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.0,
+            "cy": 0.0,
+            "r": 0.7615773105863907
+        },
+        {
+            "id": 56,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.25113402061855666,
+            "cy": -0.35876288659793815,
+            "r": 0.45494503118595164
+        },
+        {
+            "id": 57,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.03424081525698475,
+            "y": 0.7923350747257931
+        },
+        {
+            "id": 58,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.11804905919424014,
+            "y": -0.5811380332785903
+        },
+        {
+            "id": 59,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.07584380915835659,
+            "y": 0.7577913410777076
+        },
+        {
+            "id": 60,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.46769333893891946,
+            "y": -0.6010515291654824
+        },
+        {
+            "id": 61,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.46769333893891946,
+            "y": -0.6010515291654824
+        },
+        {
+            "id": 62,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.07584380915835659,
+            "y": 0.7577913410777076
+        },
+        {
+            "id": 63,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.6022357148993789,
+            "y": -0.4661675060529571
+        },
+        {
+            "id": 64,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.12791922774113676,
+            "y": 0.7507573983479023
+        },
+        {
+            "id": 65,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.05,
+            "y": 0.0
+        },
+        {
+            "id": 66,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.0,
+            "cy": 0.0,
+            "r": 0.050000000000000044
+        },
+        {
+            "id": 67,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 68,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 69,
+            "type": "Midpoint",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 70,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": false
+        },
+        {
+            "id": 71,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.97,
+            "y": 0.0
+        },
+        {
+            "id": 72,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.0,
+            "cy": 0.0,
+            "r": 0.97
+        },
+        {
+            "id": 73,
+            "type": "CircleCircleIntersection",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 74,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.97,
+            "y": 0.0
+        },
+        {
+            "id": 75,
+            "type": "GeodesicCircleIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": 0.97,
+            "y": 0.0
+        }
+    ]
+}

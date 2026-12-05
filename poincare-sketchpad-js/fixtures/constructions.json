@@ -1,0 +1,312 @@
+{
+  "appName": "PoincareSketchpad",
+  "version": "1.7.0",
+  "model": "poincare",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": 0.4,
+      "y": 0.3
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": -0.5,
+      "y": 0.2
+    },
+    {
+      "id": 2,
+      "type": "FreePoint",
+      "x": 0.1,
+      "y": -0.5
+    },
+    {
+      "id": 3,
+      "type": "FreePoint",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": 4,
+      "type": "FreePoint",
+      "x": 0.5,
+      "y": 0
+    },
+    {
+      "id": 5,
+      "type": "FreePoint",
+      "x": -0.2,
+      "y": -0.2
+    },
+    {
+      "id": 6,
+      "type": "Line",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Line",
+      "parentIds": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Segment",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        6
+      ],
+      "t": 0.4
+    },
+    {
+      "id": 10,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        7
+      ],
+      "t": 0.7
+    },
+    {
+      "id": 11,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 12,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        9,
+        6
+      ]
+    },
+    {
+      "id": 13,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 14,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        10,
+        7
+      ]
+    },
+    {
+      "id": 15,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 16,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": 17,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        0,
+        8
+      ]
+    },
+    {
+      "id": 18,
+      "type": "ReflectionPoint",
+      "parentIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 19,
+      "type": "ReflectionPoint",
+      "parentIds": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 20,
+      "type": "ReflectionPoint",
+      "parentIds": [
+        9,
+        6
+      ]
+    },
+    {
+      "id": 21,
+      "type": "ReflectionPoint",
+      "parentIds": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 22,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 23,
+      "type": "GeodesicGeodesicIntersection",
+      "parentIds": [
+        22,
+        6
+      ]
+    },
+    {
+      "id": 24,
+      "type": "Angle",
+      "parentIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 25,
+      "type": "Angle",
+      "parentIds": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": 26,
+      "type": "Angle",
+      "parentIds": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 27,
+      "type": "Angle",
+      "parentIds": [
+        4,
+        3,
+        0
+      ]
+    },
+    {
+      "id": 28,
+      "type": "Angle",
+      "parentIds": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "id": 29,
+      "type": "Angle",
+      "parentIds": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": 30,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 31,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "id": 32,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 33,
+      "type": "FreePointOnLine",
+      "parentIds": [
+        6
+      ],
+      "t": 1.0
+    },
+    {
+      "id": 34,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1,
+        33
+      ]
+    },
+    {
+      "id": 35,
+      "type": "Angle",
+      "parentIds": [
+        0,
+        1,
+        33
+      ]
+    },
+    {
+      "id": 36,
+      "type": "PerpendicularLine",
+      "parentIds": [
+        33,
+        6
+      ]
+    },
+    {
+      "id": 37,
+      "type": "Region",
+      "pointIds": [
+        0,
+        6,
+        1
+      ]
+    }
+  ],
+  "metadata": {}
+}
