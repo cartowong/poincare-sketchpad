@@ -1,0 +1,285 @@
+{
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5,
+            "y": 0.0
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.3,
+            "y": 0.4
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.4,
+            "y": 0.3
+        },
+        {
+            "id": 4,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": 0.5,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -1.0,
+            "iy1": -0.0,
+            "ix2": 1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 5,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3,
+            "y1": 0.4,
+            "x2": -0.4,
+            "y2": 0.3,
+            "cx": -0.25000000000000006,
+            "cy": 1.7499999999999998,
+            "r": 1.4577379737113247,
+            "isDiameter": false,
+            "ix1": 0.7363332652783418,
+            "iy1": 0.6766190378969064,
+            "ix2": -0.8963332652783419,
+            "iy2": 0.44338096210309424
+        },
+        {
+            "id": 6,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3,
+            "y1": 0.4,
+            "x2": -0.4,
+            "y2": 0.3,
+            "cx": -0.25000000000000006,
+            "cy": 1.7499999999999998,
+            "r": 1.4577379737113247,
+            "isDiameter": false,
+            "ix1": 0.7363332652783418,
+            "iy1": 0.6766190378969064,
+            "ix2": -0.8963332652783419,
+            "iy2": 0.44338096210309424
+        },
+        {
+            "id": 7,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3,
+            "y1": 0.4,
+            "x2": -0.4,
+            "y2": 0.3,
+            "cx": -0.25000000000000006,
+            "cy": 1.7499999999999998,
+            "r": 1.4577379737113247,
+            "isDiameter": false,
+            "ix1": 0.7363332652783418,
+            "iy1": 0.6766190378969064,
+            "ix2": -0.8963332652783419,
+            "iy2": 0.44338096210309424
+        },
+        {
+            "id": 8,
+            "type": "FreePointOnLine",
+            "kind": "point",
+            "defined": true,
+            "x": -0.4,
+            "y": 0.0
+        },
+        {
+            "id": 9,
+            "type": "FreePointOnLine",
+            "kind": "point",
+            "defined": true,
+            "x": -0.21845087477076097,
+            "y": 0.29260346758431277
+        },
+        {
+            "id": 10,
+            "type": "FreePointOnRay",
+            "kind": "point",
+            "defined": true,
+            "x": -0.1795042340722376,
+            "y": 0.29396760098332364
+        },
+        {
+            "id": 11,
+            "type": "FreePointOnSegment",
+            "kind": "point",
+            "defined": true,
+            "x": 0.13093175018639575,
+            "y": 0.34291400344544365
+        },
+        {
+            "id": 12,
+            "type": "FreePointOnSegment",
+            "kind": "point",
+            "defined": true,
+            "x": -0.043844718719116854,
+            "y": 0.30691303103381884
+        },
+        {
+            "id": 13,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.18000000000000005,
+            "cy": 0.2400000000000001,
+            "r": 0.5830951894845298
+        },
+        {
+            "id": 14,
+            "type": "FreePointOnCircle",
+            "kind": "point",
+            "defined": true,
+            "x": 0.39128906350776477,
+            "y": 0.7834675074390478
+        },
+        {
+            "id": 15,
+            "type": "FreePointOnCircle",
+            "kind": "point",
+            "defined": true,
+            "x": 0.7630951894845298,
+            "y": 0.2400000000000001
+        },
+        {
+            "id": 16,
+            "type": "Midpoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.04384471871911697,
+            "y": 0.30691303103381884
+        },
+        {
+            "id": 17,
+            "type": "Midpoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.2679491924311227,
+            "y": 0.0
+        },
+        {
+            "id": 18,
+            "type": "FreePointOnLine",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 19,
+            "type": "Midpoint",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 20,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": false
+        },
+        {
+            "id": 21,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": false
+        },
+        {
+            "id": 22,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": false
+        },
+        {
+            "id": 23,
+            "type": "FreePointOnCircle",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 24,
+            "type": "Ray",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": 0.5,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -1.0,
+            "iy1": -0.0,
+            "ix2": 1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 25,
+            "type": "FreePointOnRay",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5,
+            "y": 0.0
+        },
+        {
+            "id": 26,
+            "type": "FreePointOnRay",
+            "kind": "point",
+            "defined": true,
+            "x": -0.2,
+            "y": 0.0
+        },
+        {
+            "id": 27,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": 0.3,
+            "y2": 0.4,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -0.6,
+            "iy1": -0.8,
+            "ix2": 0.6,
+            "iy2": 0.8
+        },
+        {
+            "id": 28,
+            "type": "FreePointOnSegment",
+            "kind": "point",
+            "defined": true,
+            "x": 0.21,
+            "y": 0.27999999999999997
+        }
+    ]
+}

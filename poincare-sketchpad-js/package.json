@@ -1,0 +1,39 @@
+{
+  "name": "poincare-sketchpad-js",
+  "version": "1.0.0",
+  "description": "Show Poincare Sketchpad diagrams on web pages as inline SVG, static or with draggable points.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/poincare-sketchpad.js",
+  "module": "./dist/poincare-sketchpad.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/poincare-sketchpad.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cartowong/poincare-sketchpad.git",
+    "directory": "poincare-sketchpad-js"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "update-demo": "npm run build && cp dist/poincare-sketchpad.min.js ../docs/poincare-sketchpad-js/poincare-sketchpad.min.js",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.25.0",
+    "happy-dom": "^18.0.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

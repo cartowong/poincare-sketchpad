@@ -1,0 +1,446 @@
+{
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.4,
+            "y": 0.3
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.5,
+            "y": 0.2
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.1,
+            "y": -0.5
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.0,
+            "y": 0.0
+        },
+        {
+            "id": 4,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5,
+            "y": 0.0
+        },
+        {
+            "id": 5,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.2,
+            "y": -0.2
+        },
+        {
+            "id": 6,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.4,
+            "y1": 0.3,
+            "x2": -0.5,
+            "y2": 0.2,
+            "cx": -0.2978260869565217,
+            "cy": 2.480434782608696,
+            "r": 2.2893791928920124,
+            "isDiameter": false,
+            "ix1": 0.8621387674109731,
+            "iy1": 0.5066722271124481,
+            "ix2": -0.9575766199835698,
+            "iy2": 0.2881787932184495
+        },
+        {
+            "id": 7,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": 0.5,
+            "y2": 0.0,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": -1.0,
+            "iy1": -0.0,
+            "ix2": 1.0,
+            "iy2": 0.0
+        },
+        {
+            "id": 8,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.4,
+            "y1": 0.3,
+            "x2": -0.5,
+            "y2": 0.2,
+            "cx": -0.2978260869565217,
+            "cy": 2.480434782608696,
+            "r": 2.2893791928920124,
+            "isDiameter": false,
+            "ix1": 0.8621387674109731,
+            "iy1": 0.5066722271124481,
+            "ix2": -0.9575766199835698,
+            "iy2": 0.2881787932184495
+        },
+        {
+            "id": 9,
+            "type": "FreePointOnLine",
+            "kind": "point",
+            "defined": true,
+            "x": 0.1611816012020491,
+            "y": 0.2375417777914337
+        },
+        {
+            "id": 10,
+            "type": "FreePointOnLine",
+            "kind": "point",
+            "defined": true,
+            "x": 0.3999999999999999,
+            "y": 0.0
+        },
+        {
+            "id": 11,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.1,
+            "y1": -0.5,
+            "x2": -0.004189248469666184,
+            "y2": 0.20996467799812743,
+            "cx": 20.807675438596434,
+            "cy": 2.901535087719289,
+            "r": 20.98519151743046,
+            "isDiameter": false,
+            "ix1": 0.18509508010056014,
+            "iy1": -0.9827206171250134,
+            "ix2": -0.09081007704637563,
+            "iy2": 0.9958682291883958
+        },
+        {
+            "id": 12,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.1611816012020491,
+            "y1": 0.2375417777914337,
+            "x2": 0.18123104035060442,
+            "y2": 0.13957229279825645,
+            "cx": 2.4058566494163673,
+            "cy": 0.6458778611161486,
+            "r": 2.2815136267445175,
+            "isDiameter": false,
+            "ix1": 0.15023880274224755,
+            "iy1": 0.9886497368383689,
+            "ix2": 0.6251805749645651,
+            "iy2": -0.7804801398414798
+        },
+        {
+            "id": 13,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.1,
+            "y1": -0.5,
+            "x2": 0.1,
+            "y2": 0.0,
+            "cx": 5.049999999999998,
+            "cy": -0.24999999999999994,
+            "r": 4.956309110618504,
+            "isDiameter": false,
+            "ix1": 0.14906797271055605,
+            "iy1": -0.9888269512467612,
+            "ix2": 0.24600341395089453,
+            "iy2": 0.9692689618080755
+        },
+        {
+            "id": 14,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.3999999999999999,
+            "y1": 0.0,
+            "x2": 0.3999999999999999,
+            "y2": 0.1,
+            "cx": 1.4500000000000002,
+            "cy": 0.05000000000000015,
+            "r": 1.0511898020814323,
+            "isDiameter": false,
+            "ix1": 0.7138049834223616,
+            "iy1": -0.7003445192484925,
+            "ix2": 0.6638672256037661,
+            "iy2": 0.747850457490773
+        },
+        {
+            "id": 15,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.0,
+            "y1": 0.0,
+            "x2": -0.024900388309035112,
+            "y2": 0.20738206613583246,
+            "cx": null,
+            "cy": null,
+            "r": null,
+            "isDiameter": true,
+            "ix1": 0.11921384604824634,
+            "iy1": -0.9928686010295547,
+            "ix2": -0.11921384604824634,
+            "iy2": 0.9928686010295547
+        },
+        {
+            "id": 16,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": -0.2,
+            "y1": -0.2,
+            "x2": -0.2,
+            "y2": -0.0,
+            "cx": -2.6,
+            "cy": -0.10000000000000002,
+            "r": 2.4020824298928627,
+            "isDiameter": false,
+            "ix1": -0.34856599069582195,
+            "iy1": -0.9372842419086327,
+            "ix2": -0.4195285440161429,
+            "iy2": 0.9077421444197109
+        },
+        {
+            "id": 17,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.4,
+            "y1": 0.3,
+            "x2": 0.4304810181346589,
+            "y2": 0.20475868788453933,
+            "cx": 1.1877823445848341,
+            "cy": 0.4996235405535544,
+            "r": 0.8126811062050815,
+            "isDiameter": false,
+            "ix1": 0.4708045769007398,
+            "iy1": 0.8822375249156632,
+            "ix2": 0.9598701551482727,
+            "iy2": -0.28044479894558727
+        },
+        {
+            "id": 18,
+            "type": "ReflectionPoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.06720452870426999,
+            "y": 0.7526634363582196
+        },
+        {
+            "id": 19,
+            "type": "ReflectionPoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.1,
+            "y": 0.5
+        },
+        {
+            "id": 20,
+            "type": "ReflectionPoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.161181601202049,
+            "y": 0.23754177779143415
+        },
+        {
+            "id": 21,
+            "type": "ReflectionPoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.047718926286298424,
+            "y": 0.3974255101654487
+        },
+        {
+            "id": 22,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.1,
+            "y1": -0.5,
+            "x2": -0.004189248469666184,
+            "y2": 0.20996467799812743,
+            "cx": 20.807675438596434,
+            "cy": 2.901535087719289,
+            "r": 20.98519151743046,
+            "isDiameter": false,
+            "ix1": 0.18509508010056014,
+            "iy1": -0.9827206171250134,
+            "ix2": -0.09081007704637563,
+            "iy2": 0.9958682291883958
+        },
+        {
+            "id": 23,
+            "type": "GeodesicGeodesicIntersection",
+            "kind": "point",
+            "defined": true,
+            "x": -0.004189248469662288,
+            "y": 0.20996467799811702
+        },
+        {
+            "id": 24,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": -0.5,
+            "vy": 0.2,
+            "start": -0.08842467771828984,
+            "sweep": -0.5763498170990559
+        },
+        {
+            "id": 25,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": 0.4,
+            "vy": 0.3,
+            "start": -2.831853533523712,
+            "sweep": -5.5852146353214644
+        },
+        {
+            "id": 26,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": 0.0,
+            "vy": 0.0,
+            "start": 0.6435011087932843,
+            "sweep": -0.6435011087932843
+        },
+        {
+            "id": 27,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": 0.0,
+            "vy": 0.0,
+            "start": 0.0,
+            "sweep": -5.639684198386302
+        },
+        {
+            "id": 28,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": -0.5,
+            "vy": 0.2,
+            "start": -0.08842467771828984,
+            "sweep": -6.283185307179586
+        },
+        {
+            "id": 29,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": 0.4,
+            "vy": 0.3,
+            "start": 0.0,
+            "sweep": -2.831853533523712
+        },
+        {
+            "id": 30,
+            "type": "Region",
+            "kind": "region",
+            "defined": true,
+            "points": [
+                [
+                    0.4,
+                    0.3
+                ],
+                [
+                    -0.5,
+                    0.2
+                ],
+                [
+                    0.1,
+                    -0.5
+                ]
+            ]
+        },
+        {
+            "id": 31,
+            "type": "Region",
+            "kind": "region",
+            "defined": true,
+            "points": [
+                [
+                    0.4,
+                    0.3
+                ],
+                [
+                    -0.5,
+                    0.2
+                ],
+                [
+                    0.1,
+                    -0.5
+                ],
+                [
+                    -0.2,
+                    -0.2
+                ]
+            ]
+        },
+        {
+            "id": 32,
+            "type": "Region",
+            "kind": "region",
+            "defined": false
+        },
+        {
+            "id": 33,
+            "type": "FreePointOnLine",
+            "kind": "point",
+            "defined": false
+        },
+        {
+            "id": 34,
+            "type": "Region",
+            "kind": "region",
+            "defined": false
+        },
+        {
+            "id": 35,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": false
+        },
+        {
+            "id": 36,
+            "type": "PerpendicularLine",
+            "kind": "geodesic",
+            "defined": false
+        },
+        {
+            "id": 37,
+            "type": "Region",
+            "kind": "region",
+            "defined": false
+        }
+    ]
+}

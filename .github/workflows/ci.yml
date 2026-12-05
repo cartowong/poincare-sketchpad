@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
     branches: [main]
+    # The JS library has its own workflow (js.yml), but the Gradle golden test reads its fixtures.
+    paths:
+      - '**'
+      - '!poincare-sketchpad-js/**'
+      - 'poincare-sketchpad-js/fixtures/**'
 
 jobs:
   test:

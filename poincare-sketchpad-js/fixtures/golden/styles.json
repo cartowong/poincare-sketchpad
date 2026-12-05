@@ -1,0 +1,159 @@
+{
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.2,
+            "y": 0.1
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.4,
+            "y": 0.3
+        },
+        {
+            "id": 2,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.1,
+            "y": -0.5
+        },
+        {
+            "id": 3,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": 0.5,
+            "y": -0.2
+        },
+        {
+            "id": 4,
+            "type": "FreePoint",
+            "kind": "point",
+            "defined": true,
+            "x": -0.1,
+            "y": -0.1
+        },
+        {
+            "id": 5,
+            "type": "Line",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": 0.2,
+            "y1": 0.1,
+            "x2": -0.4,
+            "y2": 0.3,
+            "cx": 0.95,
+            "cy": 3.3500000000000005,
+            "r": 3.335416016031584,
+            "isDiameter": false,
+            "ix1": 0.9998881363881077,
+            "iy1": 0.014957095651133678,
+            "ix2": -0.8431871054602728,
+            "iy2": 0.5376202239364951
+        },
+        {
+            "id": 6,
+            "type": "Segment",
+            "kind": "geodesic",
+            "defined": true,
+            "x1": -0.4,
+            "y1": 0.3,
+            "x2": 0.1,
+            "y2": -0.5,
+            "cx": -2.949999999999999,
+            "cy": -1.8499999999999992,
+            "r": 3.335416016031582,
+            "isDiameter": false,
+            "ix1": -0.7522078045079118,
+            "iy1": 0.658925958539643,
+            "ix2": 0.26560986636358164,
+            "iy2": -0.9640805977149007
+        },
+        {
+            "id": 7,
+            "type": "Circle",
+            "kind": "circle",
+            "defined": true,
+            "cx": 0.1333333333333334,
+            "cy": 0.0666666666666667,
+            "r": 0.5676462121975466
+        },
+        {
+            "id": 8,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": -0.4,
+            "vy": 0.3,
+            "start": -0.4167022607393983,
+            "sweep": -0.453597696107772
+        },
+        {
+            "id": 9,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": -0.4,
+            "vy": 0.3,
+            "start": -0.8702999568471703,
+            "sweep": -5.829587611071815
+        },
+        {
+            "id": 10,
+            "type": "Angle",
+            "kind": "angle",
+            "defined": true,
+            "vx": -0.4,
+            "vy": 0.3,
+            "start": -0.8702999568471703,
+            "sweep": -5.97548235997047
+        },
+        {
+            "id": 11,
+            "type": "Region",
+            "kind": "region",
+            "defined": true,
+            "points": [
+                [
+                    0.2,
+                    0.1
+                ],
+                [
+                    -0.4,
+                    0.3
+                ],
+                [
+                    0.1,
+                    -0.5
+                ]
+            ]
+        },
+        {
+            "id": 12,
+            "type": "Region",
+            "kind": "region",
+            "defined": true,
+            "points": [
+                [
+                    0.2,
+                    0.1
+                ],
+                [
+                    -0.4,
+                    0.3
+                ],
+                [
+                    -0.1,
+                    -0.1
+                ]
+            ]
+        }
+    ]
+}

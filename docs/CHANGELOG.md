@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 2026-12-05
+
+### Added
+
+- `poincare-sketchpad-js`, a companion TypeScript library that shows saved diagrams on web pages as inline SVG, static or with draggable points (`<poincare-diagram>` element and `PoincareSketchpad.render`), with a demo page on the product website. Not yet published to npm
+- `JsGoldenTest`, which writes and checks the geometry goldens the library's tests compare against
+- CI workflow `js.yml` for the library; the Gradle workflow now skips library-only pull requests
+
 ## [1.7.0] - 2026-11-26
 
 ### Added

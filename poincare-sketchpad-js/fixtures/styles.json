@@ -1,0 +1,160 @@
+{
+  "appName": "PoincareSketchpad",
+  "version": "1.7.0",
+  "model": "poincare",
+  "objects": [
+    {
+      "id": 0,
+      "type": "FreePoint",
+      "x": 0.2,
+      "y": 0.1
+    },
+    {
+      "id": 1,
+      "type": "FreePoint",
+      "x": -0.4,
+      "y": 0.3
+    },
+    {
+      "id": 2,
+      "type": "FreePoint",
+      "x": 0.1,
+      "y": -0.5
+    },
+    {
+      "id": 3,
+      "type": "FreePoint",
+      "x": 0.5,
+      "y": -0.2
+    },
+    {
+      "id": 4,
+      "type": "FreePoint",
+      "x": -0.1,
+      "y": -0.1
+    },
+    {
+      "id": 5,
+      "type": "Line",
+      "parentIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 6,
+      "type": "Segment",
+      "parentIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "type": "Circle",
+      "parentIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 8,
+      "type": "Angle",
+      "parentIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 9,
+      "type": "Angle",
+      "parentIds": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": 10,
+      "type": "Angle",
+      "parentIds": [
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "id": 11,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 12,
+      "type": "Region",
+      "pointIds": [
+        0,
+        1,
+        4
+      ]
+    }
+  ],
+  "metadata": {
+    "0": {
+      "color": "red",
+      "size": "large",
+      "label": "A",
+      "labelVisible": true
+    },
+    "1": {
+      "color": "brown",
+      "size": "small",
+      "label": "B",
+      "labelVisible": true,
+      "labelOffsetX": -14,
+      "labelOffsetY": 12.5
+    },
+    "2": {
+      "color": "purple",
+      "visible": false
+    },
+    "3": {
+      "isLocked": true
+    },
+    "5": {
+      "color": "green",
+      "strokeStyle": "dashed",
+      "strokeThickness": "thick",
+      "labelAnchorT": 0.3,
+      "label": "l",
+      "labelVisible": true
+    },
+    "6": {
+      "strokeThickness": "thin",
+      "color": "yellow"
+    },
+    "7": {
+      "color": "red",
+      "strokeStyle": "dashed",
+      "labelAnchorAngle": 1.0,
+      "label": "c",
+      "labelVisible": true
+    },
+    "8": {
+      "size": "small",
+      "color": "brown"
+    },
+    "9": {
+      "size": "large"
+    },
+    "11": {
+      "color": "purple",
+      "label": "R",
+      "labelVisible": true
+    }
+  }
+}
