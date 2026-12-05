@@ -1,7 +1,7 @@
 # Poincare Sketchpad — Handoff Document
 
 **Date:** 2026-12-05
-**Branch:** `feature/poincare-sketchpad-js`
+**Branch:** `main`
 
 ## Current State
 
@@ -10,7 +10,7 @@
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
-- **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`. Work happens on branch `feature/poincare-sketchpad-js`.
+- **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`.
 - **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs the Gradle tests on PRs and skips PRs that only touch `poincare-sketchpad-js/` (except its `fixtures/`, which the golden test reads); `js.yml` runs the library's `npm test` and `npm run build` on PRs that touch `poincare-sketchpad-js/`; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
 
 ## Package Structure

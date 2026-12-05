@@ -1,7 +1,7 @@
 # poincare-sketchpad-js — Handoff Document
 
 **Date:** 2026-12-05
-**Branch:** `feature/poincare-sketchpad-js`
+**Branch:** `main`
 
 ## Current State
 

@@ -280,4 +280,4 @@ Enabled by `interactive`. Dragging points is the only interaction.
 
 ## 12. Order of work
 
-On branch `feature/poincare-sketchpad-js`: this spec, scaffold, parse and validation, geometry with the Kotlin golden test, scene and SVG rendering, the custom element, dragging, demo page, CI, docs.
+Done on branch `feature/poincare-sketchpad-js`, since merged into `main`: this spec, scaffold, parse and validation, geometry with the Kotlin golden test, scene and SVG rendering, the custom element, dragging, demo page, CI, docs.
