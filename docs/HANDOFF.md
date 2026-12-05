@@ -10,6 +10,7 @@
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
+- **Planned sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. The design is agreed in `poincare-sketchpad-js/docs/SPEC.md`; nothing is implemented yet. Work happens on branch `feature/poincare-sketchpad-js`.
 - **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs tests on PRs; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
 
 ## Package Structure
