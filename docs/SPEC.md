@@ -449,7 +449,7 @@ All File menu items are disabled during construction recording.
 | *(separator)* | | |
 | Show | Cmd+Shift+I | Make selected objects visible |
 | Hide | Cmd+I | Hide selected objects (also hides their labels) |
-| Delete | Delete | Delete selected objects and descendants (with confirmation) |
+| Delete | Delete or Backspace | Delete selected objects and descendants (with confirmation). The menu shows Delete; Backspace is handled by a scene key handler and is ignored while a text field has focus |
 | *(separator)* | | |
 | Undo | Cmd+Z | Undo |
 | Redo | Cmd+Shift+Z | Redo |

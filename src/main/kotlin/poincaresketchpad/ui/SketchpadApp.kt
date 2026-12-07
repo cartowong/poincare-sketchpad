@@ -753,6 +753,18 @@ class SketchpadApp : Application() {
         val scene = Scene(root, 1440.0, 720.0)
         scene.stylesheets.add(javaClass.getResource("/styles/geometry.css")?.toExternalForm() ?: "")
 
+        // Backspace also deletes the selection: the key labeled "delete" on Mac keyboards
+        // sends BACK_SPACE, while the menu accelerator only matches DELETE (a menu item
+        // can carry one accelerator). A handler, not a filter, so text fields that consume
+        // Backspace keep it; the focus check covers non-editable ones that do not.
+        scene.addEventHandler(javafx.scene.input.KeyEvent.KEY_PRESSED) { e ->
+            if (e.code != javafx.scene.input.KeyCode.BACK_SPACE) return@addEventHandler
+            if (e.isShortcutDown || e.isAltDown || e.isShiftDown) return@addEventHandler
+            if (scene.focusOwner is TextInputControl) return@addEventHandler
+            e.consume()
+            deleteItem.fire()
+        }
+
         stage.title = "Poincar\u00E9 Sketchpad"
         val appIconStream = javaClass.getResourceAsStream("/icons/app-icon.png")
         if (appIconStream != null) {

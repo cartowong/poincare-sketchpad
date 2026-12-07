@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.8.0] - 2026-12-06
+
+### Added
+
+- Backspace deletes the selected objects, like the Delete key. The key labeled "delete" on Mac keyboards sends Backspace, so it previously did nothing
+- Product website: the hero diagram is a live, interactive `poincare-sketchpad-js` figure with a key naming each part of the construction; the app screenshot moves to its own section, and the key samples are drawn in hyperbolic shapes
+
 ## [1.7.1] - 2026-12-05
 
 ### Added
