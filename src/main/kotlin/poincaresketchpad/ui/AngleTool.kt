@@ -6,12 +6,6 @@ import poincaresketchpad.model.ManagerState
 import poincaresketchpad.model.UndoManager
 import javafx.scene.Group
 import javafx.scene.input.MouseEvent
-import javafx.scene.paint.Color
-import javafx.scene.shape.Arc
-import javafx.scene.shape.ArcType
-import javafx.scene.shape.Circle as FxCircle
-import kotlin.math.PI
-import kotlin.math.atan2
 
 class AngleTool(
     private val manager: GeometricObjectManager,
@@ -21,11 +15,6 @@ class AngleTool(
     private val canvasPane: DiskCanvasPane,
     private val requestRender: () -> Unit
 ) : Tool {
-
-    private companion object {
-        const val POINT_RADIUS = 4.0
-        const val ANGLE_ARC_RADIUS = 25.0
-    }
 
     private var pointAId: Int? = null
     private var pointAX: Double = 0.0
@@ -56,11 +45,9 @@ class AngleTool(
 
         val hit = hitTester.hitTest(e.x, e.y)
         if (hit is HitResult.IntersectionPreview) {
-            val screenX = canvasPane.modelToScreenX(hit.candidate.x)
-            val screenY = canvasPane.modelToScreenY(hit.candidate.y)
-            val ghost = FxCircle(screenX, screenY, POINT_RADIUS)
-            ghost.fill = Color.BLACK; ghost.opacity = 0.4; ghost.isMouseTransparent = true
-            previewGroup.children.add(ghost)
+            previewGroup.children.add(
+                GeometryRenderer.createPreviewPoint(hit.candidate.x, hit.candidate.y, canvasPane.viewportParams())
+            )
         }
 
         if (vertexId != null) {
@@ -68,30 +55,11 @@ class AngleTool(
             val targetX = resolveTargetX(hit, worldX)
             val targetY = resolveTargetY(hit, worldY)
 
-            // Compute tangent directions at vertex in model space
-            val arcVA = HyperbolicUtils.geodesicArc(vertexX, vertexY, pointAX, pointAY)
-            val (taX, taY) = HyperbolicUtils.tangentAtPoint(vertexX, vertexY, vertexX, vertexY, pointAX, pointAY, arcVA)
-
-            val arcVC = HyperbolicUtils.geodesicArc(vertexX, vertexY, targetX, targetY)
-            val (tcX, tcY) = HyperbolicUtils.tangentAtPoint(vertexX, vertexY, vertexX, vertexY, targetX, targetY, arcVC)
-
-            // Model-space tangent angle = JavaFX angle (y-flips cancel)
-            val startDeg = Math.toDegrees(atan2(taY, taX))
-            var sweep = atan2(tcY, tcX) - atan2(taY, taX)
-            while (sweep >= 0) sweep -= 2 * PI
-            while (sweep < -2 * PI) sweep += 2 * PI
-            val sweepDeg = Math.toDegrees(sweep)
-
-            val vertexScreenX = canvasPane.modelToScreenX(vertexX)
-            val vertexScreenY = canvasPane.modelToScreenY(vertexY)
-
-            val arc = Arc(vertexScreenX, vertexScreenY, ANGLE_ARC_RADIUS, ANGLE_ARC_RADIUS, startDeg, sweepDeg)
-            arc.type = ArcType.ROUND
-            arc.fill = Color.web("#4CAF50", 0.2)
-            arc.stroke = Color.web("#4CAF50", 0.5)
-            arc.strokeWidth = 1.0
-            arc.isMouseTransparent = true
-            previewGroup.children.add(arc)
+            previewGroup.children.add(
+                GeometryRenderer.createPreviewAngle(
+                    pointAX, pointAY, vertexX, vertexY, targetX, targetY, canvasPane.viewportParams()
+                )
+            )
         }
     }
 

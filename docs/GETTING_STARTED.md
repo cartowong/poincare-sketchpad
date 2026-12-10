@@ -321,7 +321,7 @@ For shot 10, the preview state at a = 0.3 + 0.3i is exactly `stage-6-moved.json`
 Things the draft could not confirm from the code, to check while capturing or before the page ships:
 
 - That following sections 1–7 click by click gives the states in the stage files. In particular that dragging a label with **Label** works (the handoff lists label drag as not manually verified) and where step 9 puts it.
-App bugs that touch this page are recorded in `docs/HANDOFF.md` under Known Issues / Gaps, each with the page change its fix needs: SVG angle sectors (section 6 recommends SVG), no way to reset the view (the "getting around" tip and the capture rule against Space), the intersection dot after moving the view, transformation mode not locking the UI, and tables not refreshed after a transformation (section 5).
+App bugs that touch this page are recorded in `docs/HANDOFF.md` under Known Issues / Gaps, each with the page change its fix needs: no way to reset the view (the "getting around" tip and the capture rule against Space), transformation mode not locking the UI, and tables not refreshed after a transformation (section 5).
 
 ## Notes for the design session
 

@@ -52,8 +52,8 @@
     <line x1="38.79" y1="112.00" x2="385.21" y2="312.00" stroke="#d9d9d9" stroke-width="0.5"/>
     <path d="M 212.00 212.00 L 312.00 212.00 A 190.85 190.85 0 0 0 272.00 312.00 L 212.00 212.00 Z" fill="#F44336" fill-opacity="0.3" stroke="none"/>
     <path d="M 232.00 172.00 A 457.13 457.13 0 0 1 132.00 152.00 A 287.47 287.47 0 0 1 152.00 272.00 A 255.66 255.66 0 0 1 272.00 312.00 A 711.89 711.89 0 0 1 232.00 172.00 Z" fill="#FFEB3B" fill-opacity="0.3" stroke="none"/>
-    <path d="M 232.00 172.00 L 202.11 169.43 A 30.00 30.00 0 1 0 237.25 201.54 Z" fill="#795548" fill-opacity="0.3" stroke="#795548" stroke-opacity="0.7" stroke-width="1"/>
-    <path d="M 212.00 212.00 L 222.29 229.15 A 20.00 20.00 0 1 0 232.00 212.00 Z" fill="#4CAF50" fill-opacity="0.3" stroke="#4CAF50" stroke-opacity="0.7" stroke-width="1"/>
+    <path d="M 232.00 172.00 L 202.11 169.43 A 30.00 30.00 0 1 1 237.25 201.54 Z" fill="#795548" fill-opacity="0.3" stroke="#795548" stroke-opacity="0.7" stroke-width="1"/>
+    <path d="M 212.00 212.00 L 222.29 229.15 A 20.00 20.00 0 1 1 232.00 212.00 Z" fill="#4CAF50" fill-opacity="0.3" stroke="#4CAF50" stroke-opacity="0.7" stroke-width="1"/>
     <path d="M 403.43 154.10 A 457.13 457.13 0 0 1 39.55 110.70" fill="none" stroke="#4CAF50" stroke-width="3.00" stroke-dasharray="6,4"/>
     <line x1="212.00" y1="212.00" x2="70.58" y2="353.42" stroke="#9C27B0" stroke-width="1.00"/>
     <path d="M 132.00 152.00 A 1231.89 1231.89 0 0 1 319.03 380.95" fill="none" stroke="#795548" stroke-width="2.00"/>

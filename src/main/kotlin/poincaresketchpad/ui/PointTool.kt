@@ -18,21 +18,13 @@ class PointTool(
     private val requestRender: () -> Unit
 ) : Tool {
 
-    private companion object {
-        const val POINT_RADIUS = 4.0
-    }
-
     override fun onMouseMoved(e: MouseEvent, worldX: Double, worldY: Double) {
         previewGroup.children.clear()
         val hit = hitTester.hitTest(e.x, e.y)
         if (hit is HitResult.IntersectionPreview) {
-            val screenX = canvasPane.modelToScreenX(hit.candidate.x)
-            val screenY = canvasPane.modelToScreenY(hit.candidate.y)
-            val ghost = FxCircle(screenX, screenY, POINT_RADIUS)
-            ghost.fill = Color.BLACK
-            ghost.opacity = 0.4
-            ghost.isMouseTransparent = true
-            previewGroup.children.add(ghost)
+            previewGroup.children.add(
+                GeometryRenderer.createPreviewPoint(hit.candidate.x, hit.candidate.y, canvasPane.viewportParams())
+            )
         }
     }
 

@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Previews of the point, line, ray, segment, circle, angle and region tools appear in the right place after the view is moved with Space-click or Space-drag, and the region tool closes the polygon at the first point as drawn on screen
+- Angles in exported SVG files are drawn as arcs centered on the vertex, matching PNG and PDF
+
 ## [1.8.0] - 2026-12-06
 
 ### Added

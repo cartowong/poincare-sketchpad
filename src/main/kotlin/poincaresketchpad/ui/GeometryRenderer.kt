@@ -339,6 +339,45 @@ object GeometryRenderer {
         return nodes
     }
 
+    /**
+     * Create a preview of the hyperbolic circle centered at one model point and passing through another.
+     * Returns null if degenerate.
+     */
+    fun createPreviewCircle(
+        centerX: Double, centerY: Double,
+        throughX: Double, throughY: Double,
+        vp: ViewportParams
+    ): FxCircle? {
+        val screenCircle = computeViewportCircle(centerX, centerY, throughX, throughY, vp) ?: return null
+        return FxCircle(screenCircle.cx, screenCircle.cy, screenCircle.r).apply {
+            fill = Color.TRANSPARENT
+            stroke = Color.BLACK
+            strokeWidth = DEFAULT_STROKE_WIDTH
+            opacity = PREVIEW_OPACITY
+            isMouseTransparent = true
+        }
+    }
+
+    /**
+     * Create a preview angle sector at vertex V, from the direction of A to the direction of C (model points).
+     */
+    fun createPreviewAngle(
+        ax: Double, ay: Double,
+        vertexX: Double, vertexY: Double,
+        cx: Double, cy: Double,
+        vp: ViewportParams
+    ): Arc {
+        val (startDeg, sweepDeg) = computeViewportAngle(ax, ay, vertexX, vertexY, cx, cy, vp)
+        val (svx, svy) = vp.modelToScreen(vertexX, vertexY)
+        return Arc(svx, svy, DEFAULT_ANGLE_ARC_RADIUS, DEFAULT_ANGLE_ARC_RADIUS, startDeg, sweepDeg).apply {
+            type = ArcType.ROUND
+            fill = Color.web("#4CAF50", 0.2)
+            stroke = Color.web("#4CAF50", 0.5)
+            strokeWidth = 1.0
+            isMouseTransparent = true
+        }
+    }
+
     // --- Private rendering helpers ---
 
     private fun renderGeodesic(
@@ -524,21 +563,7 @@ object GeometryRenderer {
         val pV = manager.getObject(angle.vertexId) as? PointLike ?: return
         val pC = manager.getObject(angle.pointCId) as? PointLike ?: return
 
-        val (vaX, vaY) = vp.applyViewport(pA.x, pA.y)
-        val (vvX, vvY) = vp.applyViewport(pV.x, pV.y)
-        val (vcX, vcY) = vp.applyViewport(pC.x, pC.y)
-
-        val arcVA = HyperbolicUtils.geodesicArc(vvX, vvY, vaX, vaY)
-        val (taX, taY) = HyperbolicUtils.tangentAtPoint(vvX, vvY, vvX, vvY, vaX, vaY, arcVA)
-        val arcVC = HyperbolicUtils.geodesicArc(vvX, vvY, vcX, vcY)
-        val (tcX, tcY) = HyperbolicUtils.tangentAtPoint(vvX, vvY, vvX, vvY, vcX, vcY, arcVC)
-
-        // Model-space tangent angle = JavaFX angle (y-flips cancel)
-        val startAngleDeg = Math.toDegrees(atan2(taY, taX))
-        val endAngleDeg = Math.toDegrees(atan2(tcY, tcX))
-        var sweepDeg = endAngleDeg - startAngleDeg
-        while (sweepDeg >= 0) sweepDeg -= 360.0
-        while (sweepDeg < -360.0) sweepDeg += 360.0
+        val (startAngleDeg, sweepDeg) = computeViewportAngle(pA.x, pA.y, pV.x, pV.y, pC.x, pC.y, vp)
 
         val objColor = resolveColor(meta.color)
         val arcRadius = StyleUtils.angleArcRadius(meta.size)
@@ -706,8 +731,16 @@ object GeometryRenderer {
         val centerPt = manager.getObject(circle.centerId) as? PointLike ?: return null
         val radiusPt = manager.getObject(circle.radiusPointId) as? PointLike ?: return null
 
-        val (vcx, vcy) = vp.applyViewport(centerPt.x, centerPt.y)
-        val (vrx, vry) = vp.applyViewport(radiusPt.x, radiusPt.y)
+        return computeViewportCircle(centerPt.x, centerPt.y, radiusPt.x, radiusPt.y, vp)
+    }
+
+    private fun computeViewportCircle(
+        centerX: Double, centerY: Double,
+        throughX: Double, throughY: Double,
+        vp: ViewportParams
+    ): ScreenCircle? {
+        val (vcx, vcy) = vp.applyViewport(centerX, centerY)
+        val (vrx, vry) = vp.applyViewport(throughX, throughY)
 
         // Recompute the Euclidean circle from the viewport-transformed center and radius point
         val hDist = HyperbolicUtils.hyperbolicDistance(vcx, vcy, vrx, vry)
@@ -729,6 +762,32 @@ object GeometryRenderer {
             vp.diskCenterY - ecy * vp.displayScale,
             er * vp.displayScale
         )
+    }
+
+    /**
+     * Start and sweep (in [-360, 0), clockwise) of the angle A-V-C in viewport space, as JavaFX arc degrees.
+     */
+    private fun computeViewportAngle(
+        ax: Double, ay: Double,
+        vertexX: Double, vertexY: Double,
+        cx: Double, cy: Double,
+        vp: ViewportParams
+    ): Pair<Double, Double> {
+        val (vaX, vaY) = vp.applyViewport(ax, ay)
+        val (vvX, vvY) = vp.applyViewport(vertexX, vertexY)
+        val (vcX, vcY) = vp.applyViewport(cx, cy)
+
+        val arcVA = HyperbolicUtils.geodesicArc(vvX, vvY, vaX, vaY)
+        val (taX, taY) = HyperbolicUtils.tangentAtPoint(vvX, vvY, vvX, vvY, vaX, vaY, arcVA)
+        val arcVC = HyperbolicUtils.geodesicArc(vvX, vvY, vcX, vcY)
+        val (tcX, tcY) = HyperbolicUtils.tangentAtPoint(vvX, vvY, vvX, vvY, vcX, vcY, arcVC)
+
+        // Model-space tangent angle = JavaFX angle (y-flips cancel)
+        val startDeg = Math.toDegrees(atan2(taY, taX))
+        var sweepDeg = Math.toDegrees(atan2(tcY, tcX)) - startDeg
+        while (sweepDeg >= 0) sweepDeg -= 360.0
+        while (sweepDeg < -360.0) sweepDeg += 360.0
+        return Pair(startDeg, sweepDeg)
     }
 
     private data class ScreenCircle(val cx: Double, val cy: Double, val r: Double)

@@ -45,8 +45,9 @@ internal class SvgExportCanvas(private val page: PageGeometry, width: Int, heigh
         val y1 = cy + r * sin(svgStart)
         val x2 = cx + r * cos(svgEnd)
         val y2 = cy + r * sin(svgEnd)
-        val largeArc = if (-sweep > PI) 1 else 0
-        val d = "M ${fmt(cx)} ${fmt(cy)} L ${fmt(x1)} ${fmt(y1)} A ${fmt(r)} ${fmt(r)} 0 $largeArc 0 ${fmt(x2)} ${fmt(y2)} Z"
+        val largeArc = if (abs(sweep) > PI) 1 else 0
+        val sweepFlag = if (sweep < 0) 1 else 0
+        val d = "M ${fmt(cx)} ${fmt(cy)} L ${fmt(x1)} ${fmt(y1)} A ${fmt(r)} ${fmt(r)} 0 $largeArc $sweepFlag ${fmt(x2)} ${fmt(y2)} Z"
         pathElement(d, fill, stroke)
     }
 

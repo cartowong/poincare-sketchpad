@@ -210,7 +210,7 @@ From `model/StyleUtils.kt` and `export/ExportRenderer.kt`:
 
 The sector is centred on the vertex, bounded by the tangent directions of the two geodesic sides, with a negative (clockwise) sweep as in `geometry/Angle.kt`.
 
-The library computes the correct arc itself. It must **not** copy the known `SvgExportCanvas` bug (sweep-flag always 0 for angle sectors, see the root `docs/HANDOFF.md`). The app's PNG and PDF output is the visual reference for angles.
+The library computes the correct arc itself. The app's PNG and PDF output is the visual reference for angles.
 
 ### 7.6 Labels
 

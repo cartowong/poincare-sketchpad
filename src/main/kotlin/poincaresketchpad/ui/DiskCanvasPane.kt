@@ -140,9 +140,6 @@ class DiskCanvasPane(
 
     // --- Coordinate conversion ---
 
-    fun modelToScreenX(mx: Double): Double = diskCenterX + mx * displayScale
-    fun modelToScreenY(my: Double): Double = diskCenterY - my * displayScale
-
     fun screenToModelX(sx: Double): Double = (sx - diskCenterX) / displayScale
     fun screenToModelY(sy: Double): Double = -(sy - diskCenterY) / displayScale
 
