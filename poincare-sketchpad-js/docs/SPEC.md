@@ -137,7 +137,7 @@ Objects are processed in ascending `id` order (the app sorts by id on load).
 
 ## 5. Validation
 
-The library carries one constant: the newest format it understands (`1.7` for library 1.0.0).
+The library carries one constant: the major version it reads (`1` for library 1.0.0). Like the app, it does not check the minor version.
 
 | Condition | Result |
 |---|---|
@@ -145,8 +145,7 @@ The library carries one constant: the newest format it understands (`1.7` for li
 | `appName !== "PoincareSketchpad"` | Error |
 | `model` missing or not `"poincare"` | Error |
 | Major version differs from the supported major | Error |
-| Same major, minor ≤ supported | Render |
-| Same major, minor > supported | Render with a console warning |
+| Same major, any minor | Render |
 | Unknown object `type`, or unknown `color`/`size`/`strokeStyle`/`strokeThickness` value | Error, whatever the version |
 
 ## 6. Frame and sizing

@@ -33,22 +33,15 @@ describe("validation", () => {
     expect(() => parseDiagram(input2)).toThrow(message);
   });
 
-  it("accepts the same major with an older or equal minor, without a warning", () => {
+  it("accepts every minor version of the same major, without a warning", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(parseDiagram({ ...ok, version: "1.7.0" }).objects).toHaveLength(1);
-    expect(parseDiagram({ ...ok, version: "1.0.0" }).objects).toHaveLength(1);
-    expect(parseDiagram({ ...ok, version: "1.3.4" }).objects).toHaveLength(1);
+    for (const version of ["1.0.0", "1.3.4", "1.99.0"]) {
+      expect(parseDiagram({ ...ok, version }).objects).toHaveLength(1);
+    }
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it("renders a newer minor version with a console warning", () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(parseDiagram({ ...ok, version: "1.8.0" }).objects).toHaveLength(1);
-    expect(warn).toHaveBeenCalledOnce();
-  });
-
-  it("rejects an unknown style value even in a newer minor version", () => {
-    vi.spyOn(console, "warn").mockImplementation(() => {});
+  it("rejects an unknown style value whatever the minor version", () => {
     const bad = file([fp(0, 0, 0)], { 0: { color: "teal" } }, { version: "1.9.0" });
     expect(() => parseDiagram(bad)).toThrow(/teal/);
   });

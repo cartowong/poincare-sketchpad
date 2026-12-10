@@ -11,6 +11,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 - **View → Reset View** undoes Space-click and Space-drag view moves
 - `LICENSE` file with the GNU General Public License v3.0; the README named the wrong license
 
+### Changed
+
+- `poincare-sketchpad-js` no longer checks the minor version of a diagram file: any file from the same major version is accepted without a console warning
+
 ### Fixed
 
 - **File → New** and **File → Open** reset the view and clear the selection
