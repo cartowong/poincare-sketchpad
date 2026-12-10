@@ -1,15 +1,16 @@
 # Poincare Sketchpad — Handoff Document
 
-**Date:** 2026-12-05
+**Date:** 2026-12-10
 **Branch:** `main`
 
 ## Current State
 
-- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 92 tests.
+- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 100 tests.
 - **Code:** All source files for all 10 phases are written (geometry, model, persistence, UI, export). The app has not been manually tested via `./gradlew run` yet.
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
+- **Planned site pages:** Getting Started and Download pages, modelled on Euclid Sketchpad's. Plans in `docs/GETTING_STARTED.md` (page text, 15 screenshots to capture, open questions) and `docs/DOWNLOAD_PAGE.md` (Download page and the shared navigation); stage diagrams in `docs/getting-started/`. Screenshots not captured, pages not built.
 - **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`.
 - **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs the Gradle tests on PRs and skips PRs that only touch `poincare-sketchpad-js/` (except its `fixtures/`, which the golden test reads); `js.yml` runs the library's `npm test` and `npm run build` on PRs that touch `poincare-sketchpad-js/`; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
 
@@ -78,9 +79,12 @@ src/test/kotlin/poincaresketchpad/
   persistence/
     DiagramSerializerTest.kt       # 8 tests
     ConstructionSerializerTest.kt  # 4 tests
+  ui/
+    PreviewViewportTest.kt         # 7 tests (previews and grid in a moved view)
   export/
     ExportRendererSnapshotTest.kt  # 8 tests (PNG/SVG goldens in src/test/resources/export-golden/)
     PdfExportTest.kt               # 5 tests (parse back with PDFBox)
+    ExportNumberFormatTest.kt      # 1 test (SVG numbers ignore the system locale)
 
 src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 ```
@@ -102,7 +106,7 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 - **Grid is concentric hyperbolic circles + radial diameters**, not a square grid. Follows the Mobius viewport transform.
 - **Model-space angles = JavaFX angles.** The Y-flip from model→screen and the `atan2` negation for JavaFX cancel out. Never negate model-space `atan2` results when passing to JavaFX `Arc`. This was the root cause of several rendering bugs.
 - **Angle sweep is negative (CW).** `sweepAngleRadians` is in [-2π, 0) — clockwise from tangent-to-A to tangent-to-C. `measureDegrees()` negates it to return a positive value.
-- **Label offsets are raw screen-pixel deltas, not y-inverted.** `labelOffsetX/Y` are added directly to the anchor's screen position: `text.x = sx + offsetX`, `text.y = sy + offsetY`. The default `offsetY = -10.0` means 10px UP in screen coords. The EuclideanSketchpad version uses `scaleY = -1.0` on text and a corresponding `baselineShift` in export, but PoincareSketchpad renders text directly in screen coords with no flip — so no negation or baseline compensation is needed anywhere. The LabelTool must use `modelToScreen` (with Möbius viewport), not the simpler `modelToScreenX/Y`.
+- **Label offsets are raw screen-pixel deltas, not y-inverted.** `labelOffsetX/Y` are added directly to the anchor's screen position: `text.x = sx + offsetX`, `text.y = sy + offsetY`. The default `offsetY = -10.0` means 10px UP in screen coords. The EuclideanSketchpad version uses `scaleY = -1.0` on text and a corresponding `baselineShift` in export, but PoincareSketchpad renders text directly in screen coords with no flip — so no negation or baseline compensation is needed anywhere. The LabelTool must use `modelToScreen` (with Möbius viewport); there is no per-axis version, because the view transform mixes x and y. Tool previews go through the `GeometryRenderer.createPreview*` helpers for the same reason.
 - **`ArcTo` sweep flag is `sweep < 0`, not `sweep > 0`.** When building region paths with `ArcTo` elements, the model-space sweep sign does not directly map to `sweepFlag`. The SVG/JavaFX `ArcTo` uses sweep flag + large arc flag to select among 4 candidate arcs (2 circles × 2 arcs each). `sweepFlag = sweep < 0` selects the correct orthogonal circle. The `ExportRenderer` had this right; `GeometryRenderer` had it inverted. Segments avoid this issue entirely because `createScreenArc` uses `Arc` with an explicit center.
 - **`PerpendicularLine` must store distinct `x1,y1` and `x2,y2`.** The renderer (`renderGeodesic`) early-returns when the two defining points are coincident. When the input point lies on the parent geodesic, the foot of perpendicular equals the point, so `recompute()` must override `x2,y2` with a distinct point along the perpendicular direction. Without this, the perpendicular line is invisible (both committed and in preview).
 - **`footOfPerpendicular` uses reflect + hyperbolic midpoint.** The foot of perpendicular from P to a geodesic G is the hyperbolic midpoint of P and its reflection through G (via circle inversion). A previous implementation incorrectly used the Euclidean nearest point on the arc circle, which is NOT the hyperbolic perpendicular foot. The Euclidean shortcut only works for diameters (handled separately).
@@ -112,14 +116,13 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 
 - **Export walker.** `ExportRenderer` walks the diagram once (background, disk clip, grid, 5 object passes) and draws through the internal `ExportCanvas` interface; `PngExportCanvas`, `SvgExportCanvas`, and `PdfExportCanvas` are the backends. Arc primitives (`sector`, `PathSegment.ArcTo`) carry center/radius/startAngle/sweep in the y-up convention (point at t is `(cx + r cos t, cy - r sin t)` in screen coords). The PDF backend applies a page-level y-flip + crop-offset transform so walker coordinates map 1:1 to points, converts arcs to ≤ 90° Béziers, and embeds a DejaVu Sans subset; unsupported label characters become `?` and `ExportRenderer.export` returns warnings (shown in a GUI alert / printed headless). PNG and SVG output is locked by golden tests: after an intentional rendering change, regenerate with `./gradlew test --tests '*ExportRendererSnapshotTest*' -PupdateGoldens` and review the diff. The test JVM pins `prism.order=sw` because GPU and software pipelines antialias differently, and PNG goldens are rendered with labels hidden because label glyphs rasterize differently per OS (label placement is pinned by the SVG goldens). CI runs the tests on macOS and Windows.
 - **Backspace deletes through a scene key handler, not an accelerator.** The Delete menu item's accelerator is the Delete key (a menu item holds only one). A `KEY_PRESSED` handler (not a filter) on the scene in `SketchpadApp` fires the same menu item on plain Backspace, skipping it when a `TextInputControl` has focus so text editing keeps the key.
+- **Disabling a JavaFX `Menu` is not enough.** The accelerators of its items still fire, and `MenuItem.fire()` ignores the disabled state. The transformation-mode lock in `SketchpadApp` (`canvasPane.onModeChanged`) therefore disables each item, remembers what was disabled before, and the Backspace handler checks `deleteItem.isDisable`.
 
 ## Known Issues / Gaps
 
-- **CI path filters vs branch protection.** If branch protection on `main` requires the Gradle `test` check, a PR that only touches `poincare-sketchpad-js/` will wait on it forever, because `ci.yml` skips such PRs. Not yet checked in the repository settings.
+- **CI path filters vs branch protection.** If branch protection on `main` requires the Gradle `test` check, a PR that only touches `poincare-sketchpad-js/` will wait on it forever, because `ci.yml` skips such PRs. Not a problem now: `main` had no branch protection or rulesets on 2026-12-10. Remember it before making the check required.
 - **Compiler warnings.** A few unused parameter and name-shadowing warnings exist (HyperbolicUtils, ExportRenderer, GeometryRenderer, Sidebar). Non-blocking.
 - **Custom export not manually tested.** The rectangular crop, scale slider, overlay, and aspect ratio lock have been implemented but not yet verified via `./gradlew run`.
 - **Label drag not manually verified.** The Y-sign and viewport bugs have been fixed in code but not yet confirmed via `./gradlew run`.
-- **SVG angle sectors use the wrong arc.** `SvgExportCanvas` always emits sweep-flag 0 for angle sectors, so the arc lies on a mirrored circle instead of one centered on the vertex (inferred from SVG arc rules, not visually confirmed). PNG and PDF are correct. Fixing it requires regenerating the SVG goldens with `-PupdateGoldens`.
 - **PDF export GUI path not manually verified.** The PDF radio, `*.pdf` filter, and missing-glyph warning alert have not been exercised via `./gradlew run`. Headless and jpackage app-image export were verified.
-- **SVG golden locale.** SVG goldens assume a `.` decimal separator (`fmt` uses the default locale).
 - **ESC handling relies on canvas focus.** `DiskCanvasPane` calls `requestFocus()` when entering apply mode and transformation mode. If a future mode entry path bypasses this, ESC won't reach the canvas's key handler. The "Cancel Recording" menu item has no accelerator — recording cancellation is handled via `onEscapeFallthrough` as the lowest-priority ESC handler.

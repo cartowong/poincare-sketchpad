@@ -23,10 +23,10 @@
 - **Why a custom element and not React:** a React component would make every static page load React.
 - **Why reimplement the geometry:** the file stores only free data plus parent IDs. Nothing computed is saved. Tolerances and branch rules are copied from the app so the goldens match.
 - **The frame is the whole disk.** The file stores no viewport (the app's Mobius view is session state), so the library draws the identity view.
-- **SVG arc flags.** Model y points up and the screen y down, so a model counter-clockwise sweep is SVG `sweep-flag` 0 and a clockwise one is 1 (`sweepFlag = sweep < 0`). Angle sectors use this too, which the app's own SVG export does not (see the root `docs/HANDOFF.md`). Tests recover the arc from the emitted path using the SVG rules and check it.
+- **SVG arc flags.** Model y points up and the screen y down, so a model counter-clockwise sweep is SVG `sweep-flag` 0 and a clockwise one is 1 (`sweepFlag = sweep < 0`). Angle sectors use this too, as does the app's SVG export. Tests recover the arc from the emitted path using the SVG rules and check it.
 - **Dragging.** A semi-free point's parameter comes from the app's `parameterOnArc` applied to the pointer's model position, which is the same as projecting onto the parent's Euclidean circle or diameter in screen space (the pixel-to-model map is a similarity). Points on a line or ray that would pass the `DISK_CLAMP` limit stop where the geodesic reaches it (found by bisection).
-- **Version policy differs from the app on purpose.** The library also looks at the minor version, to warn when a file is newer than it understands, and fails on unknown object types or style values rather than drawing a wrong picture.
-- **MIT, as the app.** The library shares no code with the app.
+- **Version policy.** Like the app, the library checks the app name and the major version, not the minor version. It fails on unknown object types or style values rather than drawing a wrong picture.
+- **MIT, not GPL.** The app is GPL v3; the library shares no code with it and is MIT so that sites can embed it freely.
 
 ## Known Issues / Gaps
 

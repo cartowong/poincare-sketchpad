@@ -137,7 +137,7 @@ Objects are processed in ascending `id` order (the app sorts by id on load).
 
 ## 5. Validation
 
-The library carries one constant: the newest format it understands (`1.7` for library 1.0.0).
+The library carries one constant: the major version it reads (`1` for library 1.0.0). Like the app, it does not check the minor version.
 
 | Condition | Result |
 |---|---|
@@ -145,8 +145,7 @@ The library carries one constant: the newest format it understands (`1.7` for li
 | `appName !== "PoincareSketchpad"` | Error |
 | `model` missing or not `"poincare"` | Error |
 | Major version differs from the supported major | Error |
-| Same major, minor ≤ supported | Render |
-| Same major, minor > supported | Render with a console warning |
+| Same major, any minor | Render |
 | Unknown object `type`, or unknown `color`/`size`/`strokeStyle`/`strokeThickness` value | Error, whatever the version |
 
 ## 6. Frame and sizing
@@ -210,7 +209,7 @@ From `model/StyleUtils.kt` and `export/ExportRenderer.kt`:
 
 The sector is centred on the vertex, bounded by the tangent directions of the two geodesic sides, with a negative (clockwise) sweep as in `geometry/Angle.kt`.
 
-The library computes the correct arc itself. It must **not** copy the known `SvgExportCanvas` bug (sweep-flag always 0 for angle sectors, see the root `docs/HANDOFF.md`). The app's PNG and PDF output is the visual reference for angles.
+The library computes the correct arc itself. The app's PNG and PDF output is the visual reference for angles.
 
 ### 7.6 Labels
 

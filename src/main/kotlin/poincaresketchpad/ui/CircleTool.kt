@@ -6,11 +6,6 @@ import poincaresketchpad.model.ManagerState
 import poincaresketchpad.model.UndoManager
 import javafx.scene.Group
 import javafx.scene.input.MouseEvent
-import javafx.scene.paint.Color
-import javafx.scene.shape.Circle as FxCircle
-import kotlin.math.abs
-import kotlin.math.hypot
-import kotlin.math.tanh
 
 class CircleTool(
     private val manager: GeometricObjectManager,
@@ -20,11 +15,6 @@ class CircleTool(
     private val canvasPane: DiskCanvasPane,
     private val requestRender: () -> Unit
 ) : Tool {
-
-    private companion object {
-        const val POINT_RADIUS = 4.0
-        const val STROKE_WIDTH = 2.0
-    }
 
     private var centerPointId: Int? = null
     private var centerX: Double = 0.0
@@ -52,13 +42,9 @@ class CircleTool(
 
         val hit = hitTester.hitTest(e.x, e.y)
         if (hit is HitResult.IntersectionPreview) {
-            val screenX = canvasPane.modelToScreenX(hit.candidate.x)
-            val screenY = canvasPane.modelToScreenY(hit.candidate.y)
-            val ghost = FxCircle(screenX, screenY, POINT_RADIUS)
-            ghost.fill = Color.BLACK
-            ghost.opacity = 0.4
-            ghost.isMouseTransparent = true
-            previewGroup.children.add(ghost)
+            previewGroup.children.add(
+                GeometryRenderer.createPreviewPoint(hit.candidate.x, hit.candidate.y, canvasPane.viewportParams())
+            )
         }
 
         if (centerPointId != null) {
@@ -73,44 +59,13 @@ class CircleTool(
                 else -> worldY
             }
 
-            // Compute the Euclidean center and radius of the hyperbolic circle
-            val hypDist = HyperbolicUtils.hyperbolicDistance(centerX, centerY, targetX, targetY)
-            if (hypDist > HyperbolicUtils.EPSILON) {
-                val cNormSq = centerX * centerX + centerY * centerY
-                val t = tanh(hypDist / 2.0)
-                val denom = 1.0 - cNormSq * t * t
-                if (abs(denom) > HyperbolicUtils.EPSILON) {
-                    val scale = (1.0 - t * t) / denom
-                    val eucCX = centerX * scale
-                    val eucCY = centerY * scale
-                    val eucR = t * (1.0 - cNormSq) / denom
-
-                    if (eucR > 0) {
-                        val displayScale = canvasPane.displayScale
-                        val diskCenterX = canvasPane.diskCenterX
-                        val diskCenterY = canvasPane.diskCenterY
-
-                        val screenCX = diskCenterX + eucCX * displayScale
-                        val screenCY = diskCenterY - eucCY * displayScale
-                        val screenR = eucR * displayScale
-
-                        val circle = FxCircle(screenCX, screenCY, screenR)
-                        circle.fill = Color.TRANSPARENT
-                        circle.strokeWidth = STROKE_WIDTH
-                        circle.stroke = Color.BLACK
-                        circle.opacity = 0.4
-                        circle.isMouseTransparent = true
-                        previewGroup.children.add(circle)
-                    }
-                }
-            }
-
-            // Ghost center and radius points
-            val ghostCenter = FxCircle(canvasPane.modelToScreenX(centerX), canvasPane.modelToScreenY(centerY), POINT_RADIUS)
-            ghostCenter.fill = Color.BLACK; ghostCenter.opacity = 0.4; ghostCenter.isMouseTransparent = true
-            val ghostRadius = FxCircle(canvasPane.modelToScreenX(targetX), canvasPane.modelToScreenY(targetY), POINT_RADIUS)
-            ghostRadius.fill = Color.BLACK; ghostRadius.opacity = 0.4; ghostRadius.isMouseTransparent = true
-            previewGroup.children.addAll(ghostCenter, ghostRadius)
+            val vp = canvasPane.viewportParams()
+            GeometryRenderer.createPreviewCircle(centerX, centerY, targetX, targetY, vp)
+                ?.let { previewGroup.children.add(it) }
+            previewGroup.children.addAll(
+                GeometryRenderer.createPreviewPoint(centerX, centerY, vp),
+                GeometryRenderer.createPreviewPoint(targetX, targetY, vp)
+            )
         }
     }
 

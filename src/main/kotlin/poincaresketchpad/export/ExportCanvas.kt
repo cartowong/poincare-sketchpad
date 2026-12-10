@@ -1,5 +1,6 @@
 package poincaresketchpad.export
 
+import java.util.Locale
 import kotlin.math.max
 
 /** Opaque RGB color with components in [0, 1]; [svg] is the exact SVG paint string. */
@@ -79,4 +80,5 @@ internal class PageGeometry(settings: ExportSettings, marginFraction: Double) {
     fun y(my: Double): Double = centerY - my * diskRadius
 }
 
-internal fun fmt(v: Double): String = "%.2f".format(v)
+/** Number text for SVG, which needs a "." decimal separator whatever the system locale. */
+internal fun fmt(v: Double): String = "%.2f".format(Locale.ROOT, v)

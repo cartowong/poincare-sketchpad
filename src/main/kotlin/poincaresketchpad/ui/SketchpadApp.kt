@@ -195,11 +195,12 @@ class SketchpadApp : Application() {
                     DiagramSerializer.validateAppName(diagram.appName)
                     DiagramSerializer.validateVersion(diagram.version)
                     DiagramSerializer.validateModel(diagram.model)
+                    clearSelection()
                     resetDiagram(manager, undoManager, hitTester)
                     DiagramSerializer.deserialize(json, manager)
                     undoManager.checkpoint()
                     undoManager.markSaved()
-                    hitTester.rebuildIntersectionCache()
+                    canvasPane.resetViewport()
                     requestRender()
                 } catch (e: Exception) {
                     Alert(Alert.AlertType.ERROR, e.message ?: "Failed to open file.").showAndWait()
@@ -211,7 +212,9 @@ class SketchpadApp : Application() {
         resetItem.accelerator = KeyCombination.valueOf("Shortcut+N")
         resetItem.setOnAction {
             if (confirmUnsaved(undoManager)) {
+                clearSelection()
                 resetDiagram(manager, undoManager, hitTester)
+                canvasPane.resetViewport()
                 requestRender()
             }
         }
@@ -442,9 +445,9 @@ class SketchpadApp : Application() {
             openItem.isDisable = recording
             resetItem.isDisable = recording
             exportItem.isDisable = recording
-            // Disable transformation menu items during recording
-            mobiusItem.isDisable = recording
-            rotationItem.isDisable = recording
+            // Disable transformation menu items during recording and apply mode
+            mobiusItem.isDisable = recording || canvasPane.isInApplyMode
+            rotationItem.isDisable = recording || canvasPane.isInApplyMode
         }
 
         startRecordingItem.setOnAction {
@@ -638,6 +641,8 @@ class SketchpadApp : Application() {
             toggleGridItem.text = if (canvasPane.gridVisible) "Hide Grid" else "Show Grid"
             requestRender()
         }
+        val resetViewItem = MenuItem("Reset View")
+        resetViewItem.setOnAction { canvasPane.resetViewport() }
         // Table visibility toggles
         var objectsVisible = true
         var constructionsVisible = true
@@ -679,7 +684,7 @@ class SketchpadApp : Application() {
             updateMainSplitLayout()
         }
 
-        viewMenu.items.addAll(toggleGridItem, SeparatorMenuItem(), toggleObjectsItem, toggleConstructionsItem, toggleMeasurementsItem)
+        viewMenu.items.addAll(toggleGridItem, resetViewItem, SeparatorMenuItem(), toggleObjectsItem, toggleConstructionsItem, toggleMeasurementsItem)
 
         sidebar.onCloseObjectList = { toggleObjectsItem.fire() }
         sidebar.onCloseConstructions = { toggleConstructionsItem.fire() }
@@ -744,6 +749,33 @@ class SketchpadApp : Application() {
         // Style menu — dual-purpose: applies to selected objects or changes defaults
         val styleMenu = buildStyleMenu(styleSettings, manager, undoManager, { selectionTool.selectedIds.toSet() }, requestRender)
 
+        // Transformation mode locks everything that could change the diagram or the undo history while
+        // the live preview is showing. Items are disabled one by one because the accelerators of a
+        // disabled Menu still fire.
+        val lockedMenus = listOf(fileMenu, actionMenu, constructionMenu, styleMenu, transformationMenu)
+        var disabledBeforeTransform: Map<MenuItem, Boolean>? = null
+        canvasPane.onModeChanged = {
+            val transforming = canvasPane.transformationMode != TransformationMode.NONE
+            val saved = disabledBeforeTransform
+            if (transforming && saved == null) {
+                val items = lockedMenus.flatMap { it.items }
+                disabledBeforeTransform = items.associateWith { it.isDisable }
+                items.forEach { it.isDisable = true }
+            } else if (!transforming && saved != null) {
+                saved.forEach { (item, disabled) -> item.isDisable = disabled }
+                disabledBeforeTransform = null
+                sidebar.refresh()
+            }
+            if (!transforming) {
+                mobiusItem.isDisable = recorder.isRecording || canvasPane.isInApplyMode
+                rotationItem.isDisable = recorder.isRecording || canvasPane.isInApplyMode
+            }
+            lockedMenus.forEach { it.isDisable = transforming }
+            toolbar.isDisable = transforming
+            sidebar.leftPane.isDisable = transforming
+            sidebar.rightPane.isDisable = transforming
+        }
+
         menuBar.menus.addAll(fileMenu, actionMenu, constructionMenu, styleMenu, transformationMenu, viewMenu, aboutMenu)
 
         val root = BorderPane()
@@ -761,6 +793,7 @@ class SketchpadApp : Application() {
             if (e.code != javafx.scene.input.KeyCode.BACK_SPACE) return@addEventHandler
             if (e.isShortcutDown || e.isAltDown || e.isShiftDown) return@addEventHandler
             if (scene.focusOwner is TextInputControl) return@addEventHandler
+            if (deleteItem.isDisable) return@addEventHandler // fire() ignores the disabled state
             e.consume()
             deleteItem.fire()
         }

@@ -103,7 +103,8 @@ class DiskCanvasPane(
     var transformationMode: TransformationMode = TransformationMode.NONE
         private set
     private var transformSnapshot: ManagerState? = null
-    var onTransformModeChanged: (() -> Unit)? = null
+    /** Called after transformation mode or apply mode starts or ends. */
+    var onModeChanged: (() -> Unit)? = null
 
     init {
         styleClass.add("canvas-pane")
@@ -139,9 +140,6 @@ class DiskCanvasPane(
     }
 
     // --- Coordinate conversion ---
-
-    fun modelToScreenX(mx: Double): Double = diskCenterX + mx * displayScale
-    fun modelToScreenY(my: Double): Double = diskCenterY - my * displayScale
 
     fun screenToModelX(sx: Double): Double = (sx - diskCenterX) / displayScale
     fun screenToModelY(sy: Double): Double = -(sy - diskCenterY) / displayScale
@@ -181,6 +179,7 @@ class DiskCanvasPane(
         viewportA = Pair(0.0, 0.0)
         viewportTheta = 0.0
         updateHitTesterParams()
+        hitTester.rebuildIntersectionCache()
         renderAll()
     }
 
@@ -212,6 +211,7 @@ class DiskCanvasPane(
         applyMode = ApplyModeState(expectedTypes, 0, mutableListOf(), onComplete, onCancel, previewProvider)
         updateHintLabel()
         requestFocus()
+        onModeChanged?.invoke()
     }
 
     val isInApplyMode: Boolean get() = applyMode != null
@@ -222,6 +222,7 @@ class DiskCanvasPane(
         applyMode = null
         hintLabel.isVisible = false
         clearPreviewObjects()
+        onModeChanged?.invoke()
     }
 
     private fun clearPreviewObjects() {
@@ -259,7 +260,7 @@ class DiskCanvasPane(
         transformSnapshot = manager.snapshot()
         updateHintLabel()
         requestFocus()
-        onTransformModeChanged?.invoke()
+        onModeChanged?.invoke()
     }
 
     fun cancelTransformationMode() {
@@ -268,7 +269,8 @@ class DiskCanvasPane(
         transformationMode = TransformationMode.NONE
         transformSnapshot = null
         hintLabel.isVisible = false
-        onTransformModeChanged?.invoke()
+        hitTester.rebuildIntersectionCache()
+        onModeChanged?.invoke()
         renderAll()
     }
 
@@ -278,8 +280,8 @@ class DiskCanvasPane(
         transformationMode = TransformationMode.NONE
         transformSnapshot = null
         hintLabel.isVisible = false
-        onTransformModeChanged?.invoke()
         hitTester.rebuildIntersectionCache()
+        onModeChanged?.invoke()
         renderAll()
     }
 
@@ -434,7 +436,7 @@ class DiskCanvasPane(
     private fun onMousePressed(e: MouseEvent) {
         requestFocus()
         if (e.button == MouseButton.SECONDARY) {
-            onRightClick?.invoke(e.screenX, e.screenY)
+            if (transformationMode == TransformationMode.NONE) onRightClick?.invoke(e.screenX, e.screenY)
             return
         }
         if (e.button != MouseButton.PRIMARY) return
@@ -570,6 +572,7 @@ class DiskCanvasPane(
             applyMode = null
             hintLabel.isVisible = false
             clearPreviewObjects()
+            onModeChanged?.invoke()
             mode.onComplete(collected)
         } else {
             updateHintLabel()

@@ -53,11 +53,9 @@ class RegionTool(
 
         val hit = hitTester.hitTest(e.x, e.y)
         if (hit is HitResult.IntersectionPreview) {
-            val screenX = canvasPane.modelToScreenX(hit.candidate.x)
-            val screenY = canvasPane.modelToScreenY(hit.candidate.y)
-            val ghost = FxCircle(screenX, screenY, POINT_RADIUS)
-            ghost.fill = Color.BLACK; ghost.opacity = 0.4; ghost.isMouseTransparent = true
-            previewGroup.children.add(ghost)
+            previewGroup.children.add(
+                GeometryRenderer.createPreviewPoint(hit.candidate.x, hit.candidate.y, canvasPane.viewportParams())
+            )
         }
 
         val targetX = resolveTargetX(hit, worldX)
@@ -65,10 +63,8 @@ class RegionTool(
 
         // Check if near first point (closing) — in screen pixels
         val firstPos = vertexPositions[0]
-        val firstScreenX = canvasPane.modelToScreenX(firstPos.first)
-        val firstScreenY = canvasPane.modelToScreenY(firstPos.second)
-        val targetScreenX = canvasPane.modelToScreenX(targetX)
-        val targetScreenY = canvasPane.modelToScreenY(targetY)
+        val (firstScreenX, firstScreenY) = canvasPane.modelToScreen(firstPos.first, firstPos.second)
+        val (targetScreenX, targetScreenY) = canvasPane.modelToScreen(targetX, targetY)
         val distToFirst = hypot(targetScreenX - firstScreenX, targetScreenY - firstScreenY)
         val isClosing = vertexIds.size >= 3 && distToFirst < SNAP_RADIUS
 
@@ -112,10 +108,8 @@ class RegionTool(
         // Check for closing
         if (vertexIds.size >= 3) {
             val firstPos = vertexPositions[0]
-            val firstScreenX = canvasPane.modelToScreenX(firstPos.first)
-            val firstScreenY = canvasPane.modelToScreenY(firstPos.second)
-            val targetScreenX = canvasPane.modelToScreenX(targetX)
-            val targetScreenY = canvasPane.modelToScreenY(targetY)
+            val (firstScreenX, firstScreenY) = canvasPane.modelToScreen(firstPos.first, firstPos.second)
+            val (targetScreenX, targetScreenY) = canvasPane.modelToScreen(targetX, targetY)
             val distToFirst = hypot(targetScreenX - firstScreenX, targetScreenY - firstScreenY)
             if (distToFirst < SNAP_RADIUS) {
                 manager.addObject { id -> Region(id, vertexIds.toList()) }

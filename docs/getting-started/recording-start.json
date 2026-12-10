@@ -1,0 +1,23 @@
+{
+    "appName": "PoincareSketchpad",
+    "version": "1.7.0",
+    "model": "poincare",
+    "objects": [
+        {
+            "id": 0,
+            "type": "FreePoint",
+            "x": -0.55,
+            "y": -0.35
+        },
+        {
+            "id": 1,
+            "type": "FreePoint",
+            "x": -0.15,
+            "y": -0.45
+        }
+    ],
+    "metadata": {
+        "0": {},
+        "1": {}
+    }
+}

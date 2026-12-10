@@ -135,8 +135,8 @@ The output will be at `build/jpackage/Poincare Sketchpad.app`.
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for the version history.
+See [CHANGELOG.md](docs/CHANGELOG.md) for the version history.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE). The companion library in `poincare-sketchpad-js/` shares no code with the app and is licensed separately under [MIT](poincare-sketchpad-js/LICENSE).
