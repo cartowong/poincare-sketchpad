@@ -5,7 +5,7 @@
 
 ## Current State
 
-- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 96 tests.
+- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 100 tests.
 - **Code:** All source files for all 10 phases are written (geometry, model, persistence, UI, export). The app has not been manually tested via `./gradlew run` yet.
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
@@ -80,10 +80,11 @@ src/test/kotlin/poincaresketchpad/
     DiagramSerializerTest.kt       # 8 tests
     ConstructionSerializerTest.kt  # 4 tests
   ui/
-    PreviewViewportTest.kt         # 4 tests (tool previews match committed objects in a moved view)
+    PreviewViewportTest.kt         # 7 tests (previews and grid in a moved view)
   export/
     ExportRendererSnapshotTest.kt  # 8 tests (PNG/SVG goldens in src/test/resources/export-golden/)
     PdfExportTest.kt               # 5 tests (parse back with PDFBox)
+    ExportNumberFormatTest.kt      # 1 test (SVG numbers ignore the system locale)
 
 src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 ```
@@ -115,6 +116,7 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 
 - **Export walker.** `ExportRenderer` walks the diagram once (background, disk clip, grid, 5 object passes) and draws through the internal `ExportCanvas` interface; `PngExportCanvas`, `SvgExportCanvas`, and `PdfExportCanvas` are the backends. Arc primitives (`sector`, `PathSegment.ArcTo`) carry center/radius/startAngle/sweep in the y-up convention (point at t is `(cx + r cos t, cy - r sin t)` in screen coords). The PDF backend applies a page-level y-flip + crop-offset transform so walker coordinates map 1:1 to points, converts arcs to ≤ 90° Béziers, and embeds a DejaVu Sans subset; unsupported label characters become `?` and `ExportRenderer.export` returns warnings (shown in a GUI alert / printed headless). PNG and SVG output is locked by golden tests: after an intentional rendering change, regenerate with `./gradlew test --tests '*ExportRendererSnapshotTest*' -PupdateGoldens` and review the diff. The test JVM pins `prism.order=sw` because GPU and software pipelines antialias differently, and PNG goldens are rendered with labels hidden because label glyphs rasterize differently per OS (label placement is pinned by the SVG goldens). CI runs the tests on macOS and Windows.
 - **Backspace deletes through a scene key handler, not an accelerator.** The Delete menu item's accelerator is the Delete key (a menu item holds only one). A `KEY_PRESSED` handler (not a filter) on the scene in `SketchpadApp` fires the same menu item on plain Backspace, skipping it when a `TextInputControl` has focus so text editing keeps the key.
+- **Disabling a JavaFX `Menu` is not enough.** The accelerators of its items still fire, and `MenuItem.fire()` ignores the disabled state. The transformation-mode lock in `SketchpadApp` (`canvasPane.onModeChanged`) therefore disables each item, remembers what was disabled before, and the Backspace handler checks `deleteItem.isDisable`.
 
 ## Known Issues / Gaps
 
@@ -122,10 +124,5 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 - **Compiler warnings.** A few unused parameter and name-shadowing warnings exist (HyperbolicUtils, ExportRenderer, GeometryRenderer, Sidebar). Non-blocking.
 - **Custom export not manually tested.** The rectangular crop, scale slider, overlay, and aspect ratio lock have been implemented but not yet verified via `./gradlew run`.
 - **Label drag not manually verified.** The Y-sign and viewport bugs have been fixed in code but not yet confirmed via `./gradlew run`.
-- **No way to reset the view.** `DiskCanvasPane.resetViewport()` exists but nothing calls it, and `resetDiagram()` in `SketchpadApp` does not reset the view, so a view moved with Space-click or Space-drag survives **File → New** and **File → Open** until the app quits. Fix: add a **View → Reset View** item and reset the view on New/Open. **Website:** the "getting around" tip in section 1 of `docs/GETTING_STARTED.md` then gains a sentence about Reset View, and the capture rule "do not hold Space … if it moves, quit and relaunch" becomes "choose View → Reset View".
-- **Construction previews are misplaced.** In `GeometryRenderer`, `renderPreviewCircle` treats the circle's Euclidean center as its hyperbolic center, so the preview of a circle not centered at the origin is off even in the unmoved view; `renderPreviewAngle` uses model-space angles, so it is wrong after the view is moved. Both only affect the orange preview while applying a construction. Found by reading the code, not reproduced. `createPreviewCircle` and `createPreviewAngle` (used by the tools) do it correctly but need the defining points' coordinates. **Website:** none needed.
-- **Transformation mode does not lock the UI.** `docs/SPEC.md` §13.1 says the toolbar and the File, Action, Construction and Transformation menus are disabled during a transformation, but `DiskCanvasPane.onTransformModeChanged` is never assigned, so nothing is disabled. **Website:** none needed; section 5 of the page relies on neither behavior.
-- **Tables not refreshed after a transformation.** `commitTransformation()` calls `renderAll()` rather than the app's `requestRender()`, so the Object List and Measurements tables are not updated. Measurements are invariant under Möbius maps, so the values are right by luck. **Website:** none needed; section 5's "the Measurements table still shows 1.45, 46.1° and 0.73" is true either way, but recheck it in the app after the fix.
 - **PDF export GUI path not manually verified.** The PDF radio, `*.pdf` filter, and missing-glyph warning alert have not been exercised via `./gradlew run`. Headless and jpackage app-image export were verified.
-- **SVG golden locale.** SVG goldens assume a `.` decimal separator (`fmt` uses the default locale).
 - **ESC handling relies on canvas focus.** `DiskCanvasPane` calls `requestFocus()` when entering apply mode and transformation mode. If a future mode entry path bypasses this, ESC won't reach the canvas's key handler. The "Cancel Recording" menu item has no accelerator — recording cancellation is handled via `onEscapeFallthrough` as the lowest-priority ESC handler.

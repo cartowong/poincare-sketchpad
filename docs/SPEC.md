@@ -279,7 +279,7 @@ Measurements update on every render (real-time during drag).
 
 - **Concentric circles** at equal hyperbolic distance intervals (~1.0 hyperbolic units) from the origin. Euclidean radii: `tanh(n * d / 2)` for `n = 1, 2, 3, ...`. Circles bunch up near the boundary.
 - **Radial lines**: 6 diameters at 30-degree intervals through the disk center.
-- Grid is always centered at the origin.
+- Grid is always centered at the model origin and follows the viewport transform: in a moved view the circles are the transformed hyperbolic circles and the radial lines become geodesic arcs.
 - Grid lines: gray (`0.85`), 0.5px stroke.
 - **Toggleable** via View > Show Grid (Cmd+G). **Off by default.**
 
@@ -507,6 +507,7 @@ All Transformation menu items are disabled during construction recording and dur
 | Item | Shortcut | Description |
 |------|----------|-------------|
 | Show Grid / Hide Grid | Cmd+G | Toggle grid visibility (label toggles) |
+| Reset View | — | Undo all Space+Click / Space+Drag view moves. File > New and File > Open also reset the view |
 | *(separator)* | | |
 | Show / Hide Object List | — | Toggle left pane visibility (label toggles) |
 | Show / Hide Custom Constructions | — | Toggle constructions table in right pane (label toggles) |
@@ -764,7 +765,7 @@ When the user selects a transformation from the menu, the app enters **transform
 
 - A hint label is shown at bottom center (same position as apply mode hints).
 - The toolbar is disabled (no tool switching).
-- The File, Action, Construction, and Transformation menus are disabled.
+- The File, Action, Construction, Style, and Transformation menus are disabled, including their keyboard shortcuts, and so are Backspace-to-delete, the right-click style menu, and the side panes. Anything that can change the diagram would otherwise save the half-applied preview in the undo history. The View menu stays enabled.
 - **Mouse move**: the canvas renders a live preview — the entire diagram is re-rendered at the positions that would result from applying the transformation at the current cursor position. No ghost overlay; the live preview replaces the normal rendering while the mouse is inside the disk.
 - **Click inside the disk**: commits the transformation. An undo checkpoint is created.
 - **Click outside the disk**: ignored.

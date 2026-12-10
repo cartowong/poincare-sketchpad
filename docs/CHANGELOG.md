@@ -6,8 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ## [Unreleased]
 
+### Added
+
+- **View → Reset View** undoes Space-click and Space-drag view moves
+- `LICENSE` file with the GNU General Public License v3.0; the README named the wrong license
+
 ### Fixed
 
+- **File → New** and **File → Open** reset the view and clear the selection
+- The toolbar, side panes, and all menus that can change the diagram (with their keyboard shortcuts) are disabled during a transformation; using them could corrupt the undo history. The Transformation menu is also disabled while a construction is being applied
+- The Object List and Measurements tables are refreshed after a transformation
+- Circle and angle previews shown while applying a construction appear in the right place
+- The grid is drawn correctly after the view is moved
+- SVG export writes decimal points on systems that use decimal commas
 - Previews of the point, line, ray, segment, circle, angle and region tools appear in the right place after the view is moved with Space-click or Space-drag, and the region tool closes the polygon at the first point as drawn on screen
 - Angles in exported SVG files are drawn as arcs centered on the vertex, matching PNG and PDF
 

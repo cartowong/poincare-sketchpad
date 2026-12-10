@@ -14,6 +14,7 @@ import javafx.scene.shape.Circle as FxCircle
 import javafx.scene.shape.Line as FxLine
 import javafx.scene.shape.MoveTo
 import javafx.scene.shape.Path
+import javafx.scene.shape.Shape
 import javafx.scene.text.Font
 import javafx.scene.text.Text
 import kotlin.math.*
@@ -100,7 +101,7 @@ object GeometryRenderer {
 
             when {
                 obj is GeodesicLike -> renderGeodesic(group, obj, vp, color, strokeWidth, dashed = dashed)
-                obj is Circle -> renderCircle(group, obj, manager, vp, color, strokeWidth, dashed = dashed)
+                obj is Circle -> renderCircle(group, obj, vp, color, strokeWidth, dashed = dashed)
             }
         }
 
@@ -203,47 +204,33 @@ object GeometryRenderer {
         val gridStrokeWidth = 0.5
         val hyperbolicSpacing = 1.0
 
-        // Concentric hyperbolic circles at equal hyperbolic distance intervals from origin
-        // Euclidean radii: tanh(n * d / 2) where d = spacing
+        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA, viewportTheta)
+
+        fun addGridShape(shape: Shape) {
+            shape.fill = Color.TRANSPARENT
+            shape.stroke = gridColor
+            shape.strokeWidth = gridStrokeWidth
+            shape.opacity = 1.0
+            shape.isMouseTransparent = true
+            group.children.add(shape)
+        }
+
+        // Concentric hyperbolic circles around the model origin, at equal hyperbolic distance intervals
         var n = 1
         while (true) {
-            val euclideanR = HyperbolicUtils.hyperbolicRadiusToEuclidean(n * hyperbolicSpacing)
-            if (euclideanR >= 1.0 - 1e-4) break
-            val screenR = euclideanR * displayScale
-            // Grid is always centered at the origin, so apply viewport to origin
-            val (vox, voy) = applyViewport(0.0, 0.0, viewportA, viewportTheta)
-            val sx = diskCenterX + vox * displayScale
-            val sy = diskCenterY - voy * displayScale
-            val circle = FxCircle(sx, sy, screenR)
-            circle.fill = Color.TRANSPARENT
-            circle.stroke = gridColor
-            circle.strokeWidth = gridStrokeWidth
-            circle.isMouseTransparent = true
-            group.children.add(circle)
+            val hyperbolicRadius = n * hyperbolicSpacing
+            if (HyperbolicUtils.hyperbolicRadiusToEuclidean(hyperbolicRadius) >= 1.0 - 1e-4) break
+            computeViewportCircle(0.0, 0.0, hyperbolicRadius, vp)?.let { addGridShape(FxCircle(it.cx, it.cy, it.r)) }
             n++
         }
 
-        // 6 radial diameters at 30-degree intervals
+        // 6 geodesics through the model origin at 30-degree intervals (arcs once the view is moved)
         for (i in 0 until 6) {
-            val angle = i * PI / 6
-            // Endpoints on the unit circle boundary
-            val bx1 = cos(angle)
-            val by1 = sin(angle)
-            val bx2 = -bx1
-            val by2 = -by1
-
-            val (vbx1, vby1) = applyViewport(bx1, by1, viewportA, viewportTheta)
-            val (vbx2, vby2) = applyViewport(bx2, by2, viewportA, viewportTheta)
-            val sx1 = diskCenterX + vbx1 * displayScale
-            val sy1 = diskCenterY - vby1 * displayScale
-            val sx2 = diskCenterX + vbx2 * displayScale
-            val sy2 = diskCenterY - vby2 * displayScale
-
-            val line = FxLine(sx1, sy1, sx2, sy2)
-            line.stroke = gridColor
-            line.strokeWidth = gridStrokeWidth
-            line.isMouseTransparent = true
-            group.children.add(line)
+            val x = 0.5 * cos(i * PI / 6)
+            val y = 0.5 * sin(i * PI / 6)
+            for (node in createPreviewGeodesicArc(-x, -y, x, y, GeodesicType.LINE, vp)) {
+                addGridShape(node as Shape)
+            }
         }
     }
 
@@ -348,7 +335,8 @@ object GeometryRenderer {
         throughX: Double, throughY: Double,
         vp: ViewportParams
     ): FxCircle? {
-        val screenCircle = computeViewportCircle(centerX, centerY, throughX, throughY, vp) ?: return null
+        val radius = HyperbolicUtils.hyperbolicDistance(centerX, centerY, throughX, throughY)
+        val screenCircle = computeViewportCircle(centerX, centerY, radius, vp) ?: return null
         return FxCircle(screenCircle.cx, screenCircle.cy, screenCircle.r).apply {
             fill = Color.TRANSPARENT
             stroke = Color.BLACK
@@ -496,13 +484,12 @@ object GeometryRenderer {
     private fun renderCircle(
         group: Group,
         circle: Circle,
-        manager: GeometricObjectManager,
         vp: ViewportParams,
         color: Color,
         strokeWidth: Double,
         dashed: Boolean = false
     ) {
-        val screenCircle = computeViewportCircle(circle, manager, vp) ?: return
+        val screenCircle = computeViewportCircle(circle.centerX, circle.centerY, circle.hyperbolicRadius, vp) ?: return
         val fxCircle = FxCircle(screenCircle.cx, screenCircle.cy, screenCircle.r)
         fxCircle.fill = Color.TRANSPARENT
         fxCircle.stroke = color
@@ -517,31 +504,11 @@ object GeometryRenderer {
         vp: ViewportParams,
         color: Color
     ) {
-        // For preview circles, the circle object has already been computed with temporary objects.
-        // We just need its Euclidean representation in viewport space.
         val circle = obj as? Circle ?: return
         if (!circle.isDefined) return
+        val screenCircle = computeViewportCircle(circle.centerX, circle.centerY, circle.hyperbolicRadius, vp) ?: return
 
-        // Transform the hyperbolic center through viewport, then recompute the
-        // Euclidean circle representation using the preserved hyperbolic radius
-        val (vcx, vcy) = vp.applyViewport(circle.euclideanCenterX, circle.euclideanCenterY)
-        val hDist = circle.hyperbolicRadius
-        val cNormSq = vcx * vcx + vcy * vcy
-        val t = tanh(hDist / 2.0)
-        val denom = 1.0 - cNormSq * t * t
-        if (abs(denom) < HyperbolicUtils.EPSILON) return
-
-        val s = (1.0 - t * t) / denom
-        val ecx = vcx * s
-        val ecy = vcy * s
-        val er = t * (1.0 - cNormSq) / denom
-        if (er <= 0) return
-
-        val scx = vp.diskCenterX + ecx * vp.displayScale
-        val scy = vp.diskCenterY - ecy * vp.displayScale
-        val sr = er * vp.displayScale
-
-        val fxCircle = FxCircle(scx, scy, sr)
+        val fxCircle = FxCircle(screenCircle.cx, screenCircle.cy, screenCircle.r)
         fxCircle.fill = Color.TRANSPARENT
         fxCircle.stroke = color
         fxCircle.strokeWidth = DEFAULT_STROKE_WIDTH
@@ -589,12 +556,11 @@ object GeometryRenderer {
         vp: ViewportParams,
         color: Color
     ) {
-        // For preview angles, vertex and points are already computed in model space.
-        // Compute tangent angles in viewport space from the vertex coordinates.
         val (svx, svy) = vp.modelToScreen(angle.vertexX, angle.vertexY)
 
-        // Model-space angles map directly to JavaFX angles (y-flips cancel)
-        val startDeg = Math.toDegrees(angle.startAngleRadians)
+        // The view transform is conformal: it turns the angle at the vertex but keeps its size.
+        // Model-space angles map directly to JavaFX angles (y-flips cancel).
+        val startDeg = Math.toDegrees(angle.startAngleRadians + vp.rotationAt(angle.vertexX, angle.vertexY))
         val sweepDeg = Math.toDegrees(angle.sweepAngleRadians)
 
         val arc = Arc(svx, svy, DEFAULT_ANGLE_ARC_RADIUS, DEFAULT_ANGLE_ARC_RADIUS, startDeg, sweepDeg)
@@ -720,34 +686,19 @@ object GeometryRenderer {
     }
 
     /**
-     * Compute the screen-space Euclidean circle for a hyperbolic circle after viewport transform.
+     * Compute the screen-space Euclidean circle for a hyperbolic circle (model center, hyperbolic radius)
+     * after the viewport transform, which preserves the hyperbolic radius.
      */
     private fun computeViewportCircle(
-        circle: Circle,
-        manager: GeometricObjectManager,
-        vp: ViewportParams
-    ): ScreenCircle? {
-        if (!circle.isDefined) return null
-        val centerPt = manager.getObject(circle.centerId) as? PointLike ?: return null
-        val radiusPt = manager.getObject(circle.radiusPointId) as? PointLike ?: return null
-
-        return computeViewportCircle(centerPt.x, centerPt.y, radiusPt.x, radiusPt.y, vp)
-    }
-
-    private fun computeViewportCircle(
         centerX: Double, centerY: Double,
-        throughX: Double, throughY: Double,
+        hyperbolicRadius: Double,
         vp: ViewportParams
     ): ScreenCircle? {
+        if (hyperbolicRadius < HyperbolicUtils.EPSILON) return null
         val (vcx, vcy) = vp.applyViewport(centerX, centerY)
-        val (vrx, vry) = vp.applyViewport(throughX, throughY)
-
-        // Recompute the Euclidean circle from the viewport-transformed center and radius point
-        val hDist = HyperbolicUtils.hyperbolicDistance(vcx, vcy, vrx, vry)
-        if (hDist < HyperbolicUtils.EPSILON) return null
 
         val cNormSq = vcx * vcx + vcy * vcy
-        val t = tanh(hDist / 2.0)
+        val t = tanh(hyperbolicRadius / 2.0)
         val denom = 1.0 - cNormSq * t * t
         if (abs(denom) < HyperbolicUtils.EPSILON) return null
 
@@ -794,15 +745,6 @@ object GeometryRenderer {
 
     // --- Viewport helpers ---
 
-    private fun applyViewport(
-        mx: Double, my: Double,
-        viewportA: Pair<Double, Double>, viewportTheta: Double
-    ): Pair<Double, Double> {
-        val (ar, ai) = viewportA
-        val (tr, ti) = HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
-        return HyperbolicUtils.mobiusRotation(tr, ti, viewportTheta)
-    }
-
     /**
      * Parameters needed for coordinate conversion during rendering.
      */
@@ -817,6 +759,12 @@ object GeometryRenderer {
             val (ar, ai) = viewportA
             val (tr, ti) = HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
             return HyperbolicUtils.mobiusRotation(tr, ti, viewportTheta)
+        }
+
+        /** Angle by which the view transform turns directions at a model point: arg T'(z) = theta - 2 arg(1 - conj(a) z). */
+        fun rotationAt(mx: Double, my: Double): Double {
+            val (ar, ai) = viewportA
+            return viewportTheta - 2 * atan2(ai * mx - ar * my, 1.0 - (ar * mx + ai * my))
         }
 
         fun modelToScreen(mx: Double, my: Double): Pair<Double, Double> {

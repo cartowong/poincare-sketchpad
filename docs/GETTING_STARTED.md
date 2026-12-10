@@ -88,7 +88,7 @@ The circles, point C and the triangle follow. C cannot be dragged, because it is
 
 [Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, background white, with a Reset button. Alt text: Triangle ABC inside two overlapping circles in the Poincaré disk; points A and B can be dragged.]
 
-> **Tip — getting around.** There is no zoom: the disk always fills the canvas. Hold Space and click a point to bring it to the middle of the view, or hold Space and drag to turn the disk. This changes only your view, not the diagram. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
+> **Tip — getting around.** There is no zoom: the disk always fills the canvas. Hold Space and click a point to bring it to the middle of the view, or hold Space and drag to turn the disk. This changes only your view, not the diagram; **View → Reset View** puts it back. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
 
 > **Tip — points that slide.** Click a line or a circle with the **Point** tool to make a point that stays on it and can be dragged along it. The other tools do not attach to lines and circles this way; they snap only to existing points and crossings.
 
@@ -284,7 +284,7 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 **Before you start**
 
 - Launch the app with `./gradlew run` (or the installed app) and leave the window at its opening size, 1440×720. Keep the grid off (**View → Show Grid** is the label when it is off).
-- Do not hold Space on the canvas during the session. The view (Space-click, Space-drag) is not reset by **File → Open** or **File → New**, and there is no menu item to reset it; if it moves, quit and relaunch.
+- Do not hold Space on the canvas during the session. If the view moves, choose **View → Reset View**.
 - To load a stage file, **File → Open** (⌘O) and pick it from `docs/getting-started/`. If the app asks about unsaved changes, click OK; nothing in this session needs saving.
 - The disk is about 536 pixels across at the opening size (the canvas column is 40% of the window, less a 20-pixel margin on each side). "Canvas" below means the square around the disk; crop to the disk with a few pixels of gray around it, as the Euclid page cropped to the diagram.
 
@@ -321,7 +321,6 @@ For shot 10, the preview state at a = 0.3 + 0.3i is exactly `stage-6-moved.json`
 Things the draft could not confirm from the code, to check while capturing or before the page ships:
 
 - That following sections 1–7 click by click gives the states in the stage files. In particular that dragging a label with **Label** works (the handoff lists label drag as not manually verified) and where step 9 puts it.
-App bugs that touch this page are recorded in `docs/HANDOFF.md` under Known Issues / Gaps, each with the page change its fix needs: no way to reset the view (the "getting around" tip and the capture rule against Space), transformation mode not locking the UI, and tables not refreshed after a transformation (section 5).
 
 ## Notes for the design session
 

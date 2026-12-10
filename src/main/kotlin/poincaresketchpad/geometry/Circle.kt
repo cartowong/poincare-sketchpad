@@ -10,6 +10,9 @@ class Circle(
     override val parentIds: List<Int> = listOf(centerId, radiusPointId)
     override var isDefined: Boolean = false; private set
 
+    /** Hyperbolic center; the Euclidean center below is a different point unless the circle is centered at the origin. */
+    var centerX: Double = 0.0; private set
+    var centerY: Double = 0.0; private set
     var hyperbolicRadius: Double = 0.0; private set
     var euclideanCenterX: Double = 0.0; private set
     var euclideanCenterY: Double = 0.0; private set
@@ -22,6 +25,7 @@ class Circle(
             isDefined = false; return
         }
 
+        centerX = center.x; centerY = center.y
         hyperbolicRadius = HyperbolicUtils.hyperbolicDistance(center.x, center.y, radiusPoint.x, radiusPoint.y)
         if (hyperbolicRadius < HyperbolicUtils.EPSILON) {
             isDefined = false; return
