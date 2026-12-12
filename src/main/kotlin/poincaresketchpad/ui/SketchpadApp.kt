@@ -175,32 +175,31 @@ class SketchpadApp : Application() {
             chooser.extensionFilters.add(FileChooser.ExtensionFilter("JSON files", "*.json"))
             chooser.title = "Save Diagram"
             val file = chooser.showSaveDialog(stage) ?: return@setOnAction
-            val json = DiagramSerializer.serialize(manager)
+            val json = DiagramSerializer.serialize(manager, canvasPane.viewportA)
             file.writeText(json)
             undoManager.markSaved()
+            canvasPane.markViewSaved()
         }
 
         val openItem = MenuItem("Open")
         openItem.accelerator = KeyCombination.valueOf("Shortcut+O")
         openItem.setOnAction {
-            if (confirmUnsaved(undoManager)) {
+            if (confirmUnsaved(undoManager, canvasPane)) {
                 val chooser = FileChooser()
                 chooser.extensionFilters.add(FileChooser.ExtensionFilter("JSON files", "*.json"))
                 chooser.title = "Open Diagram"
                 val file = chooser.showOpenDialog(stage) ?: return@setOnAction
                 try {
                     val json = file.readText()
-                    // Parse and validate version/model before resetting the current diagram
+                    // Parse and validate before resetting the current diagram
                     val diagram = DiagramSerializer.parseDiagram(json)
-                    DiagramSerializer.validateAppName(diagram.appName)
-                    DiagramSerializer.validateVersion(diagram.version)
-                    DiagramSerializer.validateModel(diagram.model)
+                    val view = DiagramSerializer.validate(diagram)
                     clearSelection()
                     resetDiagram(manager, undoManager, hitTester)
-                    DiagramSerializer.deserialize(json, manager)
+                    DiagramSerializer.load(diagram, manager)
                     undoManager.checkpoint()
                     undoManager.markSaved()
-                    canvasPane.resetViewport()
+                    canvasPane.loadViewport(view)
                     requestRender()
                 } catch (e: Exception) {
                     Alert(Alert.AlertType.ERROR, e.message ?: "Failed to open file.").showAndWait()
@@ -211,10 +210,10 @@ class SketchpadApp : Application() {
         val resetItem = MenuItem("New")
         resetItem.accelerator = KeyCombination.valueOf("Shortcut+N")
         resetItem.setOnAction {
-            if (confirmUnsaved(undoManager)) {
+            if (confirmUnsaved(undoManager, canvasPane)) {
                 clearSelection()
                 resetDiagram(manager, undoManager, hitTester)
-                canvasPane.resetViewport()
+                canvasPane.loadViewport(Pair(0.0, 0.0))
                 requestRender()
             }
         }
@@ -766,7 +765,7 @@ class SketchpadApp : Application() {
 
         // Window close handler
         stage.setOnCloseRequest { event ->
-            if (undoManager.hasUnsavedChanges()) {
+            if (undoManager.hasUnsavedChanges() || canvasPane.viewChanged) {
                 val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Close anyway?")
                 val result = alert.showAndWait()
                 if (result.isEmpty || result.get() != ButtonType.OK) {
@@ -1085,8 +1084,8 @@ class SketchpadApp : Application() {
         return menu
     }
 
-    private fun confirmUnsaved(undoManager: UndoManager): Boolean {
-        if (!undoManager.hasUnsavedChanges()) return true
+    private fun confirmUnsaved(undoManager: UndoManager, canvasPane: DiskCanvasPane): Boolean {
+        if (!undoManager.hasUnsavedChanges() && !canvasPane.viewChanged) return true
         val alert = Alert(Alert.AlertType.CONFIRMATION, "You have unsaved changes. Continue?")
         val result = alert.showAndWait()
         return result.isPresent && result.get() == ButtonType.OK

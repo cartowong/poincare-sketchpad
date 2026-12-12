@@ -375,7 +375,8 @@ class ExportDialog(
             height = height,
             scale = scale,
             transparentBackground = transparentBgCheck.isSelected,
-            includeGrid = includeGridCheck.isSelected
+            includeGrid = includeGridCheck.isSelected,
+            viewportA = canvasPane.viewportA
         )
 
         onExport(settings, file)

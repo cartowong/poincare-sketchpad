@@ -6,17 +6,27 @@ import poincaresketchpad.geometry.*
 import poincaresketchpad.model.GeometricObjectManager
 import poincaresketchpad.model.ObjectMetadata
 import poincaresketchpad.model.StyleUtils
+import kotlinx.serialization.EncodeDefault
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
+/** The view point `a`: the model point shown at the disk's centre. */
+@Serializable
+data class SerializedViewport(val centerX: Double, val centerY: Double)
+
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class SerializedDiagram(
     val appName: String,
     val version: String,
     val model: String = "poincare",
     val objects: List<SerializedObject>,
-    val metadata: Map<Int, SerializedMetadata>
+    val metadata: Map<Int, SerializedMetadata>,
+    // Required in diagram files; constructions leave it null, which is omitted from their JSON
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val viewport: SerializedViewport? = null
 )
 
 @Serializable
@@ -56,6 +66,8 @@ class IncompatibleVersionException(message: String) : Exception(message)
 
 class IncompatibleModelException(message: String) : Exception(message)
 
+class InvalidViewportException(message: String) : Exception(message)
+
 private val json = Json { prettyPrint = true; ignoreUnknownKeys = true; encodeDefaults = true }
 
 object DiagramSerializer {
@@ -66,7 +78,7 @@ object DiagramSerializer {
     fun encodeDiagram(diagram: SerializedDiagram): String =
         json.encodeToString(diagram)
 
-    fun serialize(manager: GeometricObjectManager): String {
+    fun serialize(manager: GeometricObjectManager, viewportA: Pair<Double, Double> = Pair(0.0, 0.0)): String {
         val objects = manager.allObjects().map { serializeObject(it) }
         val metadata = manager.allObjects().associate { obj ->
             val meta = manager.getMetadata(obj.id)!!
@@ -87,16 +99,35 @@ object DiagramSerializer {
                 strokeThickness = meta.strokeThickness
             )
         }
-        val diagram = SerializedDiagram(APP_NAME, APP_VERSION, "poincare", objects, metadata)
+        val diagram = SerializedDiagram(
+            APP_NAME, APP_VERSION, "poincare", objects, metadata,
+            SerializedViewport(viewportA.first, viewportA.second)
+        )
         return json.encodeToString(diagram)
     }
 
-    fun deserialize(jsonStr: String, manager: GeometricObjectManager) {
-        val diagram = json.decodeFromString<SerializedDiagram>(jsonStr)
+    /** Loads the diagram into [manager] and returns the saved view point `a`. */
+    fun deserialize(jsonStr: String, manager: GeometricObjectManager): Pair<Double, Double> {
+        val diagram = parseDiagram(jsonStr)
+        val view = validate(diagram)
+        load(diagram, manager)
+        return view
+    }
+
+    /** Checks a parsed diagram file and returns its view point `a`; call before clearing the current diagram. */
+    fun validate(diagram: SerializedDiagram): Pair<Double, Double> {
         validateAppName(diagram.appName)
         validateVersion(diagram.version)
         validateModel(diagram.model)
+        val view = diagram.viewport
+            ?: throw InvalidViewportException("This file has no view (\"viewport\") and cannot be opened.")
+        if (!(view.centerX * view.centerX + view.centerY * view.centerY < 1.0)) {
+            throw InvalidViewportException("This file's view lies outside the disk and cannot be opened.")
+        }
+        return Pair(view.centerX, view.centerY)
+    }
 
+    fun load(diagram: SerializedDiagram, manager: GeometricObjectManager) {
         val sorted = diagram.objects.sortedBy { it.id }
 
         for (sObj in sorted) {

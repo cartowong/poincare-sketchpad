@@ -88,7 +88,7 @@ The circles, point C and the triangle follow. C cannot be dragged, because it is
 
 [Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, background white, with a Reset button. Alt text: Triangle ABC inside two overlapping circles in the Poincaré disk; points A and B can be dragged.]
 
-> **Tip — getting around.** There is no zoom: the disk always fills the canvas. Choose **View → Recenter** and click a point to bring it to the middle of the view. This changes only your view, not the diagram; **View → Reset View** puts it back. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
+> **Tip — getting around.** There is no zoom: the disk always fills the canvas. Choose **View → Recenter** and click a point to bring it to the middle of the view. This changes only your view, not the diagram, and the view is saved with the file; **View → Reset View** puts it back. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
 
 > **Tip — points that slide.** Click a line or a circle with the **Point** tool to make a point that stays on it and can be dragged along it. The other tools do not attach to lines and circles this way; they snap only to existing points and crossings.
 
@@ -165,16 +165,16 @@ The point you clicked is now at the center, and the triangle sits down and to th
 
 3. Choose **View → Reset View** to return to the original center.
 
-> **Tip.** Recentering moves only your view, not the diagram. The view is not saved with the diagram and does not appear in exports, and **Action → Undo** does not undo it. Press Esc before you click to cancel.
+> **Tip.** Recentering moves only your view, not the diagram. The view is saved with the diagram and drawn in exports, and **Action → Undo** does not undo it. Press Esc before you click to cancel.
 
 ## 6. Save and export
 
 1. Choose **File → Save** (⌘S) and pick a name. The diagram is saved as a `.json` file.
 2. Open it again at any time with **File → Open** (⌘O).
 
-The file stores the construction, labels, styles and measurements. It does not store the view.
+The file stores the construction, labels, styles, measurements and your view, so it opens as you left it.
 
-To use the diagram in a document or on a web page, export it as a picture.
+To use the diagram in a document or on a web page, export it as a picture. The picture shows the view you have on screen.
 
 3. Choose **File → Export** (⌘E).
 4. Under **Method**, choose **Canvas**. Under **Format**, choose **PNG**.
@@ -319,6 +319,6 @@ Things the draft could not confirm from the code, to check while capturing or be
 - `<poincare-diagram>` has no `bounds` attribute: it always shows the whole disk in a square. Euclid's live figures set `bounds` and a per-figure aspect ratio (`--ar`); here every live figure is square (`--ar:1`), and the page CSS selectors for `euclid-diagram` become `poincare-diagram`. The library draws a thin boundary circle; use `background="white"` as the home page does.
 - Live figures: the text marks one (`stage-3-triangle.json`). Every stage file renders in the library, so the design can pair a live figure with each step group as the Euclid page does (stages 1, 2, 3, 3b, 4, 5, 7). Measurements are not drawn by the library, so a live figure next to section 4 shows the shapes only.
 - `01-window.png` needs six numbered markers as an overlay (listed under "The window").
-- Section 5 (Recenter) has no Euclid counterpart, and the library cannot show a moved view, so it has no live figure.
+- Section 5 (Recenter) has no Euclid counterpart, and the library ignores the saved view and draws the default one, so it has no live figure.
 - Toolbar icons are available at `src/main/resources/icons/*.png` (24×24) if the page wants them inline next to tool names.
 - The current home page footer links "Support" to GitHub issues, although `docs/support/index.html` exists. The new pages link to the support page, like Euclid's.

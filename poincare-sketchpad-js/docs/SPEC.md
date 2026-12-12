@@ -96,8 +96,9 @@ Source of truth: `src/main/kotlin/poincaresketchpad/persistence/DiagramSerialize
 ```json
 {
   "appName": "PoincareSketchpad",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "model": "poincare",
+  "viewport": { "centerX": 0.0, "centerY": 0.0 },
   "objects": [ { "id": 0, "type": "FreePoint", "x": 0.25, "y": -0.4 }, … ],
   "metadata": { "0": { "label": "A", "labelVisible": true, … }, … }
 }
@@ -105,7 +106,7 @@ Source of truth: `src/main/kotlin/poincaresketchpad/persistence/DiagramSerialize
 
 - **Coordinates are model coordinates** in the open unit disk, y pointing up. The renderer flips y.
 - **Only free data is stored.** Everything else is recomputed from parent IDs.
-- **No viewport is stored.** The app's Möbius viewport is session state. The library renders in the file's own coordinates (identity view).
+- **The app saves its view** (`viewport`, the Möbius point `a` shown at the disk's centre) in diagram files. The library reads the file without error and ignores the field: it renders in the file's own coordinates (identity view), so a web embed differs from the app's export when the saved view is not `(0, 0)`. Applying the view is a possible later feature.
 - The app writes with `encodeDefaults = true`, so fields are normally present, but the reader must still apply the defaults below (older files, hand-written fixtures).
 - Unknown JSON keys are ignored.
 
@@ -137,7 +138,7 @@ Objects are processed in ascending `id` order (the app sorts by id on load).
 
 ## 5. Validation
 
-The library carries one constant: the major version it reads (`1` for library 1.0.0). Like the app, it does not check the minor version.
+The library carries one constant: the major version it reads (`2` for library 1.0.0). Like the app, it does not check the minor version.
 
 | Condition | Result |
 |---|---|

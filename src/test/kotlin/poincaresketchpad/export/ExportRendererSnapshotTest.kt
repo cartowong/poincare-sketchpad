@@ -2,8 +2,10 @@ package poincaresketchpad.export
 
 import javafx.application.Platform
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.fail
 import org.junit.jupiter.api.BeforeAll
+import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.MethodSource
 import poincaresketchpad.geometry.*
@@ -36,7 +38,8 @@ class ExportRendererSnapshotTest {
         val height: Int,
         val scale: Double,
         val transparent: Boolean,
-        val grid: Boolean
+        val grid: Boolean,
+        val viewportA: Pair<Double, Double> = Pair(0.0, 0.0)
     ) {
         override fun toString() = name
     }
@@ -50,7 +53,8 @@ class ExportRendererSnapshotTest {
             Case("canvas_opaque_nogrid", ExportMethod.CANVAS, 400, 400, 1.0, transparent = false, grid = false),
             Case("canvas_transparent_grid", ExportMethod.CANVAS, 400, 400, 1.0, transparent = true, grid = true),
             Case("custom_wide_opaque_grid", ExportMethod.CUSTOM, 500, 300, 0.6, transparent = false, grid = true),
-            Case("custom_tall_transparent_nogrid", ExportMethod.CUSTOM, 300, 450, 0.75, transparent = true, grid = false)
+            Case("custom_tall_transparent_nogrid", ExportMethod.CUSTOM, 300, 450, 0.75, transparent = true, grid = false),
+            Case("canvas_recentered_grid", ExportMethod.CANVAS, 400, 400, 1.0, transparent = false, grid = true, viewportA = Pair(0.1, 0.2))
         )
 
         @JvmStatic
@@ -130,7 +134,8 @@ class ExportRendererSnapshotTest {
             height = case.height,
             scale = case.scale,
             transparentBackground = case.transparent,
-            includeGrid = case.grid
+            includeGrid = case.grid,
+            viewportA = case.viewportA
         )
 
         private fun runOnFxThread(block: () -> Unit) {
@@ -166,6 +171,15 @@ class ExportRendererSnapshotTest {
         }
         if (!golden.exists()) fail<Unit>("Missing golden ${golden.path}; regenerate with -PupdateGoldens")
         assertEquals(golden.readText(), out.readText(), "SVG output differs from ${golden.path}")
+    }
+
+    @Test
+    fun `recentered grid lines are arcs, not straight diameters`() {
+        // a lies on none of the six grid diameters, so after the view moves none of them may stay straight
+        val case = cases().single { it.name == "canvas_recentered_grid" }
+        val out = File(tempDir, "recentered_grid_only.svg")
+        ExportRenderer.export(settings(case, ExportFormat.SVG), GeometricObjectManager(), out)
+        assertFalse(out.readText().contains("<line"), "a recentered grid has a straight line")
     }
 
     @ParameterizedTest

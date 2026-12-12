@@ -19,16 +19,32 @@ class HeadlessExportApp : Application() {
         try {
             val diagramPath = exportArgs[0]
             val outputDir = if (exportArgs.size > 1) exportArgs[1] else "exports"
+            exportAll(File(diagramPath), File(outputDir))
+        } catch (e: Exception) {
+            System.err.println("Export failed: ${e.message}")
+            e.printStackTrace()
+        } finally {
+            Platform.exit()
+        }
+    }
 
-            val diagramFile = File(diagramPath)
-            require(diagramFile.exists()) { "Diagram file not found: $diagramPath" }
+    companion object {
+        private lateinit var exportArgs: Array<String>
 
-            val outDir = File(outputDir)
+        fun run(args: Array<String>) {
+            exportArgs = args
+            launch(HeadlessExportApp::class.java)
+        }
+
+        /** Exports the diagram in [diagramFile], with its saved view, in all method/format combinations. */
+        internal fun exportAll(diagramFile: File, outDir: File) {
+            require(diagramFile.exists()) { "Diagram file not found: ${diagramFile.path}" }
+
             outDir.mkdirs()
 
             val json = diagramFile.readText()
             val manager = GeometricObjectManager()
-            DiagramSerializer.deserialize(json, manager)
+            val viewportA = DiagramSerializer.deserialize(json, manager)
 
             val baseName = diagramFile.nameWithoutExtension
 
@@ -41,7 +57,8 @@ class HeadlessExportApp : Application() {
                     height = 700,
                     scale = 1.0,
                     transparentBackground = false,
-                    includeGrid = false
+                    includeGrid = false,
+                    viewportA = viewportA
                 )
                 val ext = format.name.lowercase()
                 val file = File(outDir, "${baseName}_canvas.$ext")
@@ -59,7 +76,8 @@ class HeadlessExportApp : Application() {
                     height = 1920,
                     scale = 1.0,
                     transparentBackground = false,
-                    includeGrid = false
+                    includeGrid = false,
+                    viewportA = viewportA
                 )
                 val ext = format.name.lowercase()
                 val file = File(outDir, "${baseName}_custom.$ext")
@@ -68,21 +86,7 @@ class HeadlessExportApp : Application() {
                 warnings.forEach { println("Warning: $it") }
             }
 
-            println("Done. 6 files written to $outputDir")
-        } catch (e: Exception) {
-            System.err.println("Export failed: ${e.message}")
-            e.printStackTrace()
-        } finally {
-            Platform.exit()
-        }
-    }
-
-    companion object {
-        private lateinit var exportArgs: Array<String>
-
-        fun run(args: Array<String>) {
-            exportArgs = args
-            launch(HeadlessExportApp::class.java)
+            println("Done. 6 files written to ${outDir.path}")
         }
     }
 }

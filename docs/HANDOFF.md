@@ -1,17 +1,17 @@
 # Poincaré Sketchpad — Handoff Document
 
-**Date:** 2026-12-11
-**Branch:** `release/1.10.0`
+**Date:** 2026-12-12
+**Branch:** `release/2.0.0`
 
 ## Current State
 
-- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 106 tests.
+- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 120 tests.
 - **Code:** All source files for all 10 phases are written (geometry, model, persistence, UI, export). The app has not been manually tested via `./gradlew run` yet.
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
 - **Planned site pages:** Getting Started and Download pages, modelled on Euclid Sketchpad's. Plans in `docs/GETTING_STARTED.md` (page text, 15 screenshots to capture, open questions) and `docs/DOWNLOAD_PAGE.md` (Download page and the shared navigation); stage diagrams in `docs/getting-started/`. Screenshots not captured, pages not built.
-- **Version:** 1.10.0 (View → Recenter replaces the Transformation menu and the Space gestures; grid on by default). Plan in `docs/RECENTER_PLAN.md`.
+- **Version:** 2.0.0 (the view is saved in diagram files and drawn in all exports; 1.x files are rejected). Design in `docs/VIEWPORT_DESIGN.md` (implemented 2026-12-12). 1.10.0 added View → Recenter, replacing the Transformation menu and the Space gestures; plan in `docs/RECENTER_PLAN.md`.
 - **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`.
 - **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs the Gradle tests on PRs and skips PRs that only touch `poincare-sketchpad-js/` (except its `fixtures/`, which the golden test reads); `js.yml` runs the library's `npm test` and `npm run build` on PRs that touch `poincare-sketchpad-js/`; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
 
@@ -78,14 +78,15 @@ src/test/kotlin/poincaresketchpad/
     GeometricObjectManagerTest.kt  # 6 tests
     UndoManagerTest.kt             # 5 tests
   persistence/
-    DiagramSerializerTest.kt       # 8 tests
-    ConstructionSerializerTest.kt  # 4 tests
+    DiagramSerializerTest.kt       # 13 tests (incl. saved view, version rules)
+    ConstructionSerializerTest.kt  # 6 tests (no viewport in constructions, 1.x rejected)
   ui/
     PreviewViewportTest.kt         # 7 tests (previews and grid in a recentered view)
-    RecenterTest.kt                # 6 tests (recenter mode on DiskCanvasPane, hit-testing in a recentered view)
+    RecenterTest.kt                # 8 tests (recenter mode on DiskCanvasPane, hit-testing in a recentered view, view-changed flag)
   export/
-    ExportRendererSnapshotTest.kt  # 8 tests (PNG/SVG goldens in src/test/resources/export-golden/)
-    PdfExportTest.kt               # 5 tests (parse back with PDFBox)
+    ExportRendererSnapshotTest.kt  # 11 tests (PNG/SVG goldens in src/test/resources/export-golden/, one recentered view; recentered grid has no straight lines)
+    PdfExportTest.kt               # 6 tests (parse back with PDFBox)
+    HeadlessExportTest.kt          # 1 test (headless export draws the file's saved view)
     ExportNumberFormatTest.kt      # 1 test (SVG numbers ignore the system locale)
 
 src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
@@ -96,8 +97,9 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 - **Sister project to EuclideanSketchpad.** Same technology stack (Kotlin, JavaFX, Gradle, kotlinx.serialization, AtlantaFX). Parallel folder structure. Separate Git repository.
 - **Poincare disk model.** All geometry lives in the open unit disk `{z : |z| < 1}`. Geodesics are arcs of Euclidean circles orthogonal to the boundary (or diameters). Hyperbolic circles are Euclidean circles with shifted centers.
 - **No `distanceFrom` on geometry objects.** Hit-testing is done entirely in screen-pixel space by the UI layer, not by the geometry classes. This avoids the metric distortion problem near the boundary.
-- **The view is a single point `a`, not a pan/zoom.** `DiskCanvasPane.viewportA` holds it; every model point is drawn at the Möbius translation `T(z) = (z - a) / (1 - conj(a) z)`. There is no view rotation and no scroll-wheel zoom — the disk auto-fills available space. The view never touches model coordinates, undo history, exports, or saved files.
-- **Recenter mode.** View → Recenter calls `DiskCanvasPane.enterRecenterMode()`: it runs the active tool's `onEscapePressed` (so no half-built object survives), shows the hint on the shared `hintLabel`, sets a crosshair cursor, and ignores tool, hover, and right-click handling. A click inside the disk sets `viewportA = screenToModel(click)` (absolute, not composed) and ends the mode; the drag and release of that same press are swallowed, or the selection tool would move selected points; Esc also ends it. `SketchpadApp` disables the menu item while apply mode is active (via `onModeChanged`, now fired only by apply mode); starting apply mode leaves recenter mode. Reset View, File → New and File → Open set `a` back to the origin.
+- **The view is a single point `a`, not a pan/zoom.** `DiskCanvasPane.viewportA` holds it; every model point is drawn at the Möbius translation `T(z) = (z - a) / (1 - conj(a) z)`. There is no view rotation and no scroll-wheel zoom — the disk auto-fills available space. The view never touches model coordinates or undo history; it is saved in diagram files and drawn by exports.
+- **The view is saved and exported (2.0.0).** `SerializedDiagram.viewport` (`centerX`, `centerY`) is required in diagram files and omitted (`@EncodeDefault(NEVER)`, null) in construction files. `DiagramSerializer.validate` rejects a missing viewport or one with `x² + y² ≥ 1` before the caller clears the diagram; `deserialize` returns the view and `SketchpadApp` Open applies it with `DiskCanvasPane.loadViewport`. `DiskCanvasPane.viewChanged` is set only when `a` changes value (not by resize) and is cleared by Save (`markViewSaved`), Open and New (`loadViewport`); the close and `confirmUnsaved` prompts check it next to `undoManager.hasUnsavedChanges()`. It is not part of undo. `ExportSettings.viewportA` carries the view: `ExportRenderer` passes every point, geodesic, circle, region vertex, angle vertex, label anchor and the grid through `T` with the same math as the canvas (`HyperbolicUtils.mobiusTransform`, `euclideanCircle`, `mobiusRotationAt`), and with `a = (0, 0)` the output is byte-identical to 1.10.0. Headless export (`HeadlessExportApp.exportAll`) uses the saved view. `poincare-sketchpad-js` reads and ignores `viewport`, so an embed differs from the export when the saved view is not `(0, 0)`.
+- **Recenter mode.** View → Recenter calls `DiskCanvasPane.enterRecenterMode()`: it runs the active tool's `onEscapePressed` (so no half-built object survives), shows the hint on the shared `hintLabel`, sets a crosshair cursor, and ignores tool, hover, and right-click handling. A click inside the disk sets `viewportA = screenToModel(click)` (absolute, not composed) and ends the mode; the drag and release of that same press are swallowed, or the selection tool would move selected points; Esc also ends it. `SketchpadApp` disables the menu item while apply mode is active (via `onModeChanged`, now fired only by apply mode); starting apply mode leaves recenter mode. Reset View and File → New set `a` back to the origin; File → Open sets it to the file's saved view.
 - **`GeodesicLike` replaces `LinearLike`.** Geodesic objects store their Euclidean arc representation (center, radius, isDiameter) in addition to defining points.
 - **All intersections reduce to Euclidean circle-circle/line-circle.** Since geodesics and hyperbolic circles are both Euclidean circles (or lines) in the Poincare model, intersection algorithms use Euclidean math then filter to the disk interior.
 - **Range checks on rays and segments use `unclampedParameterOnArc`.** `IntersectionUtils.isOnRay` / `isOnSegment` decide whether an intersection candidate lies within a ray or segment. They must use `HyperbolicUtils.unclampedParameterOnArc`, not `parameterOnArc`: the latter clamps to [0, 1] on arcs (points on a ray or segment, and label anchors, rely on that), so a range check on it never rejects. The unclamped ratio is safe because the in-disk part of a geodesic's circle spans less than π from the circle's center, so the angle differences never wrap. `poincare-sketchpad-js` mirrors this.
@@ -123,6 +125,7 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 ## Known Issues / Gaps
 
 - **CI path filters vs branch protection.** If branch protection on `main` requires the Gradle `test` check, a PR that only touches `poincare-sketchpad-js/` will wait on it forever, because `ci.yml` skips such PRs. Not a problem now: `main` had no branch protection or rulesets on 2026-12-10. Remember it before making the check required.
+- **Perpendicular at a point on its parent is slightly off.** When the point lies on the parent geodesic, `HyperbolicUtils.perpendicularGeodesic` returns the geodesic through `p` and `p + 0.1·n` (`n` the Euclidean normal), which is not exactly orthogonal to the parent (a tangent dot product of about 0.07 in a test case, where 0 is orthogonal). Canvas, export and `poincare-sketchpad-js` agree on this curve, so fixing it means changing both and regenerating the JS goldens. Present since before 2.0.0.
 - **Compiler warnings.** A few unused parameter and name-shadowing warnings exist (HyperbolicUtils, ExportRenderer, GeometryRenderer, Sidebar). Non-blocking.
 - **Custom export not manually tested.** The rectangular crop, scale slider, overlay, and aspect ratio lock have been implemented but not yet verified via `./gradlew run`.
 - **Label drag not manually verified.** The Y-sign and viewport bugs have been fixed in code but not yet confirmed via `./gradlew run`.

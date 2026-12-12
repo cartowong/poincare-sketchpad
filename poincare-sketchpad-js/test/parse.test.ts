@@ -16,8 +16,8 @@ describe("validation", () => {
     ["version unparseable", { ...ok, version: "one" }, /version/],
     ["model missing", { ...ok, model: undefined }, /model/],
     ["other model", { ...ok, model: "euclidean" }, /"euclidean" model/],
-    ["different major (newer)", { ...ok, version: "2.0.0" }, /2\.0\.0/],
-    ["different major (older)", { ...ok, version: "0.9.0" }, /0\.9\.0/],
+    ["different major (newer)", { ...ok, version: "3.0.0" }, /3\.0\.0/],
+    ["different major (older)", { ...ok, version: "1.10.0" }, /1\.10\.0/],
     ["unknown object type", file([{ id: 0, type: "Hyperbola" }]), /unknown object type "Hyperbola"/],
     ["unknown colour", file([fp(0, 0, 0)], { 0: { color: "pink" } }), /unknown color "pink"/],
     ["unknown size", file([fp(0, 0, 0)], { 0: { size: "huge" } }), /unknown size/],
@@ -35,14 +35,19 @@ describe("validation", () => {
 
   it("accepts every minor version of the same major, without a warning", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    for (const version of ["1.0.0", "1.3.4", "1.99.0"]) {
+    for (const version of ["2.0.0", "2.3.4", "2.99.0"]) {
       expect(parseDiagram({ ...ok, version }).objects).toHaveLength(1);
     }
     expect(warn).not.toHaveBeenCalled();
   });
 
+  it("reads a file with a saved view and ignores the view", () => {
+    const moved = { ...ok, viewport: { centerX: 0.4, centerY: -0.3 } };
+    expect(parseDiagram(moved)).toEqual(parseDiagram(ok));
+  });
+
   it("rejects an unknown style value whatever the minor version", () => {
-    const bad = file([fp(0, 0, 0)], { 0: { color: "teal" } }, { version: "1.9.0" });
+    const bad = file([fp(0, 0, 0)], { 0: { color: "teal" } }, { version: "2.9.0" });
     expect(() => parseDiagram(bad)).toThrow(/teal/);
   });
 

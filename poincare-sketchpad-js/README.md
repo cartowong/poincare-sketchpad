@@ -70,7 +70,7 @@ Instead of `src`, you can put the JSON inside the element. Use this when the pag
 ```html
 <poincare-diagram width="400" interactive>
   <script type="application/json">
-    { "appName": "PoincareSketchpad", "version": "1.7.0", "model": "poincare", "objects": [ ... ], "metadata": { ... } }
+    { "appName": "PoincareSketchpad", "version": "2.0.0", "model": "poincare", "objects": [ ... ], "metadata": { ... } }
   </script>
 </poincare-diagram>
 ```
@@ -124,7 +124,7 @@ The library reads the `appName`, `version` and `model` fields that Poincaré Ske
 | Different major version | Error. |
 | Same major version, any minor version | Rendered. If the file uses an object type or style the library does not know, it is an error: update the library. |
 
-Version 1.0.0 reads files saved by Poincaré Sketchpad 1.x.
+Version 1.0.0 reads files saved by Poincaré Sketchpad 2.x. The app saves its view (`viewport`) in the file; the library ignores it and draws the default view, so a diagram can look different here than in the app's export when the saved view is not the default.
 
 ## What is drawn
 

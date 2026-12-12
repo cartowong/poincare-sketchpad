@@ -1,7 +1,8 @@
 {
   "appName": "PoincareSketchpad",
-  "version": "1.7.0",
+  "version": "2.0.0",
   "model": "poincare",
+  "viewport": {"centerX": 0.0, "centerY": 0.0},
   "objects": [
     {
       "id": 0,
