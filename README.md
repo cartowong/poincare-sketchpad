@@ -139,4 +139,4 @@ See [CHANGELOG.md](docs/CHANGELOG.md) for the version history.
 
 ## License
 
-This project is licensed under the [GNU General Public License v3.0](LICENSE). The companion library in `poincare-sketchpad-js/` shares no code with the app and is licensed separately under [MIT](poincare-sketchpad-js/LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE).

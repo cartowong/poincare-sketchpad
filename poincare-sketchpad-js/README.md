@@ -160,4 +160,4 @@ The library shares no code with the Kotlin app. It shares only data: fixture dia
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE). The Poincare Sketchpad application itself is licensed separately under GPL v3.

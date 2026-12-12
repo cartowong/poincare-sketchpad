@@ -40,7 +40,7 @@ The library is the sister of `euclid-sketchpad-js` (in the Euclid Sketchpad repo
 | Target | ES2020, current evergreen browsers, no polyfills |
 | npm package | `poincare-sketchpad-js` |
 | Names | ASCII only (no `é`), matching the app's `APP_NAME` |
-| License | MIT, as the app |
+| License | MIT (the app is GPL v3) |
 | Version | Independent of the app, starting at 1.0.0 |
 | Release | Tags `js-v<version>`; minified file attached to the GitHub Release; `npm publish` run by hand. Not part of the first effort. |
 | CI | A new `.github/workflows/js.yml` runs `npm test` and `npm run build`. Path filters: JS-only changes skip the Gradle workflow (`ci.yml`), app-only changes skip the JS job. Changes to shared fixtures run both. |
