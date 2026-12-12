@@ -1,6 +1,6 @@
 ---
 name: poincare-sketchpad
-description: Project skills for Poincaré Sketchpad. Supports 4 actions — "deploy app" (version release), "export diagram" (headless PNG/SVG/PDF), "merge pr" (merge release PR and push tag), "update screenshot" (copy app screenshot to GitHub Pages). Use when user says "deploy", "release", "cut a release", "export diagram", "merge release", "merge release pr", "update screenshot", or invokes /poincare-sketchpad.
+description: Project skills for Poincaré Sketchpad. Supports 4 actions — "deploy app" (version release: PR, merge once CI passes, tag), "export diagram" (headless PNG/SVG/PDF), "merge pr" (merge release PR and push tag), "update screenshot" (copy app screenshot to GitHub Pages). Use when user says "deploy", "release", "cut a release", "export diagram", "merge release", "merge release pr", "update screenshot", or invokes /poincare-sketchpad.
 allowed-tools: Bash(git tag *) Bash(git add *) Bash(git commit *) Bash(git push *) Bash(gh pr *) Bash(./gradlew *) Bash(ls *) Bash(git checkout *) Bash(git pull *) Bash(git branch *) Bash(git diff *) Bash(git log *) Bash(git status *) Bash(cp *)
 ---
 
@@ -99,12 +99,13 @@ Check which branch you are on (`git branch --show-current`).
 - Push the commit and tag: `git push --follow-tags`
 - Explain that pushing the `v*` tag triggers the GitHub Actions release workflow (`.github/workflows/release.yml`), which builds macOS (.dmg) and Windows (.msi) installers and creates a GitHub Release with them attached.
 
-**If on a feature/side branch:**
-- Do **NOT** create the git tag yet.
-- Push the branch: `git push -u origin <branch-name>`
-- Create a pull request: `gh pr create --title "Release v<version>" --body "<brief description>"`
-- Tell the user they can run **`/poincare-sketchpad merge pr`** to merge the PR, push the tag, and clean up the branch.
-- **IMPORTANT — tag must be pushed from `main`.** The release tag must point to a commit on `main` and be pushed from `main`.
+**If on any other branch:**
+- Do **NOT** create the git tag yet. **The release tag must point to a commit on `main` and be pushed from `main`.**
+- If the branch is not named `release/<version>`, create it from the current commit (`git checkout -b release/<version>`) so the merge step can find it.
+- Push the branch: `git push -u origin release/<version>`
+- Create a pull request against `main`: `gh pr create --base main --title "Release v<version>" --body "<brief description>"`
+- Wait for the PR's CI checks to finish: `gh pr checks <number> --watch --interval 20`. If any check fails, **stop the release**, report the failure, and leave the PR open.
+- When every check passes, go straight on to [Merge Release PR](#merge-release-pr) for this PR, without asking. The deploy request is the confirmation that step 1 asks for. Branch cleanup (step 5) still asks first.
 
 ---
 
@@ -135,7 +136,7 @@ If the user did not provide a diagram path, **ask for one before proceeding**.
 
 ## Merge Release PR
 
-Merge a release PR, push the release tag from `main`, and clean up the release branch. This is the second half of the release workflow — it picks up after **Deploy App** has committed the version bump and opened a PR.
+Merge a release PR, push the release tag from `main`, and clean up the release branch. This is the second half of the release workflow. **Deploy App** runs it automatically once the PR's checks pass, and it can also be run on its own (`/poincare-sketchpad merge pr`).
 
 ### Steps
 
@@ -145,7 +146,8 @@ Run `gh pr list --head "release/" --state open` to find open PRs from `release/*
 
 - If **no release PR is found**, tell the user and stop.
 - If **multiple release PRs are found**, list them and ask which one to merge.
-- If **exactly one** is found, confirm it with the user (show PR number, title, branch name) before proceeding.
+- If **exactly one** is found, confirm it with the user (show PR number, title, branch name) before proceeding. Skip this confirmation when Deploy App started this step for the PR it just opened.
+- If the PR's checks are still running, wait for them (`gh pr checks <number> --watch --interval 20`). If any check fails, stop and report it; do not merge.
 
 #### 2. Merge the PR
 
