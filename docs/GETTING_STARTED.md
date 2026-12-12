@@ -24,7 +24,7 @@ This is the source text and asset list for a planned "Getting Started" page on t
 
 # Getting started
 
-In about ten minutes you will draw an equilateral triangle with the construction from the first proposition of Euclid's *Elements*, inside the Poincaré disk. The construction still works, but the triangle comes out different: its angles add up to less than 180°. You will measure it, move it with a Möbius transformation, save it, and turn it into a construction you can reuse.
+In about ten minutes you will draw an equilateral triangle with the construction from the first proposition of Euclid's *Elements*, inside the Poincaré disk. The construction still works, but the triangle comes out different: its angles add up to less than 180°. You will measure it, look at it from another point of view, save it, and turn it into a construction you can reuse.
 
 If you have not installed Poincare Sketchpad yet, [download it](../download/index.html) first. Shortcuts on this page are written for macOS; on Windows, use Ctrl in place of ⌘.
 
@@ -34,7 +34,7 @@ If you have not installed Poincare Sketchpad yet, [download it](../download/inde
 
 Markers for this screenshot (added by the page design as an overlay):
 
-1. **Menu bar** — File, Action, Construction, Style, Transformation, View, About.
+1. **Menu bar** — File, Action, Construction, Style, View, About.
 2. **Toolbar** — the nine drawing tools.
 3. **Canvas** — the white disk, where you draw.
 4. **Object List** — every object in the diagram, one per row.
@@ -88,7 +88,7 @@ The circles, point C and the triangle follow. C cannot be dragged, because it is
 
 [Live diagram: `docs/getting-started/stage-3-triangle.json`, interactive, background white, with a Reset button. Alt text: Triangle ABC inside two overlapping circles in the Poincaré disk; points A and B can be dragged.]
 
-> **Tip — getting around.** There is no zoom: the disk always fills the canvas. Hold Space and click a point to bring it to the middle of the view, or hold Space and drag to turn the disk. This changes only your view, not the diagram; **View → Reset View** puts it back. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
+> **Tip — getting around.** There is no zoom: the disk always fills the canvas. Choose **View → Recenter** and click a point to bring it to the middle of the view. This changes only your view, not the diagram; **View → Reset View** puts it back. **Action → Undo** (⌘Z) takes back the last step, and Esc cancels a shape you have started.
 
 > **Tip — points that slide.** Click a line or a circle with the **Point** tool to make a point that stays on it and can be dragged along it. The other tools do not attach to lines and circles this way; they snap only to existing points and crossings.
 
@@ -152,25 +152,20 @@ You can also measure a circle, which gives its circumference. Each circle you dr
 
 > **Tip.** An angle is measured clockwise from the first point you click to the third. If you see 313.9° where you expected 46.1°, click the points in the opposite order.
 
-## 5. Move the whole picture
+## 5. Look from another point
 
-The center of the disk is not a special place in the hyperbolic plane. A Möbius transformation moves the whole plane, keeping every length and every angle.
+The center of the disk is not a special place in the hyperbolic plane. You can bring any point to the center to see the diagram from there. Every length and every angle stays the same.
 
-1. Choose **Transformation → Möbius**. A hint at the bottom of the canvas reads "Möbius: click inside the disk to set point a".
-2. Move the pointer around the disk. The diagram follows: the point under the pointer would be moved to the center, and everything else with it.
-3. Click up and to the right of the center, about a third of the way to the edge.
+1. Choose **View → Recenter**. A hint at the bottom of the canvas reads "Recenter: click the point to move to the center (Esc to cancel)", and the pointer becomes a crosshair.
+2. Click up and to the right of the center, about a third of the way to the edge.
 
-[Screenshot: `10-mobius.png` — The disk during a Möbius transformation: the pointer up and to the right of the center, the triangle moved down and to the left, smaller and lopsided, and the hint "Möbius: click inside the disk to set point a".]
+[Screenshot: `10-recenter.png` — The disk with the Recenter hint at the bottom and the crosshair pointer up and to the right of the center, before the click.]
 
-The triangle now looks smaller and lopsided, but the **Measurements** table still shows 1.45, 46.1° and 0.73. It is the same triangle in a different place. Try it here: drag A or B, and watch how the shape changes near the edge.
+The point you clicked is now at the center, and the triangle sits down and to the left, smaller and lopsided. The **Measurements** table still shows 1.45, 46.1° and 0.73. It is the same triangle seen from a different place. Drag A or B and watch how the shape changes near the edge.
 
-[Live diagram: `docs/getting-started/stage-6-moved.json`, interactive, background white, with a Reset button. Alt text: The measured triangle ABC moved toward the lower left edge of the disk; points A and B can be dragged.]
+3. Choose **View → Reset View** to return to the original center.
 
-**Transformation → Rotation** turns the diagram about the center of the disk, by the angle of the point you click: a point straight to the right of the center leaves the diagram where it is. Press Esc before you click to cancel a transformation.
-
-4. Choose **Action → Undo** (⌘Z) to put the triangle back.
-
-> **Tip.** Space-clicking (see "getting around") moves only your view; a transformation moves the diagram itself. A transformation is saved with the diagram and appears in exports; the view is not.
+> **Tip.** Recentering moves only your view, not the diagram. The view is not saved with the diagram and does not appear in exports, and **Action → Undo** does not undo it. Press Esc before you click to cancel.
 
 ## 6. Save and export
 
@@ -258,8 +253,7 @@ All in `docs/getting-started/`. Each is a diagram the app can open with **File �
 | `stage-3-triangle.json` | plus C and sides AC, BC; label A moved to the left | `05-triangle.png`, the first live diagram |
 | `stage-3b-hidden.json` | circles hidden | `06-hidden.png`, `07-style-menu.png` |
 | `stage-4-tidy.json` | plus sides red and thick | `08-object-list.png` |
-| `stage-5-measured.json` | plus region, angles ABC, BCA, CAB and seven measurements | `01-window.png`, `02-toolbar.png`, `09-measure.png`, `10-mobius.png`, `11-export.png`, `12-midpoint.png` |
-| `stage-6-moved.json` | `stage-5` after **Transformation → Möbius** with a = 0.3 + 0.3i | the second live diagram; the state `10-mobius.png` previews |
+| `stage-5-measured.json` | plus region, angles ABC, BCA, CAB and seven measurements | `01-window.png`, `02-toolbar.png`, `09-measure.png`, `10-recenter.png`, `11-export.png`, `12-midpoint.png` |
 | `recording-start.json` | two unlabelled points | `13-recording.png` (start recording, build part of the triangle) |
 | `equilateralTriangle.json` | the recorded construction (a construction file, not a diagram) | `14-constructions-table.png` (load it) |
 | `stage-7-applied.json` | two triangles: the recorded one and one applied | `15-applied.png` |
@@ -271,7 +265,6 @@ All in `docs/getting-started/`. Each is a diagram the app can open with **File �
 - Each angle: 46.1417° (table: **46.1°**); the sum is 138.4252°, the reverse click order gives 313.9°.
 - Area of the region: 0.725617 (table: **0.73**), equal to π minus the angle sum in radians.
 - Each circle: hyperbolic radius 1.453557, circumference 12.706391 (**12.71**), against 2π × 1.4536 = 9.13 on a flat plane. Drawn as the Euclidean circle with center (∓0.2123, −0.1990) and radius 0.5418.
-- `stage-6-moved.json`: the free points mapped by T(z) = (z − a)/(1 − āz), a = 0.3 + 0.3i, rounded to 6 decimals: A = (−0.520193, −0.508534), B = (−0.089690, −0.586839). All seven measurements agree with stage 5 to five decimals.
 - Recording points: (−0.55, −0.35) and (−0.15, −0.45). Applying the construction to them in that order puts C at (−0.327, 0.032); in the other order, at (−0.446, −0.629), on the other side of the segment.
 - `stage-7-applied.json`: the second triangle is built on (−0.05, 0.20) and (0.45, 0.05); its C is at (0.342, 0.470).
 
@@ -283,8 +276,8 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 
 **Before you start**
 
-- Launch the app with `./gradlew run` (or the installed app) and leave the window at its opening size, 1440×720. Keep the grid off (**View → Show Grid** is the label when it is off).
-- Do not hold Space on the canvas during the session. If the view moves, choose **View → Reset View**.
+- Launch the app with `./gradlew run` (or the installed app) and leave the window at its opening size, 1440×720. The grid is on when the app opens; choose **View → Hide Grid** to keep it off, as the drawings in the text assume.
+- If the view moves, choose **View → Reset View**.
 - To load a stage file, **File → Open** (⌘O) and pick it from `docs/getting-started/`. If the app asks about unsaved changes, click OK; nothing in this session needs saving.
 - The disk is about 536 pixels across at the opening size (the canvas column is 40% of the window, less a 20-pixel margin on each side). "Canvas" below means the square around the disk; crop to the disk with a few pixels of gray around it, as the Euclid page cropped to the diagram.
 
@@ -305,16 +298,14 @@ Captured by hand on macOS. Save each file under `docs/images/getting-started/` w
 | 7 | `07-style-menu.png` | `stage-3b-hidden.json` | **Select**; click one side, ⌘-click the other two; right-click inside the triangle; hover **Color** so its submenu opens | Canvas with the open menu |
 | 8 | `08-object-list.png` | `stage-4-tidy.json` | Tick **Show hidden objects** | Object List pane, including the checkbox |
 | 9 | `09-measure.png` | `stage-5-measured.json` | – | Canvas and the Measurements table together (drag from the disk's left edge to the right pane's right edge) |
-| 10 | `10-mobius.png` | `stage-5-measured.json` | **Transformation → Möbius**; hover up and to the right of the center, about a third of the way to the edge (roughly 80 px right and 80 px up from the center), until the triangle sits in the lower left. Do not click; press Esc afterwards | Canvas including the hint line, with pointer |
+| 10 | `10-recenter.png` | `stage-5-measured.json` | **View → Recenter**; put the pointer up and to the right of the center, about a third of the way to the edge (roughly 80 px right and 80 px up from the center). Do not click; press Esc afterwards | Canvas including the hint line, with pointer |
 | 11 | `11-export.png` | `stage-5-measured.json` | **File → Export**; **Canvas** and **PNG** are the defaults, check they are selected | The Export window (drag over it); click **Cancel** afterwards |
 | 12 | `12-midpoint.png` | `stage-5-measured.json` | **Construction → Midpoint**, click A, hover B until the orange point appears | Canvas including the hint line, with pointer |
 | 13 | `13-recording.png` | `recording-start.json` | **Construction → Start Recording**; with **Segment** click the left point then the right; with **Circle** click left then right, then right then left | Canvas including the orange border and banner |
 | 14 | `14-constructions-table.png` | any | **Construction → Load Construction**, pick `equilateralTriangle.json` | Custom Constructions pane |
 | 15 | `15-applied.png` | `stage-7-applied.json` | – | Canvas |
 
-After shot 13, choose **Construction → Cancel Recording** (or press Esc with no tool action in progress) so nothing is saved. After shot 10, press Esc so the diagram is restored; if it was clicked by mistake, **Action → Undo**.
-
-For shot 10, the preview state at a = 0.3 + 0.3i is exactly `stage-6-moved.json`; open that file and compare if unsure where to hover. The Measurements table does not refresh during the preview, so it is left out of this shot.
+After shot 13, choose **Construction → Cancel Recording** (or press Esc with no tool action in progress) so nothing is saved. After shot 10, press Esc to leave recenter mode; if it was clicked by mistake, choose **View → Reset View**.
 
 ## Open questions
 
@@ -326,8 +317,8 @@ Things the draft could not confirm from the code, to check while capturing or be
 
 - Reuse the Euclid page's structure: `docs/getting-started/index.html` in the Euclid repository (intro, "The window" figure with six numbered markers, then two tracks: steps on the left, a pinned stage on the right with `data-fig` beats; below 900 px the stage un-pins). Copy `site.css`, `site.js` and `fonts/` from there; see `docs/DOWNLOAD_PAGE.md` for what to rename.
 - `<poincare-diagram>` has no `bounds` attribute: it always shows the whole disk in a square. Euclid's live figures set `bounds` and a per-figure aspect ratio (`--ar`); here every live figure is square (`--ar:1`), and the page CSS selectors for `euclid-diagram` become `poincare-diagram`. The library draws a thin boundary circle; use `background="white"` as the home page does.
-- Live figures: the text marks two (`stage-3-triangle.json`, `stage-6-moved.json`). Every stage file renders in the library, so the design can pair a live figure with each step group as the Euclid page does (stages 1, 2, 3, 3b, 4, 5, 6, 7). Measurements are not drawn by the library, so a live figure next to section 4 shows the shapes only.
+- Live figures: the text marks one (`stage-3-triangle.json`). Every stage file renders in the library, so the design can pair a live figure with each step group as the Euclid page does (stages 1, 2, 3, 3b, 4, 5, 7). Measurements are not drawn by the library, so a live figure next to section 4 shows the shapes only.
 - `01-window.png` needs six numbered markers as an overlay (listed under "The window").
-- Section 5 (Möbius) has no Euclid counterpart. Its live figure is the best place on the page to show the hyperbolic behavior: dragging a point near the edge.
+- Section 5 (Recenter) has no Euclid counterpart, and the library cannot show a moved view, so it has no live figure.
 - Toolbar icons are available at `src/main/resources/icons/*.png` (24×24) if the page wants them inline next to tool names.
 - The current home page footer links "Support" to GitHub issues, although `docs/support/index.html` exists. The new pages link to the support page, like Euclid's.

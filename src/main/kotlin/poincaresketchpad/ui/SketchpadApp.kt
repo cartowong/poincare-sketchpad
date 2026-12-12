@@ -429,10 +429,6 @@ class SketchpadApp : Application() {
         lateinit var loadFolderItem: MenuItem
         lateinit var unloadAllItem: MenuItem
 
-        // Transformation menu items (forward declared for state management)
-        lateinit var mobiusItem: MenuItem
-        lateinit var rotationItem: MenuItem
-
         fun setRecordingMenuState(recording: Boolean) {
             startRecordingItem.isDisable = recording
             loadRecordingItem.isDisable = recording
@@ -445,9 +441,6 @@ class SketchpadApp : Application() {
             openItem.isDisable = recording
             resetItem.isDisable = recording
             exportItem.isDisable = recording
-            // Disable transformation menu items during recording and apply mode
-            mobiusItem.isDisable = recording || canvasPane.isInApplyMode
-            rotationItem.isDisable = recording || canvasPane.isInApplyMode
         }
 
         startRecordingItem.setOnAction {
@@ -610,18 +603,6 @@ class SketchpadApp : Application() {
             midpointItem, perpendicularLineItem, reflectionPointItem
         )
 
-        // Transformation menu
-        val transformationMenu = Menu("Transformation")
-        mobiusItem = MenuItem("M\u00F6bius")
-        mobiusItem.setOnAction {
-            canvasPane.enterTransformationMode(TransformationMode.MOBIUS)
-        }
-        rotationItem = MenuItem("Rotation")
-        rotationItem.setOnAction {
-            canvasPane.enterTransformationMode(TransformationMode.ROTATION)
-        }
-        transformationMenu.items.addAll(mobiusItem, rotationItem)
-
         // Center column: toolbar on top, canvas below
         val centerColumn = VBox()
         centerColumn.children.addAll(toolbar, canvasPane)
@@ -634,13 +615,15 @@ class SketchpadApp : Application() {
         mainSplit.setDividerPositions(0.30, 0.70)
 
         val viewMenu = Menu("View")
-        val toggleGridItem = MenuItem("Show Grid")
+        val toggleGridItem = MenuItem("Hide Grid")
         toggleGridItem.accelerator = KeyCombination.valueOf("Shortcut+G")
         toggleGridItem.setOnAction {
             canvasPane.gridVisible = !canvasPane.gridVisible
             toggleGridItem.text = if (canvasPane.gridVisible) "Hide Grid" else "Show Grid"
             requestRender()
         }
+        val recenterItem = MenuItem("Recenter")
+        recenterItem.setOnAction { canvasPane.enterRecenterMode() }
         val resetViewItem = MenuItem("Reset View")
         resetViewItem.setOnAction { canvasPane.resetViewport() }
         // Table visibility toggles
@@ -684,7 +667,7 @@ class SketchpadApp : Application() {
             updateMainSplitLayout()
         }
 
-        viewMenu.items.addAll(toggleGridItem, resetViewItem, SeparatorMenuItem(), toggleObjectsItem, toggleConstructionsItem, toggleMeasurementsItem)
+        viewMenu.items.addAll(toggleGridItem, recenterItem, resetViewItem, SeparatorMenuItem(), toggleObjectsItem, toggleConstructionsItem, toggleMeasurementsItem)
 
         sidebar.onCloseObjectList = { toggleObjectsItem.fire() }
         sidebar.onCloseConstructions = { toggleConstructionsItem.fire() }
@@ -749,34 +732,10 @@ class SketchpadApp : Application() {
         // Style menu — dual-purpose: applies to selected objects or changes defaults
         val styleMenu = buildStyleMenu(styleSettings, manager, undoManager, { selectionTool.selectedIds.toSet() }, requestRender)
 
-        // Transformation mode locks everything that could change the diagram or the undo history while
-        // the live preview is showing. Items are disabled one by one because the accelerators of a
-        // disabled Menu still fire.
-        val lockedMenus = listOf(fileMenu, actionMenu, constructionMenu, styleMenu, transformationMenu)
-        var disabledBeforeTransform: Map<MenuItem, Boolean>? = null
-        canvasPane.onModeChanged = {
-            val transforming = canvasPane.transformationMode != TransformationMode.NONE
-            val saved = disabledBeforeTransform
-            if (transforming && saved == null) {
-                val items = lockedMenus.flatMap { it.items }
-                disabledBeforeTransform = items.associateWith { it.isDisable }
-                items.forEach { it.isDisable = true }
-            } else if (!transforming && saved != null) {
-                saved.forEach { (item, disabled) -> item.isDisable = disabled }
-                disabledBeforeTransform = null
-                sidebar.refresh()
-            }
-            if (!transforming) {
-                mobiusItem.isDisable = recorder.isRecording || canvasPane.isInApplyMode
-                rotationItem.isDisable = recorder.isRecording || canvasPane.isInApplyMode
-            }
-            lockedMenus.forEach { it.isDisable = transforming }
-            toolbar.isDisable = transforming
-            sidebar.leftPane.isDisable = transforming
-            sidebar.rightPane.isDisable = transforming
-        }
+        // Recentering is a canvas mode of its own, so it cannot overlap with applying a construction.
+        canvasPane.onModeChanged = { recenterItem.isDisable = canvasPane.isInApplyMode }
 
-        menuBar.menus.addAll(fileMenu, actionMenu, constructionMenu, styleMenu, transformationMenu, viewMenu, aboutMenu)
+        menuBar.menus.addAll(fileMenu, actionMenu, constructionMenu, styleMenu, viewMenu, aboutMenu)
 
         val root = BorderPane()
         root.top = menuBar

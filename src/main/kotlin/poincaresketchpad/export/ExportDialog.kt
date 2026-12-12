@@ -39,7 +39,7 @@ class ExportDialog(
 
     // Checkboxes
     private val transparentBgCheck = CheckBox("Transparent background")
-    private val includeGridCheck = CheckBox("Include grid")
+    private val includeGridCheck = CheckBox("Include grid").apply { isSelected = true }
 
     // Canvas mode: read-only diameter field
     private val diameterField = TextField()

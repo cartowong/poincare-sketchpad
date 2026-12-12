@@ -16,7 +16,7 @@ import kotlin.math.*
  */
 class PreviewViewportTest {
 
-    private val moved = GeometryRenderer.ViewportParams(300.0, 250.0, 200.0, Pair(0.35, -0.2), 0.7)
+    private val moved = GeometryRenderer.ViewportParams(300.0, 250.0, 200.0, Pair(0.35, -0.2))
 
     private val manager = GeometricObjectManager()
     private val a = manager.addObject { FreePoint(it, 0.1, 0.4) } as FreePoint
@@ -27,7 +27,7 @@ class PreviewViewportTest {
         val group = Group()
         GeometryRenderer.renderAll(
             manager, group, moved.diskCenterX, moved.diskCenterY, moved.displayScale,
-            moved.viewportA, moved.viewportTheta
+            moved.viewportA
         )
         return group.children.toList()
     }
@@ -87,7 +87,7 @@ class PreviewViewportTest {
         val group = Group()
         GeometryRenderer.renderPreviewObjects(
             listOf(obj), group, moved.diskCenterX, moved.diskCenterY, moved.displayScale,
-            moved.viewportA, moved.viewportTheta
+            moved.viewportA
         )
         return group.children.single()
     }
@@ -118,7 +118,7 @@ class PreviewViewportTest {
     fun `grid follows the moved view`() {
         val group = Group()
         GeometryRenderer.renderGrid(
-            group, moved.diskCenterX, moved.diskCenterY, moved.displayScale, moved.viewportA, moved.viewportTheta
+            group, moved.diskCenterX, moved.diskCenterY, moved.displayScale, moved.viewportA
         )
         // The circle of hyperbolic radius 1 around the origin passes through the images of its model points.
         val unit = group.children.filterIsInstance<FxCircle>().first()

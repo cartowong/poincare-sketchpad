@@ -18,7 +18,7 @@
 - **Measurements** — measure hyperbolic segment lengths, angles, circle circumferences, and region areas
 - **Custom constructions** — record a sequence of steps, save it, and reapply it with different inputs
 - **Built-in constructions** — midpoint, perpendicular line, and reflection point
-- **Transformations** — apply Mobius translations and rotations with live preview
+- **Recenter view** — bring any point to the center of the disk (view only)
 - **Export** — save diagrams as PNG, SVG, or PDF with canvas or custom crop methods
 - **Undo/redo** — full snapshot-based undo history
 - **Web embedding** — show saved diagrams on web pages, static or with draggable points, using the companion [poincare-sketchpad-js](poincare-sketchpad-js/README.md) library ([demo](https://cartowong.github.io/poincare-sketchpad/poincare-sketchpad-js/index.html))

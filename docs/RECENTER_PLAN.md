@@ -1,6 +1,6 @@
 # Plan: Recenter view, remove transformations, grid on by default
 
-Agreed on 2026-12-11. Status: not yet implemented.
+Agreed on 2026-12-11. Status: Implemented.
 
 ## 1. Grid on by default
 

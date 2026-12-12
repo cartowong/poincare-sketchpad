@@ -418,15 +418,13 @@ Intersection algorithms operate on Euclidean circles and lines (the Euclidean re
 
 The viewport transform is a Mobius transformation (isometry of the hyperbolic plane), stored separately from the geometry objects. It does **not** modify model coordinates.
 
-**State**: a single Mobius transformation `T(z) = e^(i*theta) * (z - a) / (1 - conj(a) * z)`, represented by complex parameters `a` (translation) and `theta` (rotation).
+**State**: a single point `a` of the open disk. The view transform is the Mobius translation `T(z) = (z - a) / (1 - conj(a) * z)`. There is no rotation.
 
-**Operations**:
-- **Space + Click at model point `p`**: compose with the Mobius transform that sends `p` to the origin.
-- **Space + Drag**: compose with a rotation `e^(i*delta_theta)`.
+**Operation**: View > Recenter at model point `p` sets `a = p` (absolute, not composed with the previous view), so `p` is drawn at the center of the disk. Reset View sets `a = 0`.
 
 **Rendering pipeline**: for each geometry object, the renderer applies `T(z)` to all model coordinates before scaling to screen pixels. Since Mobius transformations map geodesics to geodesics and circles to circles, the renderer can apply `T` to the defining points, then recompute the Euclidean arc representation from the transformed points.
 
-**Identity**: at launch, `a = 0`, `theta = 0` (identity transform).
+**Identity**: at launch, `a = 0` (identity transform).
 
 ---
 

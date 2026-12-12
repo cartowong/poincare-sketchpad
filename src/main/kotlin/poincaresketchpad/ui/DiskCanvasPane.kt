@@ -3,8 +3,8 @@ package poincaresketchpad.ui
 import poincaresketchpad.geometry.*
 import poincaresketchpad.model.ConstructionApplicator
 import poincaresketchpad.model.GeometricObjectManager
-import poincaresketchpad.model.ManagerState
 import poincaresketchpad.model.UndoManager
+import javafx.scene.Cursor
 import javafx.scene.Group
 import javafx.scene.control.Label
 import javafx.scene.input.KeyCode
@@ -16,10 +16,6 @@ import javafx.scene.paint.Color
 import javafx.scene.shape.Circle as FxCircle
 import javafx.scene.shape.Rectangle
 import kotlin.math.*
-
-enum class TransformationMode {
-    NONE, MOBIUS, ROTATION
-}
 
 class DiskCanvasPane(
     val manager: GeometricObjectManager,
@@ -38,10 +34,8 @@ class DiskCanvasPane(
 
     fun getDiskScreenDiameter(): Double = displayScale * 2.0
 
-    // Viewport Mobius transform
+    // View: the Mobius translation T(z) = (z - a) / (1 - conj(a) z); it never touches model coordinates
     var viewportA: Pair<Double, Double> = Pair(0.0, 0.0)
-        private set
-    var viewportTheta: Double = 0.0
         private set
 
     // Scene graph nodes
@@ -72,18 +66,13 @@ class DiskCanvasPane(
     private var currentTool: Tool? = null
     var selectedIds: MutableSet<Int> = mutableSetOf()
     var hoveredId: Int? = null
-    var gridVisible = false
+    var gridVisible = true
     var suppressHover = false
     var onEscapeFallthrough: (() -> Unit)? = null
     var onRightClick: ((Double, Double) -> Unit)? = null
 
     // Hit tester
     val hitTester = HitTester(manager)
-
-    // Space+click/drag for viewport
-    private var spaceHeld = false
-    private var isViewportDragging = false
-    private var viewportDragStartAngle = 0.0
 
     // Apply mode state
     private var applyMode: ApplyModeState? = null
@@ -99,11 +88,12 @@ class DiskCanvasPane(
 
     private var previewObjects: List<GeometricObject> = emptyList()
 
-    // Transformation mode state
-    var transformationMode: TransformationMode = TransformationMode.NONE
+    // Recenter mode state
+    var isInRecenterMode = false
+    // The press that ends recenter mode owns its drag and release too; otherwise they reach the tool
+    private var swallowGesture = false
         private set
-    private var transformSnapshot: ManagerState? = null
-    /** Called after transformation mode or apply mode starts or ends. */
+    /** Called after apply mode starts or ends. */
     var onModeChanged: (() -> Unit)? = null
 
     init {
@@ -161,26 +151,41 @@ class DiskCanvasPane(
         return dx * dx + dy * dy < displayScale * displayScale
     }
 
-    // --- Viewport Mobius transform ---
+    // --- View ---
 
-    fun applyViewport(mx: Double, my: Double): Pair<Double, Double> {
-        val (ar, ai) = viewportA
-        val (tr, ti) = HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
-        return HyperbolicUtils.mobiusRotation(tr, ti, viewportTheta)
-    }
+    fun applyViewport(mx: Double, my: Double): Pair<Double, Double> =
+        HyperbolicUtils.mobiusTransform(mx, my, viewportA.first, viewportA.second)
 
-    fun inverseViewport(vx: Double, vy: Double): Pair<Double, Double> {
-        // Inverse: first undo rotation, then undo translation
-        val (ur, ui) = HyperbolicUtils.mobiusRotation(vx, vy, -viewportTheta)
-        return HyperbolicUtils.mobiusInverse(ur, ui, viewportA.first, viewportA.second)
-    }
+    fun inverseViewport(vx: Double, vy: Double): Pair<Double, Double> =
+        HyperbolicUtils.mobiusInverse(vx, vy, viewportA.first, viewportA.second)
 
-    fun resetViewport() {
-        viewportA = Pair(0.0, 0.0)
-        viewportTheta = 0.0
+    private fun setViewportA(a: Pair<Double, Double>) {
+        viewportA = a
         updateHitTesterParams()
         hitTester.rebuildIntersectionCache()
         renderAll()
+    }
+
+    fun resetViewport() = setViewportA(Pair(0.0, 0.0))
+
+    // --- Recenter mode ---
+
+    fun enterRecenterMode() {
+        if (isInRecenterMode || applyMode != null) return
+        // Same cleanup as Esc, so that no half-built object survives the view change
+        currentTool?.onEscapePressed(previewGroup)
+        isInRecenterMode = true
+        hoveredId = null
+        cursor = Cursor.CROSSHAIR
+        updateHintLabel()
+        requestFocus()
+        renderAll()
+    }
+
+    private fun exitRecenterMode() {
+        isInRecenterMode = false
+        cursor = Cursor.DEFAULT
+        updateHintLabel()
     }
 
     // --- Tool management ---
@@ -208,6 +213,7 @@ class DiskCanvasPane(
         onCancel: () -> Unit,
         previewProvider: ((collectedIds: List<Int>, hoveredId: Int) -> List<GeometricObject>)? = null
     ) {
+        if (isInRecenterMode) exitRecenterMode()
         applyMode = ApplyModeState(expectedTypes, 0, mutableListOf(), onComplete, onCancel, previewProvider)
         updateHintLabel()
         requestFocus()
@@ -232,10 +238,6 @@ class DiskCanvasPane(
 
     private fun updateHintLabel() {
         val mode = applyMode
-        if (mode == null && transformationMode == TransformationMode.NONE) {
-            hintLabel.isVisible = false
-            return
-        }
         if (mode != null) {
             val idx = mode.currentIndex + 1
             val type = mode.expectedTypes[mode.currentIndex]
@@ -243,128 +245,8 @@ class DiskCanvasPane(
             hintLabel.isVisible = true
             return
         }
-        // Transformation mode hint
-        hintLabel.text = when (transformationMode) {
-            TransformationMode.MOBIUS -> "M\u00F6bius: click inside the disk to set point a"
-            TransformationMode.ROTATION -> "Rotation: click inside the disk to set the angle"
-            else -> ""
-        }
-        hintLabel.isVisible = transformationMode != TransformationMode.NONE
-    }
-
-    // --- Transformation mode ---
-
-    fun enterTransformationMode(mode: TransformationMode) {
-        if (mode == TransformationMode.NONE) return
-        transformationMode = mode
-        transformSnapshot = manager.snapshot()
-        updateHintLabel()
-        requestFocus()
-        onModeChanged?.invoke()
-    }
-
-    fun cancelTransformationMode() {
-        val snap = transformSnapshot ?: return
-        manager.restore(snap)
-        transformationMode = TransformationMode.NONE
-        transformSnapshot = null
-        hintLabel.isVisible = false
-        hitTester.rebuildIntersectionCache()
-        onModeChanged?.invoke()
-        renderAll()
-    }
-
-    private fun commitTransformation(modelX: Double, modelY: Double) {
-        applyTransformation(modelX, modelY)
-        undoManager.checkpoint()
-        transformationMode = TransformationMode.NONE
-        transformSnapshot = null
-        hintLabel.isVisible = false
-        hitTester.rebuildIntersectionCache()
-        onModeChanged?.invoke()
-        renderAll()
-    }
-
-    private fun applyTransformation(modelX: Double, modelY: Double) {
-        // Restore the snapshot to get original positions
-        val snap = transformSnapshot ?: return
-        manager.restore(snap)
-
-        when (transformationMode) {
-            TransformationMode.MOBIUS -> {
-                applyMobiusTranslation(modelX, modelY)
-            }
-            TransformationMode.ROTATION -> {
-                val theta = atan2(modelY, modelX)
-                applyRotation(theta)
-            }
-            TransformationMode.NONE -> {}
-        }
-    }
-
-    private fun applyMobiusTranslation(ax: Double, ay: Double) {
-        // Record semi-free point positions before transform
-        val semiFreePositions = mutableMapOf<Int, Pair<Double, Double>>()
-        for (obj in manager.allObjects()) {
-            if (obj is FreePointOnLine || obj is FreePointOnRay ||
-                obj is FreePointOnSegment || obj is FreePointOnCircle) {
-                if (obj is PointLike) {
-                    semiFreePositions[obj.id] = Pair(obj.x, obj.y)
-                }
-            }
-        }
-
-        // Apply T(z) = (z - a) / (1 - conj(a)*z) to all free points
-        for (obj in manager.allObjects()) {
-            if (obj is FreePoint) {
-                val (nr, ni) = HyperbolicUtils.mobiusTransform(obj.x, obj.y, ax, ay)
-                val (cx, cy) = HyperbolicUtils.clampToDisk(nr, ni)
-                obj.x = cx
-                obj.y = cy
-            }
-        }
-
-        // Propagate
-        manager.propagateFrom(0)
-
-        // Update semi-free point parameters from transformed positions
-        for ((id, pos) in semiFreePositions) {
-            val (tz, ti) = HyperbolicUtils.mobiusTransform(pos.first, pos.second, ax, ay)
-            manager.movePoint(id, tz, ti)
-        }
-    }
-
-    private fun applyRotation(theta: Double) {
-        val semiFreePositions = mutableMapOf<Int, Pair<Double, Double>>()
-        for (obj in manager.allObjects()) {
-            if (obj is FreePointOnLine || obj is FreePointOnRay ||
-                obj is FreePointOnSegment || obj is FreePointOnCircle) {
-                if (obj is PointLike) {
-                    semiFreePositions[obj.id] = Pair(obj.x, obj.y)
-                }
-            }
-        }
-
-        for (obj in manager.allObjects()) {
-            if (obj is FreePoint) {
-                val (nr, ni) = HyperbolicUtils.mobiusRotation(obj.x, obj.y, theta)
-                val (cx, cy) = HyperbolicUtils.clampToDisk(nr, ni)
-                obj.x = cx
-                obj.y = cy
-            }
-        }
-
-        manager.propagateFrom(0)
-
-        for ((id, pos) in semiFreePositions) {
-            val (rr, ri) = HyperbolicUtils.mobiusRotation(pos.first, pos.second, theta)
-            manager.movePoint(id, rr, ri)
-        }
-    }
-
-    private fun previewTransformation(modelX: Double, modelY: Double) {
-        applyTransformation(modelX, modelY)
-        renderAll()
+        hintLabel.text = "Recenter: click the point to move to the center (Esc to cancel)"
+        hintLabel.isVisible = isInRecenterMode
     }
 
     // --- Display transform ---
@@ -394,7 +276,6 @@ class DiskCanvasPane(
         hitTester.diskCenterY = diskCenterY
         hitTester.displayScale = displayScale
         hitTester.viewportA = viewportA
-        hitTester.viewportTheta = viewportTheta
     }
 
     // --- Input handlers ---
@@ -403,12 +284,6 @@ class DiskCanvasPane(
         isFocusTraversable = true
 
         setOnKeyPressed { e -> onKeyPressed(e) }
-        setOnKeyReleased { e ->
-            if (e.code == KeyCode.SPACE) {
-                spaceHeld = false
-                isViewportDragging = false
-            }
-        }
 
         setOnMousePressed { e -> onMousePressed(e) }
         setOnMouseDragged { e -> onMouseDragged(e) }
@@ -417,16 +292,13 @@ class DiskCanvasPane(
     }
 
     private fun onKeyPressed(e: KeyEvent) {
-        when {
-            e.code == KeyCode.SPACE -> spaceHeld = true
-            e.code == KeyCode.ESCAPE -> handleEscape()
-        }
+        if (e.code == KeyCode.ESCAPE) handleEscape()
     }
 
     private fun handleEscape() {
-        // Priority order per SPEC.md Section 14
+        // Priority order per SPEC.md Section 13
         when {
-            transformationMode != TransformationMode.NONE -> cancelTransformationMode()
+            isInRecenterMode -> exitRecenterMode()
             applyMode != null -> cancelApplyMode()
             currentTool?.onEscapePressed(previewGroup) == true -> { /* tool handled it */ }
             else -> onEscapeFallthrough?.invoke()
@@ -436,101 +308,17 @@ class DiskCanvasPane(
     private fun onMousePressed(e: MouseEvent) {
         requestFocus()
         if (e.button == MouseButton.SECONDARY) {
-            if (transformationMode == TransformationMode.NONE) onRightClick?.invoke(e.screenX, e.screenY)
+            if (!isInRecenterMode) onRightClick?.invoke(e.screenX, e.screenY)
             return
         }
         if (e.button != MouseButton.PRIMARY) return
 
-        // Space+Click: viewport Mobius translation (send clicked point to origin)
-        if (spaceHeld) {
+        if (isInRecenterMode) {
+            swallowGesture = true
             if (isInsideDisk(e.x, e.y)) {
-                val (mx, my) = screenToModel(e.x, e.y)
-                // Compose with existing viewport: new viewportA sends clicked model point to origin
-                // The viewport transform is T(z) = rotation(mobius(z, a), theta)
-                // We want a new transform that additionally sends the clicked model point to the display origin.
-                // The clicked point in viewport space is applyViewport(mx, my).
-                val (vx, vy) = applyViewport(mx, my)
-                // Compose: new transform sends vx,vy to origin first, then continues.
-                // New transform: T_new(z) = (T_old(z) - v) / (1 - conj(v) * T_old(z))
-                // This is equivalent to composing a new Mobius at the viewport output.
-                // Actually, we can represent it as: after existing transform, apply another mobius.
-                // Store as composed: apply existing transform, then translate by -v.
-                // But the spec says Space+Click sends clicked point to origin via Mobius composition.
-                // Let's compose directly: viewportA and viewportTheta define T(z).
-                // T_composed(z) = mobius(T(z), v)
-                // This needs to be expressed as a single mobius of the form e^{i*theta'} * (z-a')/(1-conj(a')*z).
-                // Alternative: just compose the A parameter.
-                // For simplicity: the viewport transform applied to the clicked model point
-                // gives (vx, vy). We compose by setting a new a' such that (vx, vy) maps to origin.
-
-                // Compose: T_new(z) = mobius(T_old(z), (vx, vy))
-                // T_old(z) = e^{i*theta} * (z - a) / (1 - conj(a)*z)
-                // T_new(z) = (T_old(z) - v) / (1 - conj(v) * T_old(z))
-                // = (e^{i*theta} * (z-a)/(1-conj(a)z) - v) / (1 - conj(v) * e^{i*theta} * (z-a)/(1-conj(a)z))
-
-                // Rather than computing the composed parameters algebraically, we can just
-                // compose at evaluation time. But since our viewport is represented as (a, theta),
-                // let's compute the new (a', theta') that give the same result.
-
-                // Simpler approach: inverse-viewport vx,vy back to model, use that as new a parameter.
-                // Actually, the cleanest approach: the viewport is a composition stack.
-                // But to keep things simple with our single (a, theta) representation:
-
-                // T_composed(z) = mobius(e^{i*theta} * mobius(z, a), v)
-                //                = mobius(rotation(mobius(z, a), theta), v)
-                //
-                // We want T_composed in the form: e^{i*theta'} * (z - a') / (1 - conj(a')*z)
-                //
-                // Let's compute: T_composed maps a' (new a) to 0 (the model point that goes to origin).
-                // The model point that goes to origin under T_composed is the point z where T_composed(z) = 0.
-                // T_composed(z) = 0 means mobius(rotation(mobius(z,a), theta), v) = 0
-                // => rotation(mobius(z,a), theta) = v
-                // => mobius(z,a) = rotation(v, -theta) = e^{-i*theta} * v
-                // Let w = e^{-i*theta} * v, then z = mobiusInverse(w, a)
-                val (wr, wi) = HyperbolicUtils.mobiusRotation(vx, vy, -viewportTheta)
-                val (newAr, newAi) = HyperbolicUtils.mobiusInverse(wr, wi, viewportA.first, viewportA.second)
-
-                // For theta': T_composed(0) should equal the current T_old(0) composed with the extra mobius.
-                // T_old(0) = e^{i*theta} * (0 - a)/(1 - 0) = e^{i*theta} * (-a)
-                // T_composed(0) = mobius(T_old(0), v) = (T_old(0) - v) / (1 - conj(v)*T_old(0))
-                // For the representation e^{i*theta'} * (0 - a')/(1 - conj(a')*0) = -e^{i*theta'} * a'
-                // So e^{i*theta'} = T_composed(0) / (-a')
-                // We can compute T_composed at any point to determine theta'.
-
-                // Simpler: just compute T_composed at z=0 to find theta'.
-                val (t0r, t0i) = HyperbolicUtils.mobiusTransform(0.0, 0.0, viewportA.first, viewportA.second)
-                val (t0rr, t0ri) = HyperbolicUtils.mobiusRotation(t0r, t0i, viewportTheta)
-                val (c0r, c0i) = HyperbolicUtils.mobiusTransform(t0rr, t0ri, vx, vy)
-
-                // T_composed(0) = e^{i*theta'} * (0 - newA) / (1 - conj(newA)*0) = -e^{i*theta'} * newA
-                // So e^{i*theta'} = -T_composed(0) / newA = T_composed(0) / (-newA)
-                val (negA_r, negA_i) = Pair(-newAr, -newAi)
-                val normSq = negA_r * negA_r + negA_i * negA_i
-                if (normSq > HyperbolicUtils.EPSILON) {
-                    val (eir, eii) = HyperbolicUtils.complexDiv(c0r, c0i, negA_r, negA_i)
-                    val newTheta = atan2(eii, eir)
-                    viewportA = Pair(newAr, newAi)
-                    viewportTheta = newTheta
-                } else {
-                    // newA is at origin — just adjust theta
-                    viewportA = Pair(newAr, newAi)
-                    viewportTheta = atan2(c0i, c0r)
-                }
-
-                isViewportDragging = true
-                viewportDragStartAngle = atan2(e.y - diskCenterY, e.x - diskCenterX)
-                updateHitTesterParams()
-                hitTester.rebuildIntersectionCache()
-                renderAll()
-            }
-            return
-        }
-
-        // Transformation mode
-        if (transformationMode != TransformationMode.NONE) {
-            if (isInsideDisk(e.x, e.y)) {
-                val (mx, my) = screenToModel(e.x, e.y)
-                commitTransformation(mx, my)
+                val a = screenToModel(e.x, e.y)
+                exitRecenterMode()
+                setViewportA(a)
             }
             return
         }
@@ -580,19 +368,7 @@ class DiskCanvasPane(
     }
 
     private fun onMouseDragged(e: MouseEvent) {
-        if (spaceHeld && isViewportDragging) {
-            // Space+Drag: rotate viewport
-            val currentAngle = atan2(e.y - diskCenterY, e.x - diskCenterX)
-            val deltaAngle = -(currentAngle - viewportDragStartAngle) // negate for screen y-flip
-            viewportTheta += deltaAngle
-            viewportDragStartAngle = currentAngle
-            updateHitTesterParams()
-            hitTester.rebuildIntersectionCache()
-            renderAll()
-            return
-        }
-
-        if (transformationMode != TransformationMode.NONE) return
+        if (isInRecenterMode || swallowGesture) return
 
         if (e.isPrimaryButtonDown) {
             if (applyMode != null) return
@@ -603,25 +379,18 @@ class DiskCanvasPane(
     }
 
     private fun onMouseReleased(e: MouseEvent) {
-        if (spaceHeld && isViewportDragging) {
-            isViewportDragging = false
+        if (swallowGesture) {
+            swallowGesture = false
             return
         }
-        if (transformationMode != TransformationMode.NONE) return
+        if (isInRecenterMode) return
         if (applyMode != null) return
         val (worldX, worldY) = screenToModel(e.x, e.y)
         currentTool?.onMouseReleased(e, worldX, worldY)
     }
 
     private fun onMouseMoved(e: MouseEvent) {
-        // Transformation mode: live preview
-        if (transformationMode != TransformationMode.NONE) {
-            if (isInsideDisk(e.x, e.y)) {
-                val (mx, my) = screenToModel(e.x, e.y)
-                previewTransformation(mx, my)
-            }
-            return
-        }
+        if (isInRecenterMode) return
 
         val (worldX, worldY) = screenToModel(e.x, e.y)
         if (applyMode == null) {
@@ -695,13 +464,13 @@ class DiskCanvasPane(
         gridGroup.children.clear()
         if (gridVisible) {
             GeometryRenderer.renderGrid(
-                gridGroup, diskCenterX, diskCenterY, displayScale, viewportA, viewportTheta
+                gridGroup, diskCenterX, diskCenterY, displayScale, viewportA
             )
         }
 
         GeometryRenderer.renderAll(
             manager, objectGroup, diskCenterX, diskCenterY, displayScale,
-            viewportA, viewportTheta, selectedIds, hoveredId
+            viewportA, selectedIds, hoveredId
         )
 
         constructionPreviewGroup.children.clear()
@@ -709,7 +478,7 @@ class DiskCanvasPane(
             GeometryRenderer.renderPreviewObjects(
                 previewObjects, constructionPreviewGroup,
                 diskCenterX, diskCenterY, displayScale,
-                viewportA, viewportTheta
+                viewportA
             )
         }
     }
@@ -719,7 +488,7 @@ class DiskCanvasPane(
      */
     fun viewportParams(): GeometryRenderer.ViewportParams {
         return GeometryRenderer.ViewportParams(
-            diskCenterX, diskCenterY, displayScale, viewportA, viewportTheta
+            diskCenterX, diskCenterY, displayScale, viewportA
         )
     }
 }
