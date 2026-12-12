@@ -1,7 +1,7 @@
 import type { ColorName, Diagram, Meta, ObjectDef, SizeName, StrokeStyleName, ThicknessName } from "./types";
 
 /** The major version of the files this library reads. The minor version is not checked. */
-export const SUPPORTED_MAJOR = 1;
+export const SUPPORTED_MAJOR = 2;
 const APP_NAME = "PoincareSketchpad";
 
 export class DiagramError extends Error {}

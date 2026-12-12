@@ -27,8 +27,9 @@ class PdfExportTest {
         width: Int = 400,
         height: Int = 400,
         scale: Double = 1.0,
-        transparent: Boolean = false
-    ) = ExportSettings(method, ExportFormat.PDF, width, height, scale, transparent, includeGrid = false)
+        transparent: Boolean = false,
+        viewportA: Pair<Double, Double> = Pair(0.0, 0.0)
+    ) = ExportSettings(method, ExportFormat.PDF, width, height, scale, transparent, includeGrid = false, viewportA = viewportA)
 
     private fun export(
         settings: ExportSettings,
@@ -127,6 +128,18 @@ class PdfExportTest {
             assertEquals(0, image.getRGB(2, 2) ushr 24, "exterior alpha")
             assertEquals(0, rgb(image, pixel(s, -0.1, 0.8)) ushr 24, "disk interior alpha")
             assertEquals(0xFFF44336.toInt(), rgb(image, pixel(s, 0.1, 0.2)), "red point A")
+        }
+    }
+
+    @Test
+    fun `recentered view draws the chosen point at the page center`() {
+        val s = settings(viewportA = Pair(0.1, 0.2))
+        val (file, _) = export(s)
+        Loader.loadPDF(file).use { doc ->
+            val image = render(doc)
+            assertEquals(0xFFF44336.toInt(), rgb(image, pixel(s, 0.0, 0.0)), "red point A at the centre")
+            // The model origin (black point) moves to T(0) = -a
+            assertEquals(0xFF000000.toInt(), rgb(image, pixel(s, -0.1, -0.2)), "black origin point moved")
         }
     }
 }

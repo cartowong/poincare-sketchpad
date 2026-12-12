@@ -122,6 +122,46 @@ class RecenterTest {
     }
 
     @Test
+    fun `view-changed flag is set only when the view really changes`() = onFx {
+        val pane = newPane(GeometricObjectManager())
+        assertFalse(pane.viewChanged)
+
+        pane.resetViewport()
+        assertFalse(pane.viewChanged, "Reset View at the default view")
+
+        pane.resize(800.0, 600.0)
+        assertFalse(pane.viewChanged, "resizing keeps the view")
+
+        pane.enterRecenterMode()
+        click(pane, pane.diskCenterX + 100.0, pane.diskCenterY - 50.0)
+        assertTrue(pane.viewChanged, "Recenter")
+
+        pane.markViewSaved()
+        assertFalse(pane.viewChanged, "Save")
+
+        pane.resetViewport()
+        assertTrue(pane.viewChanged, "Reset View away from the default view")
+    }
+
+    @Test
+    fun `loading a view clears the flag and applies the view`() = onFx {
+        val pane = newPane(GeometricObjectManager())
+        pane.enterRecenterMode()
+        click(pane, pane.diskCenterX + 100.0, pane.diskCenterY)
+        assertTrue(pane.viewChanged)
+
+        pane.loadViewport(Pair(0.25, -0.5))
+        assertEquals(Pair(0.25, -0.5), pane.viewportA)
+        assertFalse(pane.viewChanged, "Open")
+
+        pane.enterRecenterMode()
+        click(pane, pane.diskCenterX + 10.0, pane.diskCenterY)
+        pane.loadViewport(Pair(0.0, 0.0))
+        assertEquals(Pair(0.0, 0.0), pane.viewportA)
+        assertFalse(pane.viewChanged, "New")
+    }
+
+    @Test
     fun `hit testing finds an object in a recentered view`() = onFx {
         val manager = GeometricObjectManager()
         val p = manager.addObject { FreePoint(it, 0.5, 0.2) } as FreePoint

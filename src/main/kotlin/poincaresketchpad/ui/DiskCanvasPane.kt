@@ -38,6 +38,10 @@ class DiskCanvasPane(
     var viewportA: Pair<Double, Double> = Pair(0.0, 0.0)
         private set
 
+    /** True when the view changed since the last Save, Open or New. Not part of undo/redo. */
+    var viewChanged: Boolean = false
+        private set
+
     // Scene graph nodes
     private val diskCircle = FxCircle().apply {
         fill = Color.WHITE
@@ -160,6 +164,7 @@ class DiskCanvasPane(
         HyperbolicUtils.mobiusInverse(vx, vy, viewportA.first, viewportA.second)
 
     private fun setViewportA(a: Pair<Double, Double>) {
+        if (a != viewportA) viewChanged = true
         viewportA = a
         updateHitTesterParams()
         hitTester.rebuildIntersectionCache()
@@ -167,6 +172,16 @@ class DiskCanvasPane(
     }
 
     fun resetViewport() = setViewportA(Pair(0.0, 0.0))
+
+    /** Sets the view from a file (or the default view for New); the view then counts as saved. */
+    fun loadViewport(a: Pair<Double, Double>) {
+        setViewportA(a)
+        viewChanged = false
+    }
+
+    fun markViewSaved() {
+        viewChanged = false
+    }
 
     // --- Recenter mode ---
 
@@ -316,7 +331,9 @@ class DiskCanvasPane(
         if (isInRecenterMode) {
             swallowGesture = true
             if (isInsideDisk(e.x, e.y)) {
-                val a = screenToModel(e.x, e.y)
+                // Near the rim the inverse map can round to |a| >= 1, which a saved file may not hold
+                val (ax, ay) = screenToModel(e.x, e.y)
+                val a = HyperbolicUtils.clampToDisk(ax, ay)
                 exitRecenterMode()
                 setViewportA(a)
             }

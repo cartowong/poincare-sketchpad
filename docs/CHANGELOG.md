@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-12
+
+### Added
+
+- Diagram files save the view (the point shown at the center of the disk), and **File → Open** applies it. **File → New** resets it
+- All exports (Canvas, Custom and headless `--export`) draw the view you see on the canvas; the Custom scale slider zooms toward the point you recentered on. Headless export uses the view saved in the file
+- Changing the view counts as an unsaved change: the app asks before closing, **File → Open** and **File → New**. The view is still not part of undo/redo
+
+### Changed
+
+- **Breaking: files from 1.x no longer open.** The diagram file format now requires a `viewport`, so the major version changes: 2.0 rejects 1.x diagram and construction files, and 1.x rejects 2.0 files. Diagram files without a `viewport`, or with one on or outside the disk boundary, are rejected as invalid. To reuse an older file, add `"viewport": {"centerX": 0.0, "centerY": 0.0}` to a diagram and set `"version"` to `"2.0.0"` (construction files need only the version)
+- **Breaking:** `poincare-sketchpad-js` accepts only major version 2 files
+- `poincare-sketchpad-js` reads the saved `viewport` and ignores it, so a web embed shows the default view
+- The macOS menu bar shows the app name as "Poincaré Sketchpad", with the accent
+
 ## [1.10.0] - 2026-12-11
 
 ### Added

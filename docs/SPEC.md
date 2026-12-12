@@ -63,6 +63,7 @@ src/main/resources/
 - **Display transform**: a uniform scale from the unit disk to screen pixels, plus translation to the disk center on screen. `screenPos = diskCenter + displayScale * modelPos`, with y-axis flipped for screen coordinates.
 - **Display scale**: computed dynamically as `min(availableWidth, availableHeight) / 2 - margin`, where margin is a fixed pixel value.
 - **No user-controlled zoom.** The disk always fills the available canvas area.
+- **The view**: one point `a` inside the unit disk, applied as the Möbius map `T(z) = (z - a) / (1 - conj(a) * z)` before the display transform. It is the model point shown at the disk's centre; the default is `a = (0, 0)`, the identity. The view never changes model coordinates. It is saved in diagram files and drawn by exports (Sections 8.5, 11 and 12). Resizing the window keeps `a`.
 
 ### 2.4 Dependency Graph
 
@@ -408,7 +409,7 @@ sealed class HitResult {
 ### 7.1 Undo / Redo
 
 - **Pattern**: Snapshot-based. Each checkpoint stores a deep copy of the entire `GeometricObjectManager` state (all objects + all metadata + nextId counter).
-- **Checkpoint creation**: after each undoable action (add, delete, move, visibility toggle, label edit, measurement toggle, construction apply). Recentering the view is not undoable: it changes no model data.
+- **Checkpoint creation**: after each undoable action (add, delete, move, visibility toggle, label edit, measurement toggle, construction apply). Recentering the view is not undoable: it changes no model data. The view has its own **view-changed flag**, set only when `a` actually changes value (Reset View when the view is already `(0, 0)` does not set it).
 - **Undo**: restores the previous snapshot. **Redo**: restores the next snapshot.
 - **Redo truncation**: any new checkpoint truncates the redo stack.
 - **Drag granularity**: snapshot on mousedown, checkpoint on mouseup. One undo entry per drag.
@@ -418,6 +419,8 @@ sealed class HitResult {
 ### 7.2 Unsaved Changes Detection
 
 Tracks the undo stack index at save time (`savedIndex`). If `currentIndex != savedIndex`, there are unsaved changes.
+
+The view-changed flag (Section 7.1) counts as an unsaved change as well: the warning appears if the undo stack has unsaved changes or the flag is set. Save, Open and New clear the flag.
 
 **Warning triggered on**: New (Cmd+N), Open (Cmd+O), window close.
 
@@ -495,7 +498,7 @@ When a new object is created (by a tool or construction apply), its style is cop
 
 ### 8.5 View Menu
 
-The view is a single point `a`; the canvas draws every model point `z` at the Möbius translation `T(z) = (z - a) / (1 - conj(a) * z)`. There is no view rotation and no scroll zoom. Only the drawing changes: model coordinates, the undo history, exports, and saved files ignore the view.
+The view is a single point `a`; the canvas draws every model point `z` at the Möbius translation `T(z) = (z - a) / (1 - conj(a) * z)`. There is no view rotation and no scroll zoom. The view changes only the drawing: model coordinates and the undo history ignore it. It is saved in diagram files (Section 11) and drawn by exports (Section 12). Resizing the window keeps `a`; Recenter and Reset View are the only ways to change it.
 
 **Recenter mode**: choosing Recenter cancels any unfinished tool work (as Esc does), then enters recenter mode. The hint label reads `"Recenter: click the point to move to the center (Esc to cancel)"`, the cursor is a crosshair, and tool previews and hover highlights are suppressed. A click inside the disk sets `a` to the model point under the cursor (absolute, not composed with the previous view), so that point is drawn at the center of the disk, and ends the mode; no hit-test is involved. A click outside the disk is ignored. Esc cancels. The right-click menu is suppressed during the mode.
 
@@ -503,7 +506,7 @@ The view is a single point `a`; the canvas draws every model point `z` at the M�
 |------|----------|-------------|
 | Show Grid / Hide Grid | Cmd+G | Toggle grid visibility (label toggles) |
 | Recenter | — | Enter recenter mode (below). Disabled during apply mode; works during construction recording |
-| Reset View | — | Return the view to the original center. File > New and File > Open also reset the view |
+| Reset View | — | Return the view to the original center `(0, 0)` |
 | *(separator)* | | |
 | Show / Hide Object List | — | Toggle left pane visibility (label toggles) |
 | Show / Hide Custom Constructions | — | Toggle constructions table in right pane (label toggles) |
@@ -621,8 +624,9 @@ JSON via kotlinx.serialization. Top-level structure:
 ```json
 {
   "appName": "PoincareSketchpad",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "model": "poincare",
+  "viewport": { "centerX": 0.0, "centerY": 0.0 },
   "objects": [ { "id": 0, "type": "FreePoint", "x": 0.3, "y": -0.2 }, ... ],
   "metadata": { "0": { "visible": true, "label": "A", ... }, ... }
 }
@@ -630,14 +634,17 @@ JSON via kotlinx.serialization. Top-level structure:
 
 **Model field**: `"model": "poincare"` is required. Files without it or with a different model value are rejected on load.
 
+**Viewport field**: `"viewport": {"centerX": .., "centerY": ..}` is the view point `a`. It is required in diagram files and always written. A diagram file without it, or with `centerX^2 + centerY^2 >= 1`, is rejected as invalid (`InvalidViewportException`), and the check is made before the current diagram is cleared. Construction files never contain `viewport` (the key is omitted, not written as `null`).
+
 **SerializedObject fields**: `id`, `type` (string), `parentIds`, `x`, `y`, `t`, `theta`, `sign`, `pointIds`. Only relevant fields are populated per type.
 
 **SerializedMetadata fields**: `visible`, `label`, `labelVisible`, `labelOffsetX` (default 10), `labelOffsetY` (default -10), `inMeasurementTable`, `labelAnchorAngle`, `labelAnchorT`, `isInput`, `isLocked`, `color` (default `"black"`), `size` (default `"medium"`), `strokeStyle` (default `"solid"`), `strokeThickness` (default `"normal"`). Unknown keys are ignored on load.
 
 ### 11.2 Diagram Save/Load
 
-- **Save** (Cmd+S): serializes the full manager state via `DiagramSerializer.serialize()`. Marks undo as saved.
-- **Open** (Cmd+O): validates `model` field, clears current state, deserializes via `DiagramSerializer.deserialize()`, rebuilds intersection cache, creates checkpoint, marks saved.
+- **Save** (Cmd+S): serializes the full manager state and the current view via `DiagramSerializer.serialize()`. Marks undo as saved and clears the view-changed flag.
+- **Open** (Cmd+O): parses the file and validates app name, version, model and viewport before touching the current diagram, then clears current state, loads the objects, rebuilds intersection cache, creates checkpoint, marks saved, and applies the file's view (clearing the view-changed flag).
+- **New** (Cmd+N): clears the diagram and resets the view to `(0, 0)`.
 
 ### 11.3 Construction Files
 
@@ -648,17 +655,17 @@ Same JSON format as diagrams, with these differences:
 
 ### 11.4 Versioning
 
-Every JSON file includes top-level `"appName"` and `"version"` fields. The `appName` is always `"PoincareSketchpad"`. The version string follows `<major>.<minor>.<patch>` format and is set to the app's current version string (e.g. `"1.0.0"`).
+Every JSON file includes top-level `"appName"` and `"version"` fields. The `appName` is always `"PoincareSketchpad"`. The version string follows `<major>.<minor>.<patch>` format and is set to the app's current version string (e.g. `"2.0.0"`). Constructions carry the same version.
 
 **Constants**: `APP_NAME` and `APP_VERSION` are defined once as top-level `const val`s in `Main.kt`.
 
 **Validation on load** (in order):
 1. **App name check**: if `appName` is not `"PoincareSketchpad"`, the file is rejected with an `IncompatibleAppNameException`.
-2. **Version check**: the app parses the major version from the file's `"version"` field and compares it to its own major version. If they differ, the file is rejected with an `IncompatibleVersionException`.
+2. **Version check**: the app parses the major version from the file's `"version"` field and compares it to its own major version. If they differ, the file is rejected with an `IncompatibleVersionException`. There is no separate schema field: the major version is the schema version, so 2.x rejects 1.x diagram and construction files, and accepts any 2.x minor version.
 3. Both fields are required in `SerializedDiagram` (no defaults); files missing either field are rejected during deserialization.
 
 **Compatibility contract**:
-- Within a major version, all changes to the serialization format must be **additive only**.
+- Within a major version, all changes to the serialization format must be **additive only**. A change that is not additive (such as the required `viewport`) raises the major version.
 
 ---
 
@@ -670,7 +677,7 @@ Non-modal dialog with:
 
 - **Method**: 2 radio buttons (Canvas, Custom).
 - **Format**: 3 radio buttons (PNG, SVG, PDF).
-- **Options**: "Transparent background" checkbox, "Include grid" checkbox (transparent background defaults off, include grid defaults on). Exports ignore the view.
+- **Options**: "Transparent background" checkbox, "Include grid" checkbox (transparent background defaults off, include grid defaults on). Exports draw the current view (Section 12.2).
 - **Dimensions** (varies by method, see below).
 - **Buttons**: Export, Cancel.
 
@@ -680,6 +687,8 @@ Exports a square image at the disk's current screen diameter. The disk is center
 
 **Dimensions**: a single non-editable Diameter text field showing the current disk screen diameter in pixels.
 
+**The view**: all exports (Canvas, Custom and headless `--export`) draw what the canvas shows: every object, the grid and the labels' anchors pass through `T` for the current view `a`, and the page still frames the whole disk. Headless export uses the view saved in the diagram file. With `a = (0, 0)` the output is the same as before the view was exported.
+
 ### 12.3 Custom Method
 
 Custom method allows exporting a rectangular crop of the canvas at a specified resolution.
@@ -688,7 +697,7 @@ Custom method allows exporting a rectangular crop of the canvas at a specified r
 
 - **Width** and **Height** text fields (pixels). Default: 600×600.
 - **Lock aspect ratio toggle** (default: locked). When locked, enforces 1:1 (square) — changing either field updates the other to the same value. Toggling lock on snaps both dimensions to match the larger value. Unlocking allows independent Width and Height.
-- **Scale slider with editable text field**. Range: 10%–100%. Default: 100%. Controls how much of the disk the crop rectangle covers. 100% = the rectangle spans the full disk diameter (in its largest dimension). Lower values zoom into the center of the disk.
+- **Scale slider with editable text field**. Range: 10%–100%. Default: 100%. Controls how much of the disk the crop rectangle covers. 100% = the rectangle spans the full disk diameter (in its largest dimension). Lower values zoom into the center of the disk, which is the point the view is centred on.
 
 **Crop region**: the export region is a rectangle centered on the disk. Its aspect ratio is determined by Width:Height. Its size relative to the disk is determined by the Scale value. The exported image contains whatever falls inside this rectangle — including partial disk boundary, white interior, and gray exterior.
 

@@ -22,7 +22,7 @@
 
 - **Why a custom element and not React:** a React component would make every static page load React.
 - **Why reimplement the geometry:** the file stores only free data plus parent IDs. Nothing computed is saved. Tolerances and branch rules are copied from the app so the goldens match.
-- **The frame is the whole disk.** The file stores no viewport (the app's Mobius view is session state), so the library draws the identity view.
+- **The frame is the whole disk.** The file stores the app's view (`viewport`) but the library ignores it and draws the identity view, so an embed differs from the app's export when the saved view is not `(0, 0)`.
 - **SVG arc flags.** Model y points up and the screen y down, so a model counter-clockwise sweep is SVG `sweep-flag` 0 and a clockwise one is 1 (`sweepFlag = sweep < 0`). Angle sectors use this too, as does the app's SVG export. Tests recover the arc from the emitted path using the SVG rules and check it.
 - **Dragging.** A semi-free point's parameter comes from the app's `parameterOnArc` applied to the pointer's model position, which is the same as projecting onto the parent's Euclidean circle or diameter in screen space (the pixel-to-model map is a similarity). Points on a line or ray that would pass the `DISK_CLAMP` limit stop where the geodesic reaches it (found by bisection).
 - **Version policy.** Like the app, the library checks the app name and the major version, not the minor version. It fails on unknown object types or style values rather than drawing a wrong picture.

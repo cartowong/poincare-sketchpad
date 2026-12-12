@@ -36,7 +36,7 @@ class DiagramSerializerTest {
 
     @Test
     fun `deserialize rejects wrong app name`() {
-        val json = """{"appName":"WrongApp","version":"1.0.0","model":"poincare","objects":[],"metadata":{}}"""
+        val json = """{"appName":"WrongApp","version":"2.0.0","model":"poincare","objects":[],"metadata":{},"viewport":{"centerX":0.0,"centerY":0.0}}"""
         val manager = GeometricObjectManager()
         assertThrows(IncompatibleAppNameException::class.java) {
             DiagramSerializer.deserialize(json, manager)
@@ -44,17 +44,60 @@ class DiagramSerializerTest {
     }
 
     @Test
-    fun `deserialize rejects wrong major version`() {
-        val json = """{"appName":"PoincareSketchpad","version":"2.0.0","model":"poincare","objects":[],"metadata":{}}"""
+    fun `deserialize rejects other major versions`() {
+        for (version in listOf("1.0.0", "1.10.0", "3.0.0")) {
+            assertThrows(IncompatibleVersionException::class.java, { DiagramSerializer.deserialize(diagramJson(version), GeometricObjectManager()) }, version)
+        }
+    }
+
+    @Test
+    fun `deserialize accepts any minor version of the same major`() {
+        for (version in listOf("2.0.0", "2.1.0", "2.17.3")) {
+            DiagramSerializer.deserialize(diagramJson(version), GeometricObjectManager())
+        }
+    }
+
+    private fun diagramJson(version: String, viewport: String? = """"viewport":{"centerX":0.0,"centerY":0.0}""") =
+        """{"appName":"PoincareSketchpad","version":"$version","model":"poincare","objects":[],"metadata":{}${viewport?.let { ",$it" } ?: ""}}"""
+
+    @Test
+    fun `saved view round-trips unchanged`() {
         val manager = GeometricObjectManager()
-        assertThrows(IncompatibleVersionException::class.java) {
-            DiagramSerializer.deserialize(json, manager)
+        manager.addObject { id -> FreePoint(id, 0.1, 0.2) }
+        val json = DiagramSerializer.serialize(manager, Pair(0.3, -0.45))
+
+        val view = DiagramSerializer.deserialize(json, GeometricObjectManager())
+        assertEquals(Pair(0.3, -0.45), view)
+        assertTrue(json.contains("\"viewport\""))
+    }
+
+    @Test
+    fun `default view is written for the origin`() {
+        val json = DiagramSerializer.serialize(GeometricObjectManager())
+        assertEquals(Pair(0.0, 0.0), DiagramSerializer.deserialize(json, GeometricObjectManager()))
+        assertTrue(json.contains("\"viewport\""))
+    }
+
+    @Test
+    fun `deserialize rejects a diagram without a view and leaves the manager untouched`() {
+        val manager = GeometricObjectManager()
+        assertThrows(InvalidViewportException::class.java) {
+            DiagramSerializer.deserialize(diagramJson("2.0.0", viewport = null), manager)
+        }
+        assertEquals(0, manager.objectCount())
+    }
+
+    @Test
+    fun `deserialize rejects a view on or outside the boundary`() {
+        for ((x, y) in listOf(1.0 to 0.0, 0.0 to -1.0, 0.8 to 0.6, 2.0 to 2.0)) {
+            val json = diagramJson("2.0.0", """"viewport":{"centerX":$x,"centerY":$y}""")
+            assertThrows(InvalidViewportException::class.java, { DiagramSerializer.deserialize(json, GeometricObjectManager()) }, "($x, $y)")
         }
     }
 
     @Test
     fun `deserialize rejects wrong model`() {
-        val json = """{"appName":"PoincareSketchpad","version":"1.0.0","model":"euclidean","objects":[],"metadata":{}}"""
+        val json = """{"appName":"PoincareSketchpad","version":"2.0.0","model":"euclidean","objects":[],"metadata":{},"viewport":{"centerX":0.0,"centerY":0.0}}"""
         val manager = GeometricObjectManager()
         assertThrows(IncompatibleModelException::class.java) {
             DiagramSerializer.deserialize(json, manager)
@@ -114,8 +157,9 @@ class DiagramSerializerTest {
         // Simulate an old file with no style fields
         val json = """{
             "appName": "PoincareSketchpad",
-            "version": "1.0.0",
+            "version": "2.0.0",
             "model": "poincare",
+            "viewport": {"centerX": 0.0, "centerY": 0.0},
             "objects": [
                 {"id": 0, "type": "FreePoint", "parentIds": [], "x": 0.1, "y": 0.2},
                 {"id": 1, "type": "FreePoint", "parentIds": [], "x": 0.3, "y": 0.4},

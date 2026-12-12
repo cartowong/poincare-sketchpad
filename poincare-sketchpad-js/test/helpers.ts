@@ -6,7 +6,7 @@ export type Raw = Record<string, unknown>;
 
 /** A diagram file as the app writes it. */
 export function file(objects: Raw[], metadata: Record<string, Raw> = {}, extra: Raw = {}): Raw {
-  return { appName: "PoincareSketchpad", version: "1.7.0", model: "poincare", objects, metadata, ...extra };
+  return { appName: "PoincareSketchpad", version: "2.0.0", model: "poincare", viewport: { centerX: 0, centerY: 0 }, objects, metadata, ...extra };
 }
 
 export const fp = (id: number, x: number, y: number): Raw => ({ id, type: "FreePoint", x, y });

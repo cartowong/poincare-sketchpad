@@ -1,6 +1,6 @@
 # Poincaré Sketchpad 2.0.0: Saved and Exported View Design
 
-**Status:** Agreed 2026-12-12, not yet implemented.
+**Status:** Implemented 2026-12-12.
 
 ## Concepts
 

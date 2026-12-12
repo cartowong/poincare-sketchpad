@@ -690,20 +690,8 @@ object GeometryRenderer {
         hyperbolicRadius: Double,
         vp: ViewportParams
     ): ScreenCircle? {
-        if (hyperbolicRadius < HyperbolicUtils.EPSILON) return null
         val (vcx, vcy) = vp.applyViewport(centerX, centerY)
-
-        val cNormSq = vcx * vcx + vcy * vcy
-        val t = tanh(hyperbolicRadius / 2.0)
-        val denom = 1.0 - cNormSq * t * t
-        if (abs(denom) < HyperbolicUtils.EPSILON) return null
-
-        val scale = (1.0 - t * t) / denom
-        val ecx = vcx * scale
-        val ecy = vcy * scale
-        val er = t * (1.0 - cNormSq) / denom
-        if (er <= 0) return null
-
+        val (ecx, ecy, er) = HyperbolicUtils.euclideanCircle(vcx, vcy, hyperbolicRadius) ?: return null
         return ScreenCircle(
             vp.diskCenterX + ecx * vp.displayScale,
             vp.diskCenterY - ecy * vp.displayScale,
@@ -758,7 +746,7 @@ object GeometryRenderer {
         /** Angle by which the view transform turns directions at a model point: arg T'(z) = -2 arg(1 - conj(a) z). */
         fun rotationAt(mx: Double, my: Double): Double {
             val (ar, ai) = viewportA
-            return -2 * atan2(ai * mx - ar * my, 1.0 - (ar * mx + ai * my))
+            return HyperbolicUtils.mobiusRotationAt(mx, my, ar, ai)
         }
 
         fun modelToScreen(mx: Double, my: Double): Pair<Double, Double> {

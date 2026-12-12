@@ -48,6 +48,10 @@ object HyperbolicUtils {
         return complexDiv(nr, ni, dr, di)
     }
 
+    /** Angle by which T turns directions at z: arg T'(z) = -2 arg(1 - conj(a) z). */
+    fun mobiusRotationAt(zr: Double, zi: Double, ar: Double, ai: Double): Double =
+        -2 * atan2(ai * zr - ar * zi, 1.0 - (ar * zr + ai * zi))
+
     /** z * e^(i*theta) */
     fun mobiusRotation(zr: Double, zi: Double, theta: Double): Pair<Double, Double> {
         val c = cos(theta)
@@ -481,4 +485,20 @@ object HyperbolicUtils {
 
     /** Euclidean radius for a hyperbolic circle of radius r centered at origin: tanh(r/2) */
     fun hyperbolicRadiusToEuclidean(r: Double): Double = tanh(r / 2.0)
+
+    /**
+     * The Euclidean circle (centerX, centerY, radius) that a hyperbolic circle with the given
+     * hyperbolic center and radius occupies in the disk, or null if it is degenerate.
+     */
+    fun euclideanCircle(centerX: Double, centerY: Double, hyperbolicRadius: Double): Triple<Double, Double, Double>? {
+        if (hyperbolicRadius < EPSILON) return null
+        val cNormSq = centerX * centerX + centerY * centerY
+        val t = tanh(hyperbolicRadius / 2.0)
+        val denom = 1.0 - cNormSq * t * t
+        if (abs(denom) < EPSILON) return null
+        val scale = (1.0 - t * t) / denom
+        val radius = t * (1.0 - cNormSq) / denom
+        if (radius <= 0) return null
+        return Triple(centerX * scale, centerY * scale, radius)
+    }
 }
