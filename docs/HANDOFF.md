@@ -1,7 +1,7 @@
 # Poincare Sketchpad — Handoff Document
 
 **Date:** 2026-12-11
-**Branch:** `feature/recenter-view`
+**Branch:** `release/1.10.0`
 
 ## Current State
 
@@ -11,7 +11,7 @@
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
 - **Planned site pages:** Getting Started and Download pages, modelled on Euclid Sketchpad's. Plans in `docs/GETTING_STARTED.md` (page text, 15 screenshots to capture, open questions) and `docs/DOWNLOAD_PAGE.md` (Download page and the shared navigation); stage diagrams in `docs/getting-started/`. Screenshots not captured, pages not built.
-- **Recenter view (branch `feature/recenter-view`, not yet merged):** View → Recenter replaces the Transformation menu and the Space gestures; grid on by default. Plan in `docs/RECENTER_PLAN.md`; README screenshot `assets/poincareSketchpad.png` updated to match.
+- **Version:** 1.10.0 (View → Recenter replaces the Transformation menu and the Space gestures; grid on by default). Plan in `docs/RECENTER_PLAN.md`.
 - **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`.
 - **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs the Gradle tests on PRs and skips PRs that only touch `poincare-sketchpad-js/` (except its `fixtures/`, which the golden test reads); `js.yml` runs the library's `npm test` and `npm run build` on PRs that touch `poincare-sketchpad-js/`; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.
 
