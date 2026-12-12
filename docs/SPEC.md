@@ -1,4 +1,4 @@
-# Poincare Sketchpad — Application Specification
+# Poincaré Sketchpad — Application Specification
 
 A desktop application for creating geometric constructions using compass and straightedge in the Poincare disk model of hyperbolic geometry. Geometry engine details are in [GEOMETRY.md](GEOMETRY.md).
 
@@ -513,7 +513,7 @@ The view is a single point `a`; the canvas draws every model point `z` at the M�
 
 | Item | Description |
 |------|-------------|
-| About Poincare Sketchpad | Dialog with app icon, version, description, copyright, license, GitHub link |
+| About Poincaré Sketchpad | Dialog with app icon, version, description, copyright, license, GitHub link |
 
 ---
 

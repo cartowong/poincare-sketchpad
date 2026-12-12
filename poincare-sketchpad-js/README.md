@@ -1,6 +1,6 @@
 # poincare-sketchpad-js
 
-Show diagrams made with [Poincare Sketchpad](https://cartowong.github.io/poincare-sketchpad/) on any web page. Load one script, add one tag, and point it at the `.json` file the app saved. Diagrams can be static pictures or interactive: readers drag the free points and the whole construction follows.
+Show diagrams made with [Poincaré Sketchpad](https://cartowong.github.io/poincare-sketchpad/) on any web page. Load one script, add one tag, and point it at the `.json` file the app saved. Diagrams can be static pictures or interactive: readers drag the free points and the whole construction follows.
 
 > **Status: implemented, not yet released or published.** The library works and is tested, but no release exists yet, so the CDN and npm instructions below do not work yet. Try it on the [demo page](https://cartowong.github.io/poincare-sketchpad/poincare-sketchpad-js/index.html). See [docs/SPEC.md](docs/SPEC.md) for the full design and [docs/HANDOFF.md](docs/HANDOFF.md) for the current state.
 
@@ -45,7 +45,7 @@ TypeScript type definitions are included.
 
 | Attribute | Meaning |
 |---|---|
-| `src` | URL of a diagram `.json` file saved by Poincare Sketchpad. |
+| `src` | URL of a diagram `.json` file saved by Poincaré Sketchpad. |
 | `width` | Maximum side of the square, in CSS pixels. |
 | `height` | Maximum side of the square, in CSS pixels. |
 | `interactive` | Present: free and semi-free points can be dragged. Absent: a static picture. |
@@ -116,7 +116,7 @@ The options mirror the element's attributes. `render` throws a `DiagramError` if
 
 ## File compatibility
 
-The library reads the `appName`, `version` and `model` fields that Poincare Sketchpad writes into every diagram.
+The library reads the `appName`, `version` and `model` fields that Poincaré Sketchpad writes into every diagram.
 
 | File | Result |
 |---|---|
@@ -124,7 +124,7 @@ The library reads the `appName`, `version` and `model` fields that Poincare Sket
 | Different major version | Error. |
 | Same major version, any minor version | Rendered. If the file uses an object type or style the library does not know, it is an error: update the library. |
 
-Version 1.0.0 reads files saved by Poincare Sketchpad 1.x.
+Version 1.0.0 reads files saved by Poincaré Sketchpad 1.x.
 
 ## What is drawn
 
@@ -160,4 +160,4 @@ The library shares no code with the Kotlin app. It shares only data: fixture dia
 
 ## License
 
-[MIT](LICENSE). The Poincare Sketchpad application itself is licensed separately under GPL v3.
+[MIT](LICENSE). The Poincaré Sketchpad application itself is licensed separately under GPL v3.

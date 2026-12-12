@@ -9,9 +9,9 @@ describe("validation", () => {
 
   it.each([
     ["not JSON", "{oops", /not valid JSON/],
-    ["not an object", "[]", /not a Poincare Sketchpad file/],
-    ["appName missing", { ...ok, appName: undefined }, /not a Poincare Sketchpad file/],
-    ["other appName", { ...ok, appName: "EuclidSketchpad" }, /not a Poincare Sketchpad file/],
+    ["not an object", "[]", /not a Poincaré Sketchpad file/],
+    ["appName missing", { ...ok, appName: undefined }, /not a Poincaré Sketchpad file/],
+    ["other appName", { ...ok, appName: "EuclidSketchpad" }, /not a Poincaré Sketchpad file/],
     ["version missing", { ...ok, version: undefined }, /version/],
     ["version unparseable", { ...ok, version: "one" }, /version/],
     ["model missing", { ...ok, model: undefined }, /model/],

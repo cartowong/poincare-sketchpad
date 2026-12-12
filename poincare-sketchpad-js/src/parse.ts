@@ -148,7 +148,7 @@ export function parseDiagram(input: unknown): Diagram {
       throw new DiagramError(`The diagram is not valid JSON (${(e as Error).message}).`);
     }
   }
-  const notOurs = "This file is not a Poincare Sketchpad file.";
+  const notOurs = "This file is not a Poincaré Sketchpad file.";
   if (!isRec(data) || data.appName !== APP_NAME) fail(notOurs);
   if (data.model !== "poincare") fail(`This file uses the ${JSON.stringify(data.model)} model, not "poincare".`);
   if (parseMajor(data.version) !== SUPPORTED_MAJOR) {

@@ -62,10 +62,12 @@ runtime {
 
         if (currentOs.isMacOsX) {
             installerType = "dmg"
-            imageOptions = listOf("--icon", "${project.projectDir}/packaging/macos/PoincareSketchpad.icns")
+            imageOptions = listOf(
+                "--icon", "${project.projectDir}/packaging/macos/PoincareSketchpad.icns",
+                "--mac-package-name", "Poincaré Sketchpad"
+            )
             installerOptions = listOf(
-                "--vendor", "MathVisuals",
-                "--mac-package-name", "Poincare Sketchpad"
+                "--vendor", "MathVisuals"
             )
         } else if (currentOs.isWindows) {
             installerType = "msi"

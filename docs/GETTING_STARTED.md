@@ -16,7 +16,7 @@ This is the source text and asset list for a planned "Getting Started" page on t
 - Each `[Live diagram: …]` line marks a `<poincare-diagram>` figure loaded from a stage file.
 - Tip boxes are marked `> **Tip**`.
 - UI names are bold and spelled exactly as in the app.
-- **Product name:** the website writes **Poincare Sketchpad**, without the accent (decided 2026-12-06). The app keeps "Poincaré Sketchpad" in its window title and About menu; the page does not quote those. The mathematical terms keep their accent: "Poincaré disk".
+- **Product name:** the website writes **Poincaré Sketchpad**, with the accent, matching the window title and About menu (decided 2026-12-12; this reverses the 2026-12-06 choice to drop it). The mathematical terms keep their accent: "Poincaré disk".
 
 ---
 
@@ -26,11 +26,11 @@ This is the source text and asset list for a planned "Getting Started" page on t
 
 In about ten minutes you will draw an equilateral triangle with the construction from the first proposition of Euclid's *Elements*, inside the Poincaré disk. The construction still works, but the triangle comes out different: its angles add up to less than 180°. You will measure it, look at it from another point of view, save it, and turn it into a construction you can reuse.
 
-If you have not installed Poincare Sketchpad yet, [download it](../download/index.html) first. Shortcuts on this page are written for macOS; on Windows, use Ctrl in place of ⌘.
+If you have not installed Poincaré Sketchpad yet, [download it](../download/index.html) first. Shortcuts on this page are written for macOS; on Windows, use Ctrl in place of ⌘.
 
 ## The window
 
-[Screenshot: `01-window.png` — The Poincare Sketchpad window with a finished triangle in the disk and all three tables filled in.]
+[Screenshot: `01-window.png` — The Poincaré Sketchpad window with a finished triangle in the disk and all three tables filled in.]
 
 Markers for this screenshot (added by the page design as an overlay):
 

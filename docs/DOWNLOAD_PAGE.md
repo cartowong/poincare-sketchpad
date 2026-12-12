@@ -21,7 +21,7 @@ The page links to `https://github.com/cartowong/poincare-sketchpad/releases/late
 
 `docs/style.css` stays for the three pages that keep it.
 
-**Navigation** (top bar, same on the three main pages): the app icon and "Poincare Sketchpad" linking to Home, then **Home**, **Getting Started**, **Download**, with `aria-current="page"` on the current one. Euclid's markup is `<header class="nav">` → `.wrap.nav-in` → `a.brand` + `nav[aria-label=Main] > ul`.
+**Navigation** (top bar, same on the three main pages): the app icon and "Poincaré Sketchpad" linking to Home, then **Home**, **Getting Started**, **Download**, with `aria-current="page"` on the current one. Euclid's markup is `<header class="nav">` → `.wrap.nav-in` → `a.brand` + `nav[aria-label=Main] > ul`.
 
 **Footer** (same on the three main pages): Privacy Policy (`privacy/index.html`), Support (`support/index.html`), GitHub (`https://github.com/cartowong/poincare-sketchpad`), then "© 2026 Carto Wong". The current home footer links Support to GitHub issues; switch it to the support page, which itself links to the issues.
 
@@ -35,7 +35,7 @@ The page links to `https://github.com/cartowong/poincare-sketchpad/releases/late
 
 ## Page content
 
-Title: `Download — Poincare Sketchpad`. Meta description: "Download Poincare Sketchpad for macOS or Windows."
+Title: `Download — Poincaré Sketchpad`. Meta description: "Download Poincaré Sketchpad for macOS or Windows."
 
 **Heading:** Download — "Free for macOS and Windows".
 
@@ -43,7 +43,7 @@ Title: `Download — Poincare Sketchpad`. Meta description: "Download Poincare S
 
 | Platform | What | Text | Button |
 |---|---|---|---|
-| macOS | `.dmg` installer | Open it and drag Poincare Sketchpad to the Applications folder. Built for Apple silicon. The first launch needs four extra steps (link to `#first-launch`). | "Download for macOS" → releases/latest |
+| macOS | `.dmg` installer | Open it and drag Poincaré Sketchpad to the Applications folder. Built for Apple silicon. The first launch needs four extra steps (link to `#first-launch`). | "Download for macOS" → releases/latest |
 | Windows | `.msi` installer | Run it to install. The installer lets you choose the folder and can add a Start menu entry. | "Download for Windows" → releases/latest |
 | Linux | No installer yet. | – | "Build from source" → `https://github.com/cartowong/poincare-sketchpad#building-from-source` |
 
@@ -53,10 +53,10 @@ Source of these facts: `README.md` "Download" section and `.github/workflows/rel
 
 1. Double-click the app to trigger the warning, then dismiss it.
 2. Go to **System Settings → Privacy & Security**.
-3. Scroll down to the message about Poincare Sketchpad being blocked.
+3. Scroll down to the message about Poincaré Sketchpad being blocked.
 4. Click **Open Anyway** and enter your password.
 
-(Text from `README.md`. macOS names the app bundle in that message, and the bundle is "Poincare Sketchpad" (`imageName` in `build.gradle.kts`), which matches the site's spelling of the product name.)
+(Text from `README.md`. macOS names the app bundle in that message, and the bundle is "Poincaré Sketchpad" (`imageName` in `build.gradle.kts`), which matches the site's spelling of the product name.)
 
 **Two side-by-side boxes:**
 

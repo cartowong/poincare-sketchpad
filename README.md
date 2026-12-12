@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="src/main/resources/icons/app-icon.png" alt="Poincare Sketchpad" width="128" height="128">
+  <img src="src/main/resources/icons/app-icon.png" alt="Poincaré Sketchpad" width="128" height="128">
 </p>
 
-<h1 align="center">Poincare Sketchpad</h1>
+<h1 align="center">Poincaré Sketchpad</h1>
 
 <p align="center">
   A desktop application for creating geometric constructions in the Poincare disk model of hyperbolic geometry.
@@ -29,17 +29,17 @@ Download the latest release from the [Releases](https://github.com/cartowong/poi
 
 ### macOS
 
-Download the `.dmg` file, open it, and drag **Poincare Sketchpad** to your Applications folder.
+Download the `.dmg` file, open it, and drag **Poincaré Sketchpad** to your Applications folder.
 
 > **Note:** The app is not code-signed. On first launch, macOS will block it. To open it:
 > 1. Double-click the app to trigger the warning, then dismiss it.
 > 2. Go to **System Settings → Privacy & Security**.
-> 3. Scroll down to find the message about Poincare Sketchpad being blocked.
+> 3. Scroll down to find the message about Poincaré Sketchpad being blocked.
 > 4. Click **Open Anyway** and enter your password.
 
 ### Windows
 
-Download the `.msi` file and run it to install **Poincare Sketchpad**. The installer lets you choose the installation directory and optionally adds a Start menu entry.
+Download the `.msi` file and run it to install **Poincaré Sketchpad**. The installer lets you choose the installation directory and optionally adds a Start menu entry.
 
 ### Linux
 

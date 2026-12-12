@@ -120,7 +120,7 @@ describe("errors", () => {
 
   it("reports a failed validation, a wrong model and an unknown object type", async () => {
     stubFetch(JSON.stringify({ ...triangle, appName: "Other" }));
-    await expectError(make({ src: "x.json" }), /not a Poincare Sketchpad file/);
+    await expectError(make({ src: "x.json" }), /not a Poincaré Sketchpad file/);
     stubFetch(JSON.stringify({ ...triangle, model: "euclidean" }));
     await expectError(make({ src: "x.json" }), /model|Poincare/i);
     stubFetch(JSON.stringify(file([{ id: 0, type: "Spiral" }])));

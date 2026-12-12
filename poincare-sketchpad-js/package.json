@@ -1,7 +1,7 @@
 {
   "name": "poincare-sketchpad-js",
   "version": "1.0.0",
-  "description": "Show Poincare Sketchpad diagrams on web pages as inline SVG, static or with draggable points.",
+  "description": "Show Poincaré Sketchpad diagrams on web pages as inline SVG, static or with draggable points.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/poincare-sketchpad.js",
