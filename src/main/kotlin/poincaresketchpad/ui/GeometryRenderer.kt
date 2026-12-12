@@ -45,7 +45,6 @@ object GeometryRenderer {
      * @param diskCenterY screen Y of disk center
      * @param displayScale pixels per unit-disk radius
      * @param viewportA viewport Mobius translation parameter (re, im)
-     * @param viewportTheta viewport rotation angle
      * @param selectedIds set of selected object IDs
      * @param hoveredId hovered object ID (nullable)
      */
@@ -56,13 +55,12 @@ object GeometryRenderer {
         diskCenterY: Double,
         displayScale: Double,
         viewportA: Pair<Double, Double>,
-        viewportTheta: Double,
         selectedIds: Set<Int> = emptySet(),
         hoveredId: Int? = null
     ) {
         group.children.clear()
 
-        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA, viewportTheta)
+        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA)
 
         // Pass 1: Regions
         for (obj in manager.allObjects()) {
@@ -151,10 +149,9 @@ object GeometryRenderer {
         diskCenterX: Double,
         diskCenterY: Double,
         displayScale: Double,
-        viewportA: Pair<Double, Double>,
-        viewportTheta: Double
+        viewportA: Pair<Double, Double>
     ) {
-        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA, viewportTheta)
+        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA)
         val color = PREVIEW_COLOR
 
         // Pass 1: Regions
@@ -197,14 +194,13 @@ object GeometryRenderer {
         diskCenterX: Double,
         diskCenterY: Double,
         displayScale: Double,
-        viewportA: Pair<Double, Double>,
-        viewportTheta: Double
+        viewportA: Pair<Double, Double>
     ) {
         val gridColor = Color.gray(0.85)
         val gridStrokeWidth = 0.5
         val hyperbolicSpacing = 1.0
 
-        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA, viewportTheta)
+        val vp = ViewportParams(diskCenterX, diskCenterY, displayScale, viewportA)
 
         fun addGridShape(shape: Shape) {
             shape.fill = Color.TRANSPARENT
@@ -752,19 +748,17 @@ object GeometryRenderer {
         val diskCenterX: Double,
         val diskCenterY: Double,
         val displayScale: Double,
-        val viewportA: Pair<Double, Double>,
-        val viewportTheta: Double
+        val viewportA: Pair<Double, Double>
     ) {
         fun applyViewport(mx: Double, my: Double): Pair<Double, Double> {
             val (ar, ai) = viewportA
-            val (tr, ti) = HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
-            return HyperbolicUtils.mobiusRotation(tr, ti, viewportTheta)
+            return HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
         }
 
-        /** Angle by which the view transform turns directions at a model point: arg T'(z) = theta - 2 arg(1 - conj(a) z). */
+        /** Angle by which the view transform turns directions at a model point: arg T'(z) = -2 arg(1 - conj(a) z). */
         fun rotationAt(mx: Double, my: Double): Double {
             val (ar, ai) = viewportA
-            return viewportTheta - 2 * atan2(ai * mx - ar * my, 1.0 - (ar * mx + ai * my))
+            return -2 * atan2(ai * mx - ar * my, 1.0 - (ar * mx + ai * my))
         }
 
         fun modelToScreen(mx: Double, my: Double): Pair<Double, Double> {

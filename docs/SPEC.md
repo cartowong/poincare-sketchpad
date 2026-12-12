@@ -48,7 +48,7 @@ src/main/resources/
 | `UndoManager` | model | Snapshot-based undo/redo. Stores a list of `ManagerState` snapshots. Tracks saved index for unsaved-changes detection. Supports `minIndex` clamping for recording mode. |
 | `ConstructionRecorder` | model | Manages recording lifecycle: `startRecording`, `cancelRecording`, `endRecording`. Sets `isInput`/`isLocked` flags. |
 | `ConstructionApplicator` | model | Applies a loaded construction to the current diagram. Handles ID remapping, type matching, and construction preview computation. |
-| `DiskCanvasPane` | ui | JavaFX `Pane` subclass. Owns the disk clipping circle, object group, preview group, construction preview group. Handles mouse dispatch, apply mode, transformation mode, and rendering. |
+| `DiskCanvasPane` | ui | JavaFX `Pane` subclass. Owns the disk clipping circle, object group, preview group, construction preview group. Handles mouse dispatch, apply mode, recenter mode, the view, and rendering. |
 | `GeometryRenderer` | ui | Renders all geometric objects into a JavaFX Group. Scales model coordinates to screen. Renders geodesics as arcs, circles as circles, points as dots, labels as text. |
 | `HitTester` | ui | Screen-pixel-space hit-testing. Intersection cache + tiered hit-testing. All distance comparisons in screen pixels. |
 | `Sidebar` | ui | Left pane (objects table) and right pane (constructions + measurements tables). |
@@ -272,16 +272,16 @@ Measurements update on every render (real-time during drag).
 - **Preview group**: for tool previews (ghost arcs, ghost points).
 - **Construction preview group**: for construction apply previews.
 - **Export overlay group**: for the crop rectangle overlay during Custom export (see Section 12.4).
-- **Hint label**: positioned at bottom center. Shows `"Input N: select a <type>"` during apply mode, or transformation hints during transformation mode (see Section 13).
+- **Hint label**: positioned at bottom center. Shows `"Input N: select a <type>"` during apply mode, or `"Recenter: click the point to move to the center (Esc to cancel)"` during recenter mode (see Section 8.5).
 - **Recording banner**: positioned at top center. Shows `"Recording Construction"` during recording. Orange background (`#FF5722`).
 
 ### 4.6 Grid
 
 - **Concentric circles** at equal hyperbolic distance intervals (~1.0 hyperbolic units) from the origin. Euclidean radii: `tanh(n * d / 2)` for `n = 1, 2, 3, ...`. Circles bunch up near the boundary.
 - **Radial lines**: 6 diameters at 30-degree intervals through the disk center.
-- Grid is always centered at the model origin and follows the viewport transform: in a moved view the circles are the transformed hyperbolic circles and the radial lines become geodesic arcs.
+- Grid is always centered at the model origin and follows the view: in a recentered view the circles are the transformed hyperbolic circles and the radial lines become geodesic arcs.
 - Grid lines: gray (`0.85`), 0.5px stroke.
-- **Toggleable** via View > Show Grid (Cmd+G). **Off by default.**
+- **Toggleable** via View > Hide Grid / Show Grid (Cmd+G). **On by default.** File > New and File > Open leave it as it is.
 
 ---
 
@@ -291,7 +291,7 @@ Measurements update on every render (real-time during drag).
 
 Colors are set **programmatically** in the renderer, not via CSS classes.
 
-Each object has per-object style properties stored in `ObjectMetadata`. The renderer reads these to determine color, size, stroke style, and stroke thickness. See Section 15 for details.
+Each object has per-object style properties stored in `ObjectMetadata`. The renderer reads these to determine color, size, stroke style, and stroke thickness. See Section 14 for details.
 
 | Element | Property | Default Value |
 |---------|----------|---------------|
@@ -408,7 +408,7 @@ sealed class HitResult {
 ### 7.1 Undo / Redo
 
 - **Pattern**: Snapshot-based. Each checkpoint stores a deep copy of the entire `GeometricObjectManager` state (all objects + all metadata + nextId counter).
-- **Checkpoint creation**: after each undoable action (add, delete, move, visibility toggle, label edit, measurement toggle, construction apply, transformation apply).
+- **Checkpoint creation**: after each undoable action (add, delete, move, visibility toggle, label edit, measurement toggle, construction apply). Recentering the view is not undoable: it changes no model data.
 - **Undo**: restores the previous snapshot. **Redo**: restores the next snapshot.
 - **Redo truncation**: any new checkpoint truncates the redo stack.
 - **Drag granularity**: snapshot on mousedown, checkpoint on mouseup. One undo entry per drag.
@@ -479,7 +479,7 @@ All File menu items are disabled during construction recording.
 
 ### 8.4 Style Menu
 
-Dual-purpose style control. When objects of the matching category are selected, applies the style change to those objects. When no matching objects are selected, changes the default style for newly created objects. Located between the Construction and Transformation menus. All items use radio menu items with checkmarks indicating the current setting. No keyboard shortcuts. The Style menu remains enabled during construction recording.
+Dual-purpose style control. When objects of the matching category are selected, applies the style change to those objects. When no matching objects are selected, changes the default style for newly created objects. Located between the Construction and View menus. All items use radio menu items with checkmarks indicating the current setting. No keyboard shortcuts. The Style menu remains enabled during construction recording.
 
 Defaults are not persisted across sessions — reset on each launch.
 
@@ -493,27 +493,23 @@ Defaults are not persisted across sessions — reset on each launch.
 
 When a new object is created (by a tool or construction apply), its style is copied from the current `StyleSettings` for its object category. `StyleSettings.applyDefaults(metadata, obj)` inspects the object type and copies the matching fields.
 
-### 8.5 Transformation Menu
+### 8.5 View Menu
 
-| Item | Shortcut | Description |
-|------|----------|-------------|
-| Mobius | — | Enter Mobius transformation mode (see Section 13.1) |
-| Rotation | — | Enter rotation transformation mode (see Section 13.2) |
+The view is a single point `a`; the canvas draws every model point `z` at the Möbius translation `T(z) = (z - a) / (1 - conj(a) * z)`. There is no view rotation and no scroll zoom. Only the drawing changes: model coordinates, the undo history, exports, and saved files ignore the view.
 
-All Transformation menu items are disabled during construction recording and during apply mode.
-
-### 8.6 View Menu
+**Recenter mode**: choosing Recenter cancels any unfinished tool work (as Esc does), then enters recenter mode. The hint label reads `"Recenter: click the point to move to the center (Esc to cancel)"`, the cursor is a crosshair, and tool previews and hover highlights are suppressed. A click inside the disk sets `a` to the model point under the cursor (absolute, not composed with the previous view), so that point is drawn at the center of the disk, and ends the mode; no hit-test is involved. A click outside the disk is ignored. Esc cancels. The right-click menu is suppressed during the mode.
 
 | Item | Shortcut | Description |
 |------|----------|-------------|
 | Show Grid / Hide Grid | Cmd+G | Toggle grid visibility (label toggles) |
-| Reset View | — | Undo all Space+Click / Space+Drag view moves. File > New and File > Open also reset the view |
+| Recenter | — | Enter recenter mode (below). Disabled during apply mode; works during construction recording |
+| Reset View | — | Return the view to the original center. File > New and File > Open also reset the view |
 | *(separator)* | | |
 | Show / Hide Object List | — | Toggle left pane visibility (label toggles) |
 | Show / Hide Custom Constructions | — | Toggle constructions table in right pane (label toggles) |
 | Show / Hide Measurements | — | Toggle measurements table in right pane (label toggles) |
 
-### 8.7 About Menu
+### 8.6 About Menu
 
 | Item | Description |
 |------|-------------|
@@ -674,7 +670,7 @@ Non-modal dialog with:
 
 - **Method**: 2 radio buttons (Canvas, Custom).
 - **Format**: 3 radio buttons (PNG, SVG, PDF).
-- **Options**: "Transparent background" checkbox, "Include grid" checkbox (both default off).
+- **Options**: "Transparent background" checkbox, "Include grid" checkbox (transparent background defaults off, include grid defaults on). Exports ignore the view.
 - **Dimensions** (varies by method, see below).
 - **Buttons**: Export, Cancel.
 
@@ -755,64 +751,20 @@ PDF is the third export format (mirrors Euclid Sketchpad §12.7, adapted to the 
 
 ---
 
-## 13. Transformations
-
-Transformations modify the underlying model coordinates of all free and semi-free points, then propagate to recompute all derived objects. They are accessed via the Transformation menu (Section 8.5).
-
-### 13.1 Transformation Mode
-
-When the user selects a transformation from the menu, the app enters **transformation mode**:
-
-- A hint label is shown at bottom center (same position as apply mode hints).
-- The toolbar is disabled (no tool switching).
-- The File, Action, Construction, Style, and Transformation menus are disabled, including their keyboard shortcuts, and so are Backspace-to-delete, the right-click style menu, and the side panes. Anything that can change the diagram would otherwise save the half-applied preview in the undo history. The View menu stays enabled.
-- **Mouse move**: the canvas renders a live preview — the entire diagram is re-rendered at the positions that would result from applying the transformation at the current cursor position. No ghost overlay; the live preview replaces the normal rendering while the mouse is inside the disk.
-- **Click inside the disk**: commits the transformation. An undo checkpoint is created.
-- **Click outside the disk**: ignored.
-- **Escape**: cancels the transformation, restores the snapshot taken on mode entry, and exits transformation mode.
-
-### 13.2 Mobius Translation
-
-- **Hint**: `"Möbius: click inside the disk to set point a"`
-- The user clicks at model coordinates `a`. The transformation `T(z) = (z - a) / (1 - conj(a) * z)` is applied.
-
-### 13.3 Rotation
-
-- **Hint**: `"Rotation: click inside the disk to set the angle"`
-- The user clicks at model coordinates `(x, y)`. The rotation angle is `theta = atan2(y, x)`. The transformation `T(z) = e^(i * theta) * z` is applied.
-- Only the angle of the clicked point matters, not the distance from the origin.
-
-### 13.4 Application Algorithm
-
-When the user clicks to commit (or when computing the live preview):
-
-1. For each semi-free point, record its current model position `z` and compute `T(z)`.
-2. For each `FreePoint`, update `x, y` to `T(x + iy)`. Clamp to `|z| < 1 - epsilon`.
-3. Run `propagateFrom(0)` to recompute all derived objects (geodesics, circles, intersection points, etc.).
-4. For each semi-free point, call `updateParameterFromPosition(T(z).re, T(z).im)` to update `t` or `theta` to match the new parent geometry.
-
-### 13.5 Undo
-
-- A snapshot is taken when entering transformation mode.
-- On commit (click), an undo checkpoint is created. The entire transformation is a single undo entry.
-- On cancel (Escape), the snapshot is restored.
-
----
-
-## 14. Escape Key Handling
+## 13. Escape Key Handling
 
 Escape is handled in priority order:
 
-1. **Transformation mode active**: cancel transformation, restore snapshot.
+1. **Recenter mode active**: leave recenter mode.
 2. **Apply mode active**: cancel apply mode.
 3. **Current tool has in-progress operation**: cancel it (e.g., cancel mid-construction geodesic). Tool's `onEscapePressed()` returns `true`.
 4. **Recording mode active**: cancel recording.
 
 ---
 
-## 15. Per-Object Styling
+## 14. Per-Object Styling
 
-### 15.1 Style Properties
+### 14.1 Style Properties
 
 Each object has style properties stored as fields on `ObjectMetadata`. All four fields exist on every metadata instance; the renderer ignores fields that don't apply to a given object type.
 
@@ -833,7 +785,7 @@ Each object has style properties stored as fields on `ObjectMetadata`. All four 
 | Angle | Yes | Yes | — | — |
 | Region | Yes | — | — | — |
 
-### 15.2 Size Mappings
+### 14.2 Size Mappings
 
 **Point radius** (screen pixels):
 
@@ -861,14 +813,14 @@ Each object has style properties stored as fields on `ObjectMetadata`. All four 
 
 Hover multipliers apply on top of the per-object size/thickness: 1.3x for point radius, 1.5x for stroke width.
 
-### 15.3 Stroke Styles
+### 14.3 Stroke Styles
 
 | Value | Rendering |
 |-------|-----------|
 | solid | Continuous stroke (default) |
 | dashed | 6px dash, 4px gap (screen pixels) |
 
-### 15.4 Default Styles for New Objects
+### 14.4 Default Styles for New Objects
 
 When a new object is created, its style is copied from the current `StyleSettings` using `StyleSettings.applyDefaults(metadata, obj)`. This function inspects the object type and copies the relevant fields.
 
@@ -884,7 +836,7 @@ When a new object is created, its style is copied from the current `StyleSetting
 
 The Style menu (Section 8.4) reads and writes these values. Not persisted across sessions.
 
-### 15.5 Changing Styles on Existing Objects
+### 14.5 Changing Styles on Existing Objects
 
 Right-clicking on the canvas or object list table shows a context menu for changing styles of selected objects, subject to these conditions:
 
@@ -896,7 +848,7 @@ The context menu contains sub-menus for each applicable style property (e.g., "C
 
 Style changes on existing objects create an undo checkpoint.
 
-### 15.6 Backward Compatibility
+### 14.6 Backward Compatibility
 
 Style fields in `SerializedMetadata` have defaults (`color = "black"`, `size = "medium"`, `strokeStyle = "solid"`, `strokeThickness = "normal"`), so old files without these fields deserialize correctly. On load, the deserializer detects the object type and overrides the color default for Angles (`"green"`) and Regions (`"yellow"`) to match the pre-styling rendering behavior.
 

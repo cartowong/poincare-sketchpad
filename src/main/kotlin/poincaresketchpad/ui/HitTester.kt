@@ -33,7 +33,6 @@ class HitTester(
     var diskCenterY: Double = 0.0
     var displayScale: Double = 1.0
     var viewportA: Pair<Double, Double> = Pair(0.0, 0.0)
-    var viewportTheta: Double = 0.0
 
     companion object {
         const val SNAP_RADIUS = 10.0 // screen pixels
@@ -43,8 +42,7 @@ class HitTester(
     /** Apply viewport Mobius transform to model coordinates */
     private fun applyViewport(mx: Double, my: Double): Pair<Double, Double> {
         val (ar, ai) = viewportA
-        val (tr, ti) = HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
-        return HyperbolicUtils.mobiusRotation(tr, ti, viewportTheta)
+        return HyperbolicUtils.mobiusTransform(mx, my, ar, ai)
     }
 
     /** Convert model coordinates to screen coordinates (via viewport transform) */

@@ -4,6 +4,22 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] - 2026-12-11
+
+### Added
+
+- **View → Recenter** brings any point to the center of the disk. It changes only the view: model coordinates, undo history, exports, and saved files are untouched
+
+### Changed
+
+- The grid is on by default, and the Export dialog's "Include grid" checkbox starts checked. File → New and File → Open leave the grid as it is
+- **View → Reset View** returns the view to the original center
+
+### Removed
+
+- The Transformation menu (Möbius and Rotation); use View → Recenter to look at another part of the plane
+- The Space+Click and Space+Drag view gestures
+
 ## [1.9.0] - 2026-12-10
 
 ### Added
