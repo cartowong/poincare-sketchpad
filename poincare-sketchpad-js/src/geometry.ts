@@ -1,7 +1,7 @@
 import {
   EPSILON, footOfPerpendicular, geodesicArc, geodesicCircleIntersection, geodesicGeodesicIntersection,
   hyperbolicDistance, hyperbolicMidpoint, idealPoints, interpolateOnArc, isInsideDisk, perpendicularGeodesic,
-  circleCircleIntersectionPoint, reflectThroughGeodesic, tangentAtPoint, clampToDisk,
+  circleCircleIntersectionPoint, reflectThroughGeodesic, tangentAtPoint, pointOnPerpendicularAt,
 } from "./hyperbolic";
 import type { GeodesicData } from "./hyperbolic";
 import type { Computed, FreeValues, Kind, Meta, ObjectDef, SemiFreeGeodesicType } from "./types";
@@ -90,8 +90,7 @@ function computeObject(o: ObjectDef, free: number[] | undefined, get: Lookup): C
       if (Math.hypot(p.x - fx, p.y - fy) < EPSILON) {
         // The point is on the parent: the second defining point must differ, so step along the perpendicular.
         const arc = perpendicularGeodesic(p.x, p.y, g.x1, g.y1, g.x2, g.y2, g);
-        const [tx, ty] = tangentAtPoint(p.x, p.y, g.x1, g.y1, g.x2, g.y2, g);
-        const [qx, qy] = clampToDisk(p.x + 0.1 * -ty, p.y + 0.1 * tx);
+        const [qx, qy] = pointOnPerpendicularAt(p.x, p.y, g.x1, g.y1, g.x2, g.y2, g);
         return geodesic("line", p.x, p.y, qx, qy, arc);
       }
       return geodesic("line", p.x, p.y, fx, fy);

@@ -110,4 +110,48 @@ class GeodesicTest {
         perp.recompute(objects)
         assertTrue(perp.isDefined)
     }
+
+    /** Unit tangent of geodesic [g] at a point (x, y) on it, computed from its stored circle or line. */
+    private fun tangentAt(g: GeodesicLike, x: Double, y: Double): Pair<Double, Double> {
+        val (tx, ty) = if (g.isDiameter) Pair(g.x2 - g.x1, g.y2 - g.y1)
+            else Pair(-(y - g.arcCenterY), x - g.arcCenterX)
+        val len = hypot(tx, ty)
+        return Pair(tx / len, ty / len)
+    }
+
+    private fun assertOnGeodesic(g: GeodesicLike, x: Double, y: Double) {
+        if (g.isDiameter) assertEquals(0.0, x * g.y1 - y * g.x1, 1e-9)
+        else assertEquals(g.arcRadius, hypot(x - g.arcCenterX, y - g.arcCenterY), 1e-9)
+    }
+
+    private fun assertPerpendicularAtPointOnParent(ax: Double, ay: Double, bx: Double, by: Double) {
+        val objects = linkedMapOf<Int, GeometricObject>()
+        objects[0] = FreePoint(0, ax, ay)
+        objects[1] = FreePoint(1, bx, by)
+        val parent = Line(2, 0, 1)
+        objects[2] = parent
+        parent.recompute(objects)
+        // Point 0 defines the parent, so it lies on it exactly.
+        val perp = PerpendicularLine(3, 0, 2)
+        objects[3] = perp
+        perp.recompute(objects)
+
+        assertTrue(perp.isDefined)
+        assertOnGeodesic(perp, ax, ay)
+        assertOnGeodesic(perp, perp.x2, perp.y2)
+        assertTrue(hypot(perp.x2 - ax, perp.y2 - ay) > 1e-3, "second defining point is distinct")
+        val (t1x, t1y) = tangentAt(parent, ax, ay)
+        val (t2x, t2y) = tangentAt(perp, ax, ay)
+        assertEquals(0.0, t1x * t2x + t1y * t2y, 1e-9, "tangents at the point are orthogonal")
+    }
+
+    @Test
+    fun `PerpendicularLine at a point on an arc parent is orthogonal`() {
+        assertPerpendicularAtPointOnParent(0.3, 0.2, -0.1, 0.4)
+    }
+
+    @Test
+    fun `PerpendicularLine at a point on a diameter parent is orthogonal`() {
+        assertPerpendicularAtPointOnParent(0.5, 0.0, -0.3, 0.0)
+    }
 }

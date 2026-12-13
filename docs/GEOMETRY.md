@@ -271,6 +271,7 @@ All geodesic objects implement both `GeometricObject` and `GeodesicLike`.
   2. Compute the tangent direction of the parent geodesic at the foot.
   3. The perpendicular geodesic passes through the given point with tangent direction orthogonal to the parent's tangent at the foot.
   4. Compute the arc center and radius for this perpendicular geodesic.
+  5. If the point lies on the parent (the foot equals the point), the second defining point comes from `HyperbolicUtils.pointOnPerpendicularAt`: move the point to the origin with a Möbius map (which keeps directions there), take `0.5·n` on the diameter along the normal, and map it back.
 - Undefined if parents are undefined.
 
 ### 2.5 Circle

@@ -467,18 +467,26 @@ object HyperbolicUtils {
 
         // Check if foot and point are the same
         if (hypot(px - footX, py - footY) < EPSILON) {
-            // Point is on the geodesic; perpendicular direction is tangent-orthogonal
-            val (tx, ty) = tangentAtPoint(px, py, p1x, p1y, p2x, p2y, arc)
-            // The perpendicular geodesic has tangent (-ty, tx) at p
-            // Find a second point: move a small step in that direction
-            val step = 0.1
-            val q2x = px + step * (-ty)
-            val q2y = py + step * tx
-            val (cq2x, cq2y) = clampToDisk(q2x, q2y)
-            return geodesicArc(px, py, cq2x, cq2y)
+            val (qx, qy) = pointOnPerpendicularAt(px, py, p1x, p1y, p2x, p2y, arc)
+            return geodesicArc(px, py, qx, qy)
         }
 
         return geodesicArc(px, py, footX, footY)
+    }
+
+    /**
+     * A point other than p on the geodesic that crosses the geodesic (p1, p2, arc) at right angles
+     * at p, where p lies on that geodesic. The Mobius map taking p to the origin has a positive real
+     * derivative at p, so it keeps directions there: the perpendicular becomes the diameter along the
+     * normal, and a point on that diameter maps back onto the exact perpendicular.
+     */
+    fun pointOnPerpendicularAt(
+        px: Double, py: Double,
+        p1x: Double, p1y: Double, p2x: Double, p2y: Double,
+        arc: GeodesicArc
+    ): Pair<Double, Double> {
+        val (tx, ty) = tangentAtPoint(px, py, p1x, p1y, p2x, p2y, arc)
+        return mobiusInverse(-0.5 * ty, 0.5 * tx, px, py)
     }
 
     // --- Grid helpers ---

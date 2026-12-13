@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- A perpendicular line built at a point on its parent line now meets the parent at exactly 90°; before, it was a few degrees off. `poincare-sketchpad-js` draws the corrected line too
+
 ## [2.0.0] - 2026-12-12
 
 ### Added

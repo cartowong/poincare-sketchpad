@@ -5,7 +5,7 @@
 
 ## Current State
 
-- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 120 tests.
+- **Build:** `./gradlew build` succeeds. `./gradlew test` passes all 122 tests.
 - **Code:** All source files for all 10 phases are written (geometry, model, persistence, UI, export). The app has not been manually tested via `./gradlew run` yet.
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
@@ -69,7 +69,7 @@ src/main/kotlin/poincaresketchpad/
 src/test/kotlin/poincaresketchpad/
   geometry/
     HyperbolicUtilsTest.kt         # 27 tests
-    GeodesicTest.kt                # 7 tests
+    GeodesicTest.kt                # 9 tests (incl. perpendicular at a point on its parent)
     CircleTest.kt                  # 4 tests
     IntersectionTest.kt            # 8 tests
     MeasurementUtilsTest.kt        # 5 tests
@@ -113,7 +113,7 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 - **Angle sweep is negative (CW).** `sweepAngleRadians` is in [-2π, 0) — clockwise from tangent-to-A to tangent-to-C. `measureDegrees()` negates it to return a positive value.
 - **Label offsets are raw screen-pixel deltas, not y-inverted.** `labelOffsetX/Y` are added directly to the anchor's screen position: `text.x = sx + offsetX`, `text.y = sy + offsetY`. The default `offsetY = -10.0` means 10px UP in screen coords. The EuclideanSketchpad version uses `scaleY = -1.0` on text and a corresponding `baselineShift` in export, but PoincareSketchpad renders text directly in screen coords with no flip — so no negation or baseline compensation is needed anywhere. The LabelTool must use `modelToScreen` (with Möbius viewport); there is no per-axis version, because the view transform mixes x and y. Tool previews go through the `GeometryRenderer.createPreview*` helpers for the same reason.
 - **`ArcTo` sweep flag is `sweep < 0`, not `sweep > 0`.** When building region paths with `ArcTo` elements, the model-space sweep sign does not directly map to `sweepFlag`. The SVG/JavaFX `ArcTo` uses sweep flag + large arc flag to select among 4 candidate arcs (2 circles × 2 arcs each). `sweepFlag = sweep < 0` selects the correct orthogonal circle. The `ExportRenderer` had this right; `GeometryRenderer` had it inverted. Segments avoid this issue entirely because `createScreenArc` uses `Arc` with an explicit center.
-- **`PerpendicularLine` must store distinct `x1,y1` and `x2,y2`.** The renderer (`renderGeodesic`) early-returns when the two defining points are coincident. When the input point lies on the parent geodesic, the foot of perpendicular equals the point, so `recompute()` must override `x2,y2` with a distinct point along the perpendicular direction. Without this, the perpendicular line is invisible (both committed and in preview).
+- **`PerpendicularLine` must store distinct `x1,y1` and `x2,y2`.** The renderer (`renderGeodesic`) early-returns when the two defining points are coincident, so the line would be invisible (both committed and in preview). When the input point lies on the parent geodesic, the foot of perpendicular equals the point, so `recompute()` sets `x2,y2` to `HyperbolicUtils.pointOnPerpendicularAt`: it maps `p` to the origin with a Möbius map (which keeps directions at `p`), takes a point on the diameter along the normal, and maps it back, so the line is exactly orthogonal. A Euclidean step `p + 0.1·n` is not on the hyperbolic perpendicular (it was used before and was off by a few degrees). `poincare-sketchpad-js` mirrors this.
 - **`footOfPerpendicular` uses reflect + hyperbolic midpoint.** The foot of perpendicular from P to a geodesic G is the hyperbolic midpoint of P and its reflection through G (via circle inversion). A previous implementation incorrectly used the Euclidean nearest point on the arc circle, which is NOT the hyperbolic perpendicular foot. The Euclidean shortcut only works for diameters (handled separately).
 - **LabelTool click-vs-drag detection.** `hitTestLabel` runs before the general `hitTest`, so label text intercepts clicks on the underlying object. For angles and regions, the label text overlaps the only clickable area (arc sector / polygon interior). The fix: track mouse displacement and treat sub-threshold (< 3px) presses on a label as a click (toggle visibility) rather than a drag.
 
@@ -125,7 +125,6 @@ src/main/resources/fonts/DejaVuSans.ttf  # PDF label font (DejaVu Fonts 2.37)
 ## Known Issues / Gaps
 
 - **CI path filters vs branch protection.** If branch protection on `main` requires the Gradle `test` check, a PR that only touches `poincare-sketchpad-js/` will wait on it forever, because `ci.yml` skips such PRs. Not a problem now: `main` had no branch protection or rulesets on 2026-12-10. Remember it before making the check required.
-- **Perpendicular at a point on its parent is slightly off.** When the point lies on the parent geodesic, `HyperbolicUtils.perpendicularGeodesic` returns the geodesic through `p` and `p + 0.1·n` (`n` the Euclidean normal), which is not exactly orthogonal to the parent (a tangent dot product of about 0.07 in a test case, where 0 is orthogonal). Canvas, export and `poincare-sketchpad-js` agree on this curve, so fixing it means changing both and regenerating the JS goldens. Present since before 2.0.0.
 - **Compiler warnings.** A few unused parameter and name-shadowing warnings exist (HyperbolicUtils, ExportRenderer, GeometryRenderer, Sidebar). Non-blocking.
 - **Custom export not manually tested.** The rectangular crop, scale slider, overlay, and aspect ratio lock have been implemented but not yet verified via `./gradlew run`.
 - **Label drag not manually verified.** The Y-sign and viewport bugs have been fixed in code but not yet confirmed via `./gradlew run`.

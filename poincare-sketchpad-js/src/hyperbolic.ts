@@ -239,11 +239,22 @@ export function perpendicularGeodesic(
 ): Arc {
   const [footX, footY] = footOfPerpendicular(px, py, p1x, p1y, p2x, p2y, arc);
   if (Math.hypot(px - footX, py - footY) < EPSILON) {
-    const [tx, ty] = tangentAtPoint(px, py, p1x, p1y, p2x, p2y, arc);
-    const [qx, qy] = clampToDisk(px + 0.1 * -ty, py + 0.1 * tx);
+    const [qx, qy] = pointOnPerpendicularAt(px, py, p1x, p1y, p2x, p2y, arc);
     return geodesicArc(px, py, qx, qy);
   }
   return geodesicArc(px, py, footX, footY);
+}
+
+/**
+ * A point other than p on the geodesic crossing (p1, p2, arc) at right angles at p, where p lies on it.
+ * The Möbius map taking p to the origin keeps directions at p, so the perpendicular becomes the
+ * diameter along the normal; a point on it maps back onto the exact perpendicular.
+ */
+export function pointOnPerpendicularAt(
+  px: number, py: number, p1x: number, p1y: number, p2x: number, p2y: number, arc: Arc,
+): Pt {
+  const [tx, ty] = tangentAtPoint(px, py, p1x, p1y, p2x, p2y, arc);
+  return mobiusInverse(-0.5 * ty, 0.5 * tx, px, py);
 }
 
 // --- Euclidean intersection, then the disk filter ---

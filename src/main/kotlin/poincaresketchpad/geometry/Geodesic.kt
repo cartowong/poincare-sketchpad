@@ -192,9 +192,7 @@ class PerpendicularLine(
             arcCenterX = perpArc.centerX; arcCenterY = perpArc.centerY
             arcRadius = perpArc.radius; isDiameter = perpArc.isDiameter
             // x2,y2 must be distinct from x1,y1 for the renderer to compute the arc.
-            // Use a point along the perpendicular direction.
-            val (tx, ty) = HyperbolicUtils.tangentAtPoint(pt.x, pt.y, geo.x1, geo.y1, geo.x2, geo.y2, parentArc)
-            val (q2x, q2y) = HyperbolicUtils.clampToDisk(pt.x + 0.1 * (-ty), pt.y + 0.1 * tx)
+            val (q2x, q2y) = HyperbolicUtils.pointOnPerpendicularAt(pt.x, pt.y, geo.x1, geo.y1, geo.x2, geo.y2, parentArc)
             x2 = q2x; y2 = q2y
         } else {
             val arc = HyperbolicUtils.geodesicArc(x1, y1, x2, y2)
