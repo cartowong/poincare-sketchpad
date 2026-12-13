@@ -268,7 +268,7 @@ All in `docs/getting-started/`. Each is a diagram the app can open with **File �
 - Recording points: (−0.55, −0.35) and (−0.15, −0.45). Applying the construction to them in that order puts C at (−0.327, 0.032); in the other order, at (−0.446, −0.629), on the other side of the segment.
 - `stage-7-applied.json`: the second triangle is built on (−0.05, 0.20) and (0.45, 0.05); its C is at (0.342, 0.470).
 
-The files were written by a script and contain only the fields that differ from the defaults, plus `"model": "poincare"` (required). A file saved by the app from the same state lists more fields. Their `version` is `1.7.0`, not the app's current version: the app opens any 1.x file, and `poincare-sketchpad-js` 1.0.0 renders files up to 1.7 without a console warning. The label of A carries `labelOffsetX: -20, labelOffsetY: 4` (screen pixels) from stage 3 on, the result of step 9 of section 1; all other labels keep the default offset (10, −10).
+The files were written by a script and contain only the fields that differ from the defaults, plus `"model": "poincare"` (required). A file saved by the app from the same state lists more fields. Their `version` is `2.0.0` and each diagram file carries `"viewport": {"centerX": 0.0, "centerY": 0.0}`, which 2.x diagram files require (the app rejects 1.x files); `equilateralTriangle.json` is a construction file, so it has no viewport. The app opens every 2.x file, and `poincare-sketchpad-js` reads 2.x files and ignores the viewport. The label of A carries `labelOffsetX: -20, labelOffsetY: 4` (screen pixels) from stage 3 on, the result of step 9 of section 1; all other labels keep the default offset (10, −10).
 
 ## Capturing the screenshots
 
@@ -311,7 +311,7 @@ After shot 13, choose **Construction → Cancel Recording** (or press Esc with n
 
 Things the draft could not confirm from the code, to check while capturing or before the page ships:
 
-- That following sections 1–7 click by click gives the states in the stage files. In particular that dragging a label with **Label** works (the handoff lists label drag as not manually verified) and where step 9 puts it.
+- That following sections 1–7 click by click gives the states in the stage files. Dragging a label with **Label** was confirmed in the app on 2026-12-12; where step 9 puts label A has not been compared with the stage files' offset (−20, 4).
 
 ## Notes for the design session
 
