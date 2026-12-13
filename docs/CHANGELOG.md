@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased] - 2026-12-13
+
+### Added
+
+- Getting Started page on the website: draw, measure, recenter, export and record an equilateral triangle, with screenshots and live diagrams
+- Download page on the website, with first-launch steps for macOS
+
+### Changed
+
+- The website's home page has a navigation bar shared with the new pages, and its Support link opens the support page
+
 ## [2.0.1] - 2026-12-12
 
 ### Changed

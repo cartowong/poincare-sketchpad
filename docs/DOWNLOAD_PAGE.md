@@ -2,7 +2,7 @@
 
 Plan for a "Download" page on the product website and for the shared navigation that comes with it and with the Getting Started page (`docs/GETTING_STARTED.md`). Modelled on Euclid Sketchpad's site (`euclid-sketchpad` repository: `docs/download/index.html`, `docs/site.css`, `docs/site.js`, `docs/fonts/`), built there on 2026-12-06.
 
-**Status:** planned, not built. Needs no screenshots.
+**Status:** built 2026-12-13: `docs/download/index.html`, with `docs/site.css`, `docs/site.js` and `docs/fonts/`; the home page and Getting Started use the same navigation. Needs no screenshots.
 
 ## Rule: nothing version-specific
 
@@ -70,5 +70,4 @@ Source of these facts: `README.md` "Download" section and `.github/workflows/rel
 
 ## Open questions
 
-- Product name with or without the accent on the site (see `docs/GETTING_STARTED.md`, Open questions).
 - `releases/latest` and future `js-v…` library releases (above).

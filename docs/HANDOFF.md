@@ -1,6 +1,6 @@
 # Poincaré Sketchpad — Handoff Document
 
-**Date:** 2026-12-12
+**Date:** 2026-12-13
 **Branch:** `main`
 
 ## Current State
@@ -10,7 +10,7 @@
 - **Git:** `.claude/` is gitignored (except `.claude/skills/`).
 - **Spec:** `docs/SPEC.md` and `docs/GEOMETRY.md` describe the full application design.
 - **Docs:** `README.md` and `docs/` product website (GitHub Pages) are present.
-- **Planned site pages:** Getting Started and Download pages, modelled on Euclid Sketchpad's. Plans in `docs/GETTING_STARTED.md` (page text, 15 screenshots to capture, open questions) and `docs/DOWNLOAD_PAGE.md` (Download page and the shared navigation); stage diagrams in `docs/getting-started/`. The 15 screenshots were captured on 2026-12-13 and are in `docs/images/getting-started/`; the pages are not built.
+- **Site pages:** Home, Getting Started and Download are built (2026-12-13) on `docs/site.css`, `docs/site.js` and `docs/fonts/`, ported from Euclid Sketchpad's site, with a shared navigation and footer. Privacy and Support keep `docs/style.css`. Plans and text: `docs/GETTING_STARTED.md`, `docs/DOWNLOAD_PAGE.md`; screenshots in `docs/images/getting-started/`; stage diagrams in `docs/getting-started/`.
 - **Version:** 2.0.1 (fixes the perpendicular at a point on its parent). 2.0.0: the view is saved in diagram files and drawn in all exports; 1.x files are rejected; design in `docs/VIEWPORT_DESIGN.md` (implemented 2026-12-12). 1.10.0 added View → Recenter, replacing the Transformation menu and the Space gestures; plan in `docs/RECENTER_PLAN.md`.
 - **Sub-project `poincare-sketchpad-js`:** a TypeScript library that shows saved diagrams on web pages as inline SVG (`<poincare-diagram>`, static or with draggable points), sister of `euclid-sketchpad-js`. Implemented, not yet released: see `poincare-sketchpad-js/README.md`, its `docs/SPEC.md` and `docs/HANDOFF.md`; demo page in `docs/poincare-sketchpad-js/`. It shares only data with the app: fixtures and goldens in `poincare-sketchpad-js/fixtures/`, written by `JsGoldenTest`.
 - **CI/CD:** GitHub Actions workflows in `.github/workflows/` — `ci.yml` runs the Gradle tests on PRs and skips PRs that only touch `poincare-sketchpad-js/` (except its `fixtures/`, which the golden test reads); `js.yml` runs the library's `npm test` and `npm run build` on PRs that touch `poincare-sketchpad-js/`; `release.yml` builds DMG and MSI installers on `v*` tag push and creates a GitHub Release.

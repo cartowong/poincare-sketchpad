@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting started — Poincaré Sketchpad</title>
+<meta name="description" content="Draw an equilateral triangle in the Poincaré disk, measure it, look at it from another point, save it, and turn it into a construction you can reuse.">
+<link rel="icon" type="image/png" href="../images/app-icon.png">
+<link rel="stylesheet" href="../site.css">
+<script src="../poincare-sketchpad-js/poincare-sketchpad.min.js" defer></script>
+<script src="../site.js" defer></script>
+</head>
+<body>
+<header class="nav">
+    <div class="wrap nav-in">
+        <a class="brand" href="../index.html"><img src="../images/app-icon.svg" alt="" width="30" height="30">Poincaré Sketchpad</a>
+        <nav aria-label="Main">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../getting-started/index.html" aria-current="page">Getting Started</a></li>
+                <li><a href="../download/index.html">Download</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+<div class="gs-open">
+    <div class="wrap gs-intro">
+        <h1>Getting started</h1>
+        <p>In about ten minutes you will draw an equilateral triangle with the construction from the first proposition of Euclid's <em>Elements</em>, inside the Poincaré disk. The construction still works, but the triangle comes out different: its angles add up to less than 180°. You will measure it, look at it from another point of view, save it, and turn it into a construction you can reuse.</p>
+        <p>If you have not installed Poincaré Sketchpad yet, <a href="../download/index.html">download it</a> first. Shortcuts on this page are written for macOS; on Windows, use Ctrl in place of ⌘.</p>
+    </div>
+</div>
+
+<section class="gs-window" aria-labelledby="the-window">
+    <div class="wrap">
+        <h2 id="the-window">The window</h2>
+        <figure class="winfig">
+            <img src="../images/getting-started/01-window.png" width="1440" height="748" alt="The Poincaré Sketchpad window with a finished triangle in the disk and all three tables filled in.">
+            <span class="mark" style="left:28%;top:6.3%" aria-hidden="true">1</span>
+            <span class="mark" style="left:66%;top:11.8%" aria-hidden="true">2</span>
+            <span class="mark" style="left:59%;top:34.7%" aria-hidden="true">3</span>
+            <span class="mark" style="left:15%;top:87%" aria-hidden="true">4</span>
+            <span class="mark" style="left:84.5%;top:37.5%" aria-hidden="true">5</span>
+            <span class="mark" style="left:84%;top:77%" aria-hidden="true">6</span>
+        </figure>
+        <ol class="legend">
+            <li><span><strong>Menu bar</strong> — File, Action, Construction, Style, View, About.</span></li>
+            <li><span><strong>Toolbar</strong> — the nine drawing tools.</span></li>
+            <li><span><strong>Canvas</strong> — the white disk, where you draw.</span></li>
+            <li><span><strong>Object List</strong> — every object in the diagram, one per row.</span></li>
+            <li><span><strong>Custom Constructions</strong> — constructions you have loaded.</span></li>
+            <li><span><strong>Measurements</strong> — lengths, angles and areas you have asked for.</span></li>
+        </ol>
+        <div class="tools">
+            <p>The tools, from left to right, are <strong>Select</strong>, <strong>Point</strong>, <strong>Segment</strong>, <strong>Ray</strong>, <strong>Line</strong>, <strong>Circle</strong>, <strong>Angle</strong>, <strong>Region</strong> and <strong>Label</strong>. Hover over a button to see its name.</p>
+            <figure><img src="../images/getting-started/02-toolbar.png" width="491" height="49" alt="The toolbar with its nine tool buttons."></figure>
+        </div>
+        <p class="disk-note">The white disk is the whole hyperbolic plane. Its edge is infinitely far away: nothing can be placed on it or beyond it, and a click on the gray area outside the disk does nothing. Near the edge, short distances on screen are long distances in the plane.</p>
+    </div>
+</section>
+
+<div class="tracks">
+<div class="text">
+
+    <section class="beat has-h2" id="b1" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 3: A and B labelled, segment AB.">
+        <h2>1. Draw an equilateral triangle</h2>
+        <p>Start with a segment.</p>
+        <ol>
+            <li>Click <strong>Point</strong>, then click two places in the lower half of the disk, side by side, about a third of the disk apart.</li>
+            <li>Click <strong>Label</strong>, then click the left point and the right point. They are named A and B.</li>
+            <li>Click <strong>Segment</strong>. Click A, then B.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part live" data-frame="f1" data-order="1" style="--n:2;--share:0.5">
+            <div class="media"><poincare-diagram src="stage-1-segment.json" id="live1" interactive background="white" alt="Points A and B joined by a segment in the Poincaré disk; both points can be dragged."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live1">Reset</button></figcaption>
+        </figure>
+        <figure class="part" data-frame="f1" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/03-segment.png" width="552" height="548" alt="Points A and B joined by a segment that bends slightly upward."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Points A and B joined by a segment that bends slightly upward.</span></span></figcaption>
+        </figure>
+        </div>
+        <p>The segment bends. In the Poincaré disk the shortest path between two points is an arc of a circle that meets the edge of the disk at right angles. Only a segment on a line through the center of the disk is drawn straight.</p>
+        <p><strong>Ray</strong> and <strong>Line</strong> work the same way as <strong>Segment</strong>: two clicks. A line runs from edge to edge; a ray starts at the first point and runs to the edge.</p>
+    </section>
+
+    <section class="beat" id="b2" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 5: both circles drawn. Step 6 adds the crossing.">
+        <p>Now draw two circles, each centered on one end of the segment and passing through the other.</p>
+        <ol start="4">
+            <li>Click <strong>Circle</strong>. Click A (the center), then B (a point on the circle).</li>
+            <li>Click B, then A.</li>
+        </ol>
+        <p>Look at where A sits in its circle: below and to the left of the middle, toward the edge of the disk. The circle is the set of points at the same distance from A, and distances grow toward the edge, so the circle reaches less far on that side.</p>
+        <p>The circles cross at two places. Each crossing is a point you can build on.</p>
+        <ol start="6">
+            <li>Click <strong>Point</strong> and move the pointer to the upper crossing. A gray dot appears when you are close enough. Click it.</li>
+            <li>Click <strong>Label</strong>, then click the new point. It is named C.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part live" data-frame="f2" data-order="1" style="--n:2;--share:0.5">
+            <div class="media"><poincare-diagram src="stage-2-circles.json" id="live2" interactive background="white" alt="Segment AB with two circles, each centered on one end and passing through the other; points A and B can be dragged."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live2">Reset</button></figcaption>
+        </figure>
+        <figure class="part" data-frame="f2" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/04-intersection.png" width="582" height="637" alt="Two overlapping circles with a gray dot under the pointer at their upper crossing."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Two overlapping circles with a gray dot under the pointer at their upper crossing.</span></span></figcaption>
+        </figure>
+        </div>
+    </section>
+
+    <section class="beat" id="b3" data-sec="1" data-title="Draw an equilateral triangle" data-cap="State after step 9: C, sides AC and BC, label A moved.">
+        <ol start="8">
+            <li>Click <strong>Segment</strong>. Click A, then C. Click B, then C.</li>
+            <li>Side AC now runs through the label A. Click <strong>Label</strong> and drag the label A to the left of the point.</li>
+        </ol>
+        <figure class="part" data-frame="f3" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/05-triangle.png" width="551" height="548" alt="Triangle ABC, with curved sides, drawn inside two overlapping circles."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Triangle ABC, with curved sides, drawn inside two overlapping circles.</span></span></figcaption>
+        </figure>
+        <p>All three sides are radii of equal circles, so the triangle is equilateral. Euclid's argument never uses parallel lines, so it holds in the hyperbolic plane too. The triangle also stays equilateral:</p>
+        <ol start="10">
+            <li>Click <strong>Select</strong> and drag A or B.</li>
+        </ol>
+        <p>The circles, point C and the triangle follow. C cannot be dragged, because it is defined by the circles. Try it here:</p>
+        <figure class="part live" data-frame="f3" data-order="1" style="--n:2;--share:0.5">
+            <div class="media"><poincare-diagram src="stage-3-triangle.json" id="live3" interactive background="white" alt="Triangle ABC inside two overlapping circles in the Poincaré disk; points A and B can be dragged."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live3">Reset</button></figcaption>
+        </figure>
+        <div class="tip"><p><strong>Tip — getting around.</strong> There is no zoom: the disk always fills the canvas. Choose <strong>View → Recenter</strong> and click a point to bring it to the middle of the view. This changes only your view, not the diagram, and the view is saved with the file; <strong>View → Reset View</strong> puts it back. <strong>Action → Undo</strong> (⌘Z) takes back the last step, and Esc cancels a shape you have started.</p></div>
+        <div class="tip"><p><strong>Tip — points that slide.</strong> Click a line or a circle with the <strong>Point</strong> tool to make a point that stays on it and can be dragged along it. The other tools do not attach to lines and circles this way; they snap only to existing points and crossings.</p></div>
+    </section>
+
+    <section class="beat has-h2" id="b4" data-sec="2" data-title="Tidy up" data-cap="State after step 2: circles hidden, still part of the construction.">
+        <h2>2. Tidy up</h2>
+        <p>The circles have done their job. Hide them.</p>
+        <ol>
+            <li>Click <strong>Select</strong>. Click one circle, then hold ⌘ and click the other.</li>
+            <li>Choose <strong>Action → Hide</strong> (⌘I).</li>
+        </ol>
+        <div class="pair">
+        <figure class="part live" data-frame="f4" data-order="1" style="--n:2;--share:0.5">
+            <div class="media"><poincare-diagram src="stage-3b-hidden.json" id="live3b" interactive background="white" alt="Triangle ABC with the circles hidden; points A and B can be dragged, and C still follows."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live3b">Reset</button></figcaption>
+        </figure>
+        <figure class="part" data-frame="f4" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/06-hidden.png" width="557" height="550" alt="Triangle ABC with the circles hidden."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Triangle ABC with the circles hidden.</span></span></figcaption>
+        </figure>
+        </div>
+        <p>Hide, do not delete. A hidden object is still part of the construction, so C is still where the circles cross. <strong>Action → Delete</strong> (or press Delete) removes an object together with everything built from it: deleting a circle would take C and two sides of the triangle with it.</p>
+    </section>
+
+    <section class="beat" id="b5" data-sec="2" data-title="Tidy up" data-cap="State after step 5: sides red and thick.">
+        <p>Next, make the triangle stand out.</p>
+        <ol start="3">
+            <li>Click one side, then hold ⌘ and click the other two.</li>
+            <li>Right-click the canvas. Choose <strong>Color → Red</strong>.</li>
+            <li>Right-click again. Choose <strong>Stroke Thickness → Thick</strong>.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part live" data-frame="f5" data-order="1" style="--n:2;--share:0.5">
+            <div class="media"><poincare-diagram src="stage-4-tidy.json" id="live4" interactive background="white" alt="Triangle ABC with red, thick sides; points A and B can be dragged."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live4">Reset</button></figcaption>
+        </figure>
+        <figure class="part" data-frame="f5" data-order="2" style="--n:2;--share:0.5">
+            <div class="media"><img src="../images/getting-started/07-style-menu.png" width="582" height="637" alt="Three selected sides of the triangle with the right-click menu open on Color."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Three selected sides of the triangle with the right-click menu open on Color.</span></span></figcaption>
+        </figure>
+        </div>
+        <p>The right-click menu appears when everything selected is the same kind of object. The <strong>Style</strong> menu offers the same choices, under <strong>Point</strong>, <strong>Geodesic</strong>, <strong>Circle</strong>, <strong>Angle</strong> and <strong>Region</strong>; segments, rays and lines are all geodesics.</p>
+        <div class="tip"><p><strong>Tip.</strong> With nothing selected, the <strong>Style</strong> menu sets the style for objects you draw from then on.</p></div>
+    </section>
+
+    <section class="beat has-h2" id="b6" data-sec="3" data-title="The Object List" data-cap="The Object List for the tidied triangle.">
+        <h2>3. The Object List</h2>
+        <p>The table on the left lists every object in the diagram. Each row shows the object's <strong>ID</strong>, its <strong>Type</strong>, the IDs of its <strong>Parents</strong> (the objects it was built from), and its <strong>Label</strong>.</p>
+        <ul>
+            <li>Click a row to select the object on the canvas. Hold ⌘ to select several.</li>
+            <li>Untick <strong>Show</strong> to hide an object.</li>
+            <li>Tick <strong>Show hidden objects</strong> above the table to list hidden objects again. Tick an object's <strong>Show</strong> box to bring it back.</li>
+            <li>Double-click a <strong>Label</strong> cell to rename the object.</li>
+            <li>Click <strong>X</strong> in the <strong>Del</strong> column to delete an object and everything built from it.</li>
+        </ul>
+        <figure class="part" data-frame="f6" data-order="1">
+            <div class="media"><img src="../images/getting-started/08-object-list.png" width="422" height="405" alt="The Object List with &quot;Show hidden objects&quot; ticked; the two circle rows have their Show boxes unticked."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Object List with &quot;Show hidden objects&quot; ticked; the two circle rows have their Show boxes unticked.</span></span></figcaption>
+        </figure>
+    </section>
+
+    <section class="beat has-h2" id="b7" data-sec="4" data-title="Measure" data-cap="State after step 5: region, three angles and seven measurements.">
+        <h2>4. Measure</h2>
+        <p>First give the triangle an interior and mark its three angles.</p>
+        <ol>
+            <li>Click <strong>Region</strong>. Click A, B and C, then click A again to close the shape.</li>
+            <li>Click <strong>Angle</strong>. Click A, then B, then C. This marks angle ABC, with B as the vertex.</li>
+            <li>Mark the other two angles the same way: click B, C, A, then click C, A, B.</li>
+        </ol>
+        <p>Now measure.</p>
+        <ol start="4">
+            <li>Click <strong>Select</strong>. Click a side, then hold ⌘ and click the other two sides, the three angle marks, and the inside of the triangle.</li>
+            <li>Choose <strong>Action → Measure</strong> (⌘M).</li>
+        </ol>
+        <p>The <strong>Measurements</strong> table on the right shows the length of each side, each angle in degrees, and the area. The three sides are equal, 1.45 each, and so are the three angles: 46.1°.</p>
+        <figure class="part" data-frame="f7" data-order="2" style="--n:2;--share:0.54">
+            <div class="media"><img src="../images/getting-started/09-measure.png" width="988" height="585" alt="The filled triangle with three angle marks, beside the Measurements table showing three lengths of 1.45, three angles of 46.1° and an area of 0.73."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The filled triangle with three angle marks, beside the Measurements table showing three lengths of 1.45, three angles of 46.1° and an area of 0.73.</span></span></figcaption>
+        </figure>
+        <p>Add up the angles: 138.4°, short of 180° by 41.6°. Every triangle in the hyperbolic plane falls short of 180°, and the shortfall, measured in radians, is the triangle's area: 41.6° is 0.73 radians, the area in the table.</p>
+        <ol start="6">
+            <li>Drag B away from A. The sides grow, the angles shrink, and the area grows. The area can never pass π (3.14), however large the triangle.</li>
+        </ol>
+        <figure class="part live" data-frame="f7" data-order="1" style="--n:2;--share:0.46">
+            <div class="media"><poincare-diagram src="stage-5-measured.json" id="live5" interactive background="white" alt="Triangle ABC filled yellow with three green angle marks; points A and B can be dragged. The figure shows the shapes only, not the measurements."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag A or B.</span><button type="button" class="btn quiet" data-reset="live5">Reset</button></figcaption>
+        </figure>
+        <p>You can also measure a circle, which gives its circumference. Each circle you drew has radius 1.45 and circumference 12.71; on a flat plane it would be 9.13.</p>
+        <div class="tip"><p><strong>Tip.</strong> An angle is measured clockwise from the first point you click to the third. If you see 313.9° where you expected 46.1°, click the points in the opposite order.</p></div>
+    </section>
+
+    <section class="beat has-h2" id="b8" data-sec="5" data-title="Look from another point" data-cap="The Recenter hint and crosshair, before the click.">
+        <h2>5. Look from another point</h2>
+        <p>The center of the disk is not a special place in the hyperbolic plane. You can bring any point to the center to see the diagram from there. Every length and every angle stays the same.</p>
+        <ol>
+            <li>Choose <strong>View → Recenter</strong>. A hint at the bottom of the canvas reads "Recenter: click the point to move to the center (Esc to cancel)", and the pointer becomes a crosshair.</li>
+            <li>Click up and to the right of the center, about a third of the way to the edge.</li>
+        </ol>
+        <figure class="part" data-frame="f8" data-order="1">
+            <div class="media"><img src="../images/getting-started/10-recenter.png" width="577" height="632" alt="The disk with the Recenter hint at the bottom and the crosshair pointer up and to the right of the center, before the click."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The disk with the Recenter hint at the bottom and the crosshair pointer up and to the right of the center, before the click.</span></span></figcaption>
+        </figure>
+        <p>The point you clicked is now at the center, and the triangle sits down and to the left, smaller and lopsided. The <strong>Measurements</strong> table still shows 1.45, 46.1° and 0.73. It is the same triangle seen from a different place. Drag A or B and watch how the shape changes near the edge.</p>
+        <ol start="3">
+            <li>Choose <strong>View → Reset View</strong> to return to the original center.</li>
+        </ol>
+        <div class="tip"><p><strong>Tip.</strong> Recentering moves only your view, not the diagram. The view is saved with the diagram and drawn in exports, and <strong>Action → Undo</strong> does not undo it. Press Esc before you click to cancel.</p></div>
+    </section>
+
+    <section class="beat has-h2" id="b9" data-sec="6" data-title="Save and export" data-cap="The Export window, set as in step 4.">
+        <h2>6. Save and export</h2>
+        <ol>
+            <li>Choose <strong>File → Save</strong> (⌘S) and pick a name. The diagram is saved as a <code>.json</code> file.</li>
+            <li>Open it again at any time with <strong>File → Open</strong> (⌘O).</li>
+        </ol>
+        <p>The file stores the construction, labels, styles, measurements and your view, so it opens as you left it.</p>
+        <p>To use the diagram in a document or on a web page, export it as a picture. The picture shows the view you have on screen.</p>
+        <ol start="3">
+            <li>Choose <strong>File → Export</strong> (⌘E).</li>
+            <li>Under <strong>Method</strong>, choose <strong>Canvas</strong>. Under <strong>Format</strong>, choose <strong>PNG</strong>.</li>
+            <li>Click <strong>Export</strong> and pick a name.</li>
+        </ol>
+        <figure class="part" data-frame="f9" data-order="1">
+            <div class="media"><img src="../images/getting-started/11-export.png" width="215" height="404" alt="The Export window with Canvas and PNG selected."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Export window with Canvas and PNG selected.</span></span></figcaption>
+        </figure>
+        <p><strong>Canvas</strong> exports the whole disk at the size it has on screen; <strong>Diameter</strong> shows that size in pixels. <strong>Custom</strong> lets you set the <strong>Width</strong> and <strong>Height</strong> of the picture and a <strong>Scale</strong>: below 100% it shows only the middle of the disk, framed in orange on the canvas while the window is open. Choose <strong>SVG</strong> or <strong>PDF</strong> for a picture that stays sharp at any size. Under <strong>Options</strong>, <strong>Transparent background</strong> and <strong>Include grid</strong> do what they say.</p>
+    </section>
+
+    <section class="beat has-h2" id="b10" data-sec="7" data-title="Constructions" data-cap="Midpoint, step 3: the orange preview before the second click.">
+        <h2>7. Constructions</h2>
+        <p class="lead-in">A construction is a recipe: you give it a few objects and it builds the rest.</p>
+        <h3>Use a built-in construction</h3>
+        <p>The <strong>Construction</strong> menu has three: <strong>Midpoint</strong>, <strong>Perpendicular Line</strong> and <strong>Reflection Point</strong>. There is no Parallel Line: in the hyperbolic plane, through a point off a line pass infinitely many lines that never meet it.</p>
+        <ol>
+            <li>Choose <strong>Construction → Midpoint</strong>. A hint at the bottom of the canvas asks for the first input.</li>
+            <li>Click A.</li>
+            <li>Move the pointer to B. An orange preview shows the midpoint. Click B.</li>
+        </ol>
+        <figure class="part" data-frame="f10" data-order="1">
+            <div class="media"><img src="../images/getting-started/12-midpoint.png" width="577" height="632" alt="The pointer over B, an orange preview point halfway along AB, and the hint &quot;Input 2: select a Point&quot;."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The pointer over B, an orange preview point halfway along AB, and the hint &quot;Input 2: select a Point&quot;.</span></span></figcaption>
+        </figure>
+        <p><strong>Perpendicular Line</strong> and <strong>Reflection Point</strong> ask for a point and then a geodesic: a segment, ray or line.</p>
+    </section>
+
+    <section class="beat" id="b11" data-sec="7" data-title="Constructions" data-cap="Recording, part-way through step 4.">
+        <h3>Record your own</h3>
+        <p>You built the triangle by hand. Record those steps once and the app can repeat them from any two points.</p>
+        <ol>
+            <li>Save your diagram, then choose <strong>File → New</strong> (⌘N).</li>
+            <li>Click <strong>Point</strong> and place two points.</li>
+            <li>Choose <strong>Construction → Start Recording</strong> (⌘R). An orange border appears around the canvas, with the banner "Recording Construction". The two points are the inputs of your construction.</li>
+            <li>Build the triangle as before: the segment, the two circles, the point where they cross, and the other two sides.</li>
+            <li>Hide the two circles.</li>
+        </ol>
+        <figure class="part" data-frame="f11" data-order="1">
+            <div class="media"><img src="../images/getting-started/13-recording.png" width="578" height="639" alt="The canvas with an orange border and the banner &quot;Recording Construction&quot;, with the triangle partly built."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The canvas with an orange border and the banner &quot;Recording Construction&quot;, with the triangle partly built.</span></span></figcaption>
+        </figure>
+        <ol start="6">
+            <li>Choose <strong>Construction → Save Recording</strong> (⌘⇧S). Name the file <code>equilateralTriangle</code>. The file name becomes the construction's name.</li>
+        </ol>
+        <div class="tip"><p><strong>Tip.</strong> When you start recording, every visible point, line and circle becomes an input. Hide anything that should not be one before you start.</p></div>
+        <div class="tip"><p><strong>Tip.</strong> While recording, Esc cancels a shape you have started. Pressed when there is nothing to cancel, it cancels the recording itself.</p></div>
+    </section>
+
+    <section class="beat" id="b12" data-sec="7" data-title="Constructions" data-cap="State after step 3: two triangles, the second built by the construction.">
+        <h3>Apply it</h3>
+        <ol>
+            <li>Choose <strong>Construction → Load Construction</strong> (⌘L) and pick <code>equilateralTriangle.json</code>. It appears in the <strong>Custom Constructions</strong> table.</li>
+        </ol>
+        <figure class="part" data-frame="f12" data-order="1" style="--n:3;--share:0.22">
+            <div class="media"><img src="../images/getting-started/14-constructions-table.png" width="421" height="113" alt="The Custom Constructions table with one row, equilateralTriangle, taking &quot;Point, Point&quot; as inputs."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">The Custom Constructions table with one row, equilateralTriangle, taking &quot;Point, Point&quot; as inputs.</span></span></figcaption>
+        </figure>
+        <ol start="2">
+            <li>Click <strong>Point</strong> and place two new points.</li>
+            <li>Click <strong>Apply</strong> in the table. Click the first new point, then move to the second. An orange preview shows the triangle. Click.</li>
+        </ol>
+        <div class="pair">
+        <figure class="part" data-frame="f12" data-order="2" style="--n:3;--share:0.39">
+            <div class="media"><img src="../images/getting-started/15-applied.png" width="549" height="543" alt="Two equilateral triangles in the disk, the second one built by the construction."></div>
+            <figcaption><span><b>In the app</b> <span class="desc">Two equilateral triangles in the disk, the second one built by the construction.</span></span></figcaption>
+        </figure>
+        <figure class="part live" data-frame="f12" data-order="3" style="--n:3;--share:0.39">
+            <div class="media"><poincare-diagram src="stage-7-applied.json" id="live7" interactive background="white" alt="Two equilateral triangles in the Poincaré disk, each built on a segment; the four end points of the segments can be dragged."></poincare-diagram></div>
+            <figcaption><span><b>Live</b> Drag any end point.</span><button type="button" class="btn quiet" data-reset="live7">Reset</button></figcaption>
+        </figure>
+        </div>
+        <p>The circles you hid while recording stay hidden in the result. Click the two points in the other order and the triangle appears on the other side of the segment.</p>
+        <p>Loaded constructions are not remembered when you quit. Keep them in one folder and load them all at once with <strong>Construction → Load from Folder...</strong> (⌘⇧L). <strong>Construction → Unload All</strong> (⌘U) empties the table.</p>
+    </section>
+
+</div>
+
+<aside class="stage" aria-label="Figure for the step you are reading">
+    <div class="stage-head">
+        <div class="stage-bar">
+            <p class="stage-sec"><b>1</b>&ensp;Draw an equilateral triangle</p>
+            <p class="stage-count">Figure <b class="stage-num">1</b> of 12</p>
+        </div>
+        <nav class="rail" aria-label="Figures">
+            <a href="#b1" aria-label="Figure 1, section 1"></a>
+            <a href="#b2" aria-label="Figure 2, section 1"></a>
+            <a href="#b3" aria-label="Figure 3, section 1"></a>
+            <a href="#b4" class="gap" aria-label="Figure 4, section 2"></a>
+            <a href="#b5" aria-label="Figure 5, section 2"></a>
+            <a href="#b6" class="gap" aria-label="Figure 6, section 3"></a>
+            <a href="#b7" class="gap" aria-label="Figure 7, section 4"></a>
+            <a href="#b8" class="gap" aria-label="Figure 8, section 5"></a>
+            <a href="#b9" class="gap" aria-label="Figure 9, section 6"></a>
+            <a href="#b10" class="gap" aria-label="Figure 10, section 7"></a>
+            <a href="#b11" aria-label="Figure 11, section 7"></a>
+            <a href="#b12" aria-label="Figure 12, section 7"></a>
+        </nav>
+        <p class="stage-cap" aria-live="polite"></p>
+    </div>
+    <div class="frames">
+        <div class="frame" id="f1"></div>
+        <div class="frame" id="f2"></div>
+        <div class="frame" id="f3"></div>
+        <div class="frame" id="f4"></div>
+        <div class="frame" id="f5"></div>
+        <div class="frame solo" id="f6"></div>
+        <div class="frame" id="f7"></div>
+        <div class="frame solo" id="f8"></div>
+        <div class="frame solo" id="f9"></div>
+        <div class="frame solo" id="f10"></div>
+        <div class="frame solo" id="f11"></div>
+        <div class="frame" id="f12"></div>
+    </div>
+</aside>
+</div>
+
+<section class="gs-next" aria-labelledby="where-next">
+    <div class="wrap">
+        <h2 id="where-next">Where next</h2>
+        <ul>
+            <li>Questions or problems: the <a href="../support/index.html">support page</a>.</li>
+            <li>New versions and what changed: <a href="https://github.com/cartowong/poincare-sketchpad/releases">releases</a> and the <a href="https://github.com/cartowong/poincare-sketchpad/blob/main/docs/CHANGELOG.md">changelog</a>.</li>
+            <li>Put your diagrams on a web page, with draggable points: see the <a href="../poincare-sketchpad-js/index.html">poincare-sketchpad-js demo</a>.</li>
+            <li>The same tools on a flat plane and on a sphere: <a href="https://cartowong.github.io/euclid-sketchpad/">Euclid Sketchpad</a> and <a href="https://cartowong.github.io/riemann-sketchpad/">Riemann Sketchpad</a>.</li>
+        </ul>
+    </div>
+</section>
+</main>
+
+<footer class="foot">
+    <div class="wrap foot-in">
+        <nav aria-label="Footer">
+            <a href="../privacy/index.html">Privacy Policy</a>
+            <a href="../support/index.html">Support</a>
+            <a href="https://github.com/cartowong/poincare-sketchpad">GitHub</a>
+        </nav>
+        <p>&copy; 2026 Carto Wong</p>
+    </div>
+</footer>
+</body>
+</html>

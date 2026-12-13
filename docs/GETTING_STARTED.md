@@ -1,13 +1,13 @@
-# Getting Started — content draft
+# Getting Started — page text
 
-This is the source text and asset list for a planned "Getting Started" page on the product website, modelled on the Getting Started page of Euclid Sketchpad (`euclid-sketchpad` repository, `docs/GETTING_STARTED.md` and `docs/getting-started/index.html`). The page will be `docs/getting-started/index.html`; once it is built from this text, change both together.
+This is the source text and asset list for the "Getting Started" page on the product website, modelled on the Getting Started page of Euclid Sketchpad (`euclid-sketchpad` repository, `docs/GETTING_STARTED.md` and `docs/getting-started/index.html`). The page is `docs/getting-started/index.html`; change both together.
 
 **Status**
 
 - Text: drafted on 2026-12-06 and checked against the source code (`ui/SketchpadApp.kt`, `ui/DiskCanvasPane.kt`, `ui/Sidebar.kt`, `ui/*Tool.kt`, `export/ExportDialog.kt`) and `docs/SPEC.md`. It has not been followed click by click in the running app.
 - Stage diagrams: written to `docs/getting-started/` (see [Stage files](#stage-files)). Every file opens through `DiagramSerializer.deserialize`, renders through the headless export, and renders through `poincare-sketchpad-js` without warnings. The numbers quoted in the text were computed with the app's own `MeasurementUtils`.
 - Screenshots: all 15 captured on 2026-12-13 (macOS, 1×) and saved in `docs/images/getting-started/`, as listed under [Capturing the screenshots](#capturing-the-screenshots). The canvas crops differ by a few pixels (about 550–580 px wide). In `07-style-menu.png` the right-click was made above and to the left of C, so the menu does not cover the triangle. In `10-recenter.png` the crosshair is about halfway to the edge, not a third.
-- Page: **not built yet.** See [Notes for the design session](#notes-for-the-design-session) and `docs/DOWNLOAD_PAGE.md` for the site-wide navigation that comes with it.
+- Page: **built 2026-12-13**, `docs/getting-started/index.html` (with `docs/site.css`, `docs/site.js`, `docs/fonts/`). Live figures use stages 1, 2, 3, 3b, 4, 5 and 7; sections 3, 5 and 6 and the Midpoint and Record parts of section 7 show screenshots only. See `docs/DOWNLOAD_PAGE.md` for the site-wide navigation.
 
 **Conventions for the page**
 
